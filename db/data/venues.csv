@@ -1,0 +1,177 @@
+venue_id,name,category,latitude,longitude,address,website,opening_hours,music,osm_url
+node:464793771,J.J. Foley's Cafe,bar,42.3436416,-71.0652939,117 East Berkeley Street Boston 02118,https://www.jjfoleyscafe.com/,"Mo-Su 00:00-02:00, 10:30-24:00",,https://www.openstreetmap.org/node/464793771
+node:573364420,Liberty Bar,pub,42.3619187,-71.0701194,,,,,https://www.openstreetmap.org/node/573364420
+node:666580254,Blarney Stone,pub,42.2992353,-71.0605875,,,,,https://www.openstreetmap.org/node/666580254
+node:869470006,Emmet's,pub,42.358149,-71.0617226,6 Beacon Street Boston 02108,http://www.emmetsirishpubandrestaurant.com,Mo-Su 11:00-02:00,,https://www.openstreetmap.org/node/869470006
+node:1059831793,Sister Sorel,bar,42.3422326,-71.0752954,,,,,https://www.openstreetmap.org/node/1059831793
+node:1317749092,Biddy Early's,pub,42.3547148,-71.0536691,,,,,https://www.openstreetmap.org/node/1317749092
+node:1326636203,Cheers Beacon Hill,pub,42.3559525,-71.0712576,84 Beacon Street Boston 02108,https://cheersboston.com,11:00+,,https://www.openstreetmap.org/node/1326636203
+node:1356794763,Back Bay Social,pub,42.3486678,-71.0834071,867 Boylston Street Boston 02116,,,,https://www.openstreetmap.org/node/1356794763
+node:1712229685,Birch Bar,bar,42.3461583,-71.0433047,425 Summer Street Boston 02210,,,,https://www.openstreetmap.org/node/1712229685
+node:1712242950,Bleacher Bar,bar,42.3470437,-71.0967137,82A Lansdowne Street Boston 02215,https://www.bleacherbarboston.com/,,,https://www.openstreetmap.org/node/1712242950
+node:1712242961,The Lansdowne Pub,pub,42.3473454,-71.0951514,9 Lansdowne Street Boston 02215,https://www.lansdownepubboston.com/,,,https://www.openstreetmap.org/node/1712242961
+node:1712257772,Lucky's Lounge,bar,42.350181,-71.04844,355 Congress Street Boston 02210,https://www.luckyslounge.com/,Mo-Fr 11:00-02:00; Sa-Su 10:00-02:00,,https://www.openstreetmap.org/node/1712257772
+node:1914779401,Our House East,pub,42.3418448,-71.0872146,,,,,https://www.openstreetmap.org/node/1914779401
+node:1947086625,Good Life,pub,42.3533994,-71.0591955,28 Kingston Street Boston 02111,https://www.goodlifebar.com/,Mo-Fr 11:30-02:00; Sa 17:00-02:00,,https://www.openstreetmap.org/node/1947086625
+node:1974991860,The Banshee,pub,42.3190544,-71.0565566,,,,,https://www.openstreetmap.org/node/1974991860
+node:2129780852,The Corner Pub,pub,42.3507726,-71.0583898,162 Lincoln Street Boston 02111,https://cornerpubboston.net/,Mo-Tu 12:00-20:00; We 12:00-21:00; Th-Fr 12:00-22:00; Sa 12:00-19:00,,https://www.openstreetmap.org/node/2129780852
+node:2182381076,Howl at the Moon,bar,42.3565905,-71.0527728,184 High Street,https://www.howlatthemoon.com/locations/location-boston,"Th 16:00-02:00, Fr,Sa 18:00-02:00",,https://www.openstreetmap.org/node/2182381076
+node:2230702564,Cityside American Tavern,bar,42.3363699,-71.1504142,1960 Beacon Street Brighton,http://www.citysidebar.com/,"Mo,Tu,We 11:30-01:00, Th,Fr 11:30-02:00, Sa 10:00-02:00, Su 10:00-01:00",,https://www.openstreetmap.org/node/2230702564
+node:2248458142,jm Curley,bar,42.3552498,-71.0623372,21 Temple Place Boston,http://jmcurleyboston.com/,Mo-Su 11:30-01:45,,https://www.openstreetmap.org/node/2248458142
+node:2350330782,The Corner Tavern,pub,42.3501216,-71.0893601,421 Marlborough Street Boston 02115,https://www.thecornerboston.com/,12:00-02:00,,https://www.openstreetmap.org/node/2350330782
+node:2378753563,The Squealing Pig,bar,42.3347313,-71.1020151,,,,,https://www.openstreetmap.org/node/2378753563
+node:2565713387,Murphy's Law,bar,42.3380229,-71.0356837,837 Summer Street,http://www.murphyslawbar.com/,,,https://www.openstreetmap.org/node/2565713387
+node:2687238417,Boston Bruins,bar,42.3617779,-71.0251466,,,"PH,Mo-Su 11:00-19:00",,https://www.openstreetmap.org/node/2687238417
+node:2700809517,The Hill Tavern,pub,42.3610059,-71.0666758,228 Cambridge Street Boston 02114,http://www.thehilltavern.com,,,https://www.openstreetmap.org/node/2700809517
+node:2700809528,Beacon Hill Pub,bar,42.3604302,-71.070636,149 Charles Street Boston 02114,,,,https://www.openstreetmap.org/node/2700809528
+node:2708165888,Sullivan's Tap,bar,42.3651059,-71.0609947,168 Canal Street Boston 02114,,12:00-01:00,,https://www.openstreetmap.org/node/2708165888
+node:2708165909,Grand Canal,pub,42.3638369,-71.0591047,57 Canal Street Boston 02114,https://grandcanalboston.com/,11:00-02:00,,https://www.openstreetmap.org/node/2708165909
+node:2708165939,The Harp,pub,42.364582,-71.0624441,85 Causeway Street Boston 02114,https://www.harpboston.com/,,,https://www.openstreetmap.org/node/2708165939
+node:2778694306,Barracuda Tavern,bar,42.3571582,-71.0607809,,,,,https://www.openstreetmap.org/node/2778694306
+node:3046596085,Rumor,nightclub,42.3506611,-71.0662113,100 Warrenton Street Boston 02116,http://rumorboston.com/,,,https://www.openstreetmap.org/node/3046596085
+node:3110365780,DeLux Café,pub,42.3463152,-71.0729011,100 Chandler Street Boston 02116,,Tu-Su 17:00-23:00,,https://www.openstreetmap.org/node/3110365780
+node:3584546629,White Bull Tavern,bar,42.3607148,-71.0567346,,,,,https://www.openstreetmap.org/node/3584546629
+node:4045929117,Eugene O'Neills,pub,42.3005521,-71.1128599,3700 Washington Street,,,,https://www.openstreetmap.org/node/4045929117
+node:4058896650,Costello's Tavern,pub,42.311192,-71.114668,723 Centre Street Jamaica Plain 02130,,Mo-We 16:00-02:00; Th-Su 11:00-02:00,,https://www.openstreetmap.org/node/4058896650
+node:4059105771,Jeanie Johnston Pub & Grill,pub,42.3050894,-71.1145161,144 South Street Jamaica Plain 02130,https://jeaniejohnstonpub.com/,Mo-Su 12:00-24:00,,https://www.openstreetmap.org/node/4059105771
+node:4064444128,The Ginger Man,bar,42.3593344,-71.054186,148 State Street,http://gingerman-bos.com/,,,https://www.openstreetmap.org/node/4064444128
+node:4370198940,Cheers Faneuil Hall,bar,42.3600431,-71.0554328,1 South Market Street 02109,,,,https://www.openstreetmap.org/node/4370198940
+node:4421257467,Lookout Rooftop & Bar,bar,42.353879,-71.0482573,70 Sleeper Street Boston 02210,https://www.envoyrooftop.com,11:00-23:30,,https://www.openstreetmap.org/node/4421257467
+node:4421257471,Capiz Bar & Lounge,bar,42.3479524,-71.0396228,606 Congress Street Boston 02210,,,,https://www.openstreetmap.org/node/4421257471
+node:4477469398,Tavern At the End of the World,pub,42.3821725,-71.0793661,108 Cambridge Street 02129,https://www.tavernattheendoftheworld.com/,Mo-Su 10:00-02:00,,https://www.openstreetmap.org/node/4477469398
+node:4517326093,Loretta's Last Call,bar,42.3473311,-71.0945338,1 Lansdowne Street Boston 02215,https://www.lorettaslastcall.com/,,,https://www.openstreetmap.org/node/4517326093
+node:4727366612,Hopewell Bar + Kitchen,bar,42.3496646,-71.1332775,,https://www.hopewellboston.com/,"Mo-Fr 11:30-02:00, Sa,Su 10:00-02:00",,https://www.openstreetmap.org/node/4727366612
+node:4727366613,The Avenue,bar,42.3501476,-71.132104,1249 Commonwealth Avenue,https://www.avenuebar.com/,Mo-Su 11:00-02:00,,https://www.openstreetmap.org/node/4727366613
+node:4727380455,The Silhouette Lounge,bar,42.3531162,-71.1343879,200 Brighton Avenue Allston 02134,https://www.silhouetteallston.com/,Mo-Fr 16:00-01:00; Sa-Su 14:00-01:00,,https://www.openstreetmap.org/node/4727380455
+node:4727635992,Bukowski Tavern,pub,42.3472132,-71.0854097,50 Dalton Street Boston 02115,https://bukowski-tavern.com/,Tu-Th 17:00-01:00; Fr-Su 12:00-01:00,,https://www.openstreetmap.org/node/4727635992
+node:4738704880,Dugout Cafe,bar,42.3496292,-71.1059547,722 Commonwealth Avenue Boston 02215,,11:30-02:00,,https://www.openstreetmap.org/node/4738704880
+node:4739780521,McGann's Irish Pub,bar,42.3644568,-71.0617544,197 Portland Street Boston 02114,https://www.mcgannsirishpub.com/,,,https://www.openstreetmap.org/node/4739780521
+node:4739784224,McGreevy's,bar,42.3483721,-71.0843802,911 Boylston Street Boston 02115,https://www.mcgreevysboston.com,Mo-Sa 11:00-02:00,,https://www.openstreetmap.org/node/4739784224
+node:4739798321,Durty Nelly's,bar,42.3616934,-71.0565718,108 Blackstone Street 02109,http://mobile.dudasite.com/site/somerspubscom?url=http%3A%2F%2Fwww.somerspubs.com%2Fdurty-nellys.html#2936,Mo-Su 11:00-02:00,,https://www.openstreetmap.org/node/4739798321
+node:4739810321,JJ Foleys Bar & Grille,bar,42.353753,-71.0590633,21 Kingston Street 02111,http://www.jjfoleys.com/location.html,,,https://www.openstreetmap.org/node/4739810321
+node:4867297121,Roxanne's,bar,42.3581795,-71.0615308,6B Beacon Street,,,,https://www.openstreetmap.org/node/4867297121
+node:4903011569,Sam Adams Boston Brewery,bar,42.3144447,-71.1032234,30 Germania Street Jamaica Plain 02130,https://samadamsbostonbrewery.com/,Mo-Fr 12:00-21:00; Sa 11:00-21:00; Su 11:00-18:00,,https://www.openstreetmap.org/node/4903011569
+node:4903031616,Brendan Behan Pub,pub,42.322003,-71.1093643,378 Centre Street Jamaica Plain 02130,https://www.brendanbehanjp.com/,Mo-Su 12:00-01:00,,https://www.openstreetmap.org/node/4903031616
+node:4971417654,Samuel Adams Brewhouse,bar,42.3617162,-71.0203912,,,Mo-Su 08:00-20:00,,https://www.openstreetmap.org/node/4971417654
+node:5052549635,Mr. Dooley's,pub,42.3576683,-71.0535739,77 Broad Street Boston 02109,,,,https://www.openstreetmap.org/node/5052549635
+node:5058623522,Five Horses Tavern - South End,pub,42.3418295,-71.0805559,535 Columbus Avenue Boston 02118,https://www.fivehorsestavern.com/,,,https://www.openstreetmap.org/node/5058623522
+node:5212997930,The Green Dragon Tavern,pub,42.3615079,-71.0568617,11 Marshall Street Boston 02108,,Mo-Su 11:00-02:00,,https://www.openstreetmap.org/node/5212997930
+node:5273490730,Yvonne's,nightclub,42.3554002,-71.0615407,2 Winter Place,https://www.yvonnesboston.com/,"Su-Th 17:00-01:00, Fr-Sa 16:00-02:00",,https://www.openstreetmap.org/node/5273490730
+node:5380529422,Mija Cantina & Tequila Bar,pub,42.3674151,-71.0154702,,,Mo-Su 06:00-20:00+,,https://www.openstreetmap.org/node/5380529422
+node:5380559022,Boston Beer Works,pub,42.36586,-71.0155014,,,,,https://www.openstreetmap.org/node/5380559022
+node:5380572921,Not Your Average Joe’s,pub,42.3630328,-71.0175853,,,Mo-Su 05:00-24:00+,,https://www.openstreetmap.org/node/5380572921
+node:5760884091,Mast',bar,42.3571096,-71.0600365,,,,,https://www.openstreetmap.org/node/5760884091
+node:5813200953,Coogan‘s,pub,42.3583073,-71.053295,171 Milk Street Boston 02109,https://www.coogansboston.com/,Tu 16:00-22:00; We 12:00-22:00; Th 12:00-25:00; Fr-Sa 12:00-26:00,,https://www.openstreetmap.org/node/5813200953
+node:6129408327,Sidebar,bar,42.356523,-71.0600136,,,"Mo-Sa 11:00-01:00, Su 12:00-01:00",,https://www.openstreetmap.org/node/6129408327
+node:6135655433,The Alley Bar,pub,42.3581085,-71.0587158,14 Pi Alley Boston 02108,http://www.thealleybar.com,14:00-02:00,,https://www.openstreetmap.org/node/6135655433
+node:6166939695,J.J. Foley's Fireside Tavern,bar,42.2992125,-71.1138118,30 Hyde Park Avenue Boston 02130,,11:00-24:00,,https://www.openstreetmap.org/node/6166939695
+node:6185151434,Harpoon Brewery Beer Hall,bar,42.347508,-71.0337861,,,"Mo-Tu,Su 12:00-20:00; We 12:00-20:30; Th 12:00-21:00; Fr-Sa 12:00-22:00",,https://www.openstreetmap.org/node/6185151434
+node:6482887979,J.J. Donovan's Tavern,bar,42.3604815,-71.054952,,,,,https://www.openstreetmap.org/node/6482887979
+node:6617314949,MIJA Cantina,bar,42.3603045,-71.0554557,,,,,https://www.openstreetmap.org/node/6617314949
+node:6638660610,Tiki Cove,bar,42.3609194,-71.056805,,,,,https://www.openstreetmap.org/node/6638660610
+node:6638662459,Hennessey's,bar,42.3609935,-71.0568027,,,,,https://www.openstreetmap.org/node/6638662459
+node:7167369784,Downeast Cider,bar,42.3642404,-71.0327908,,https://www.downeastcider.com,Th 17:00-20:00; Fr 17:00-21:00; Sa 11:00-20:00; Su 12:00-19:00,,https://www.openstreetmap.org/node/7167369784
+node:7535642212,Lir,bar,42.3484206,-71.0842079,903 Boylston Street Boston 02115,https://www.lironboylston.com/,,,https://www.openstreetmap.org/node/7535642212
+node:7535710987,Sólás Irish Pub,pub,42.3492607,-71.0797749,710 Boylston Street Boston 02116,https://www.solasboston.com/,Mo-Su 11:00-02:00,,https://www.openstreetmap.org/node/7535710987
+node:7539441335,Storyville,nightclub,42.3482396,-71.0787107,90 Exeter Street Boston 02116,https://www.facebook.com/StoryvilleBoston/,,,https://www.openstreetmap.org/node/7539441335
+node:7600552462,Cask 'n Flagon,bar,42.347316,-71.098196,62 Brookline Avenue Boston 02115,https://casknflagon.com/locations/boston/,,,https://www.openstreetmap.org/node/7600552462
+node:7601054769,SOJUba,bar,42.3452714,-71.0963611,1265 Boylston Street Boston 02115,https://www.sojubaboston.com/,,,https://www.openstreetmap.org/node/7601054769
+node:7603989913,Game On!,pub,42.3470487,-71.0984891,82 Lansdowne Street Boston 02215,https://gameonboston.com/,,,https://www.openstreetmap.org/node/7603989913
+node:7605546623,Bill's Bar,bar,42.3473233,-71.0949032,5 Lansdowne Street Boston 02215,https://www.billsbarboston.com/,,,https://www.openstreetmap.org/node/7605546623
+node:7605546624,Cheeky Monkey Brewing Co.,pub,42.3473229,-71.0947146,3 Lansdowne Street Boston 02215,https://www.luckystrikeent.com/location/cheeky-monkey-brewing-co,Su 12:00-22:00; Mo 15:00-22:00; Tu-We 15:00-23:00; Th 15:00-25:00; Fr 15:00-26:00; Sa 12:00-26:00,,https://www.openstreetmap.org/node/7605546624
+node:7606962996,Foundation Room,bar,42.3474068,-71.0959362,15 Lansdowne Street Boston 02215,https://www.houseofblues.com/boston/fr,We-Sa 17:00-22:00,,https://www.openstreetmap.org/node/7606962996
+node:7609709436,The Point,pub,42.3617656,-71.0569604,,,"Mo-We 11:00-23:30, Th,Fr 11:00-02:00, Sa 10:00-02:00, Su 10:00-24:00",,https://www.openstreetmap.org/node/7609709436
+node:7613420808,The Bullpen Kitchen + Tap,pub,42.3460342,-71.0987783,19-21 Jersey Street Boston 02215,https://www.thebullpenboston.com/,,,https://www.openstreetmap.org/node/7613420808
+node:7618596856,Carrie Nation,bar,42.3583818,-71.061713,11 Beacon Street Boston 02108,http://www.carrienationcocktailclub.com/,,,https://www.openstreetmap.org/node/7618596856
+node:7623947955,Bostonia Public House,bar,42.359154,-71.0544674,,,,,https://www.openstreetmap.org/node/7623947955
+node:7641684551,Night Shift Brewing,pub,42.3673628,-71.0594069,1 Lovejoy Wharf Boston 02114,https://nightshiftbrewing.com/locations/lovejoy-wharf/,,,https://www.openstreetmap.org/node/7641684551
+node:7645031454,The Landing at Long Wharf,bar,42.359781,-71.0503275,1 Long Wharf Boston 02129,,,,https://www.openstreetmap.org/node/7645031454
+node:7711828639,Fool's Errand,bar,42.3439541,-71.1009542,1377 Boylston Street Boston 02215,https://www.foolserrandboston.com/,,,https://www.openstreetmap.org/node/7711828639
+node:7762653856,The Deck on Lansdowne,bar,42.3474367,-71.0974877,49 Lansdowne Street Boston 02215,https://www.houseofblues.com/boston/the-deck-on-lansdowne,Th-Fr 16:00-22:00; Sa 15:00-23:00; Su 15:00-21:00,,https://www.openstreetmap.org/node/7762653856
+node:7763953734,Oliver's,nightclub,42.3474168,-71.098129,62 Brookline Avenue Boston 02215,,,,https://www.openstreetmap.org/node/7763953734
+node:7776200191,The Kenmore,bar,42.3485631,-71.0938602,476 Commonwealth Avenue Boston 02215,https://www.thekenmorebar.com/,"Mo-We 11:00-01:00, Su 10:00-01:00, Th-Sa 11:00-02:00",,https://www.openstreetmap.org/node/7776200191
+node:7778321759,Samuel Adams Taproom,pub,42.3596782,-71.056579,60 State Street Boston 02109,https://www.samueladams.com/taprooms#bostontaproom,"Su-Th 11:30-21:00; Fr,Sa 11:30-22:00",,https://www.openstreetmap.org/node/7778321759
+node:7779510077,The Sevens,pub,42.3583275,-71.0703958,77 Charles Street Boston 02114,,,,https://www.openstreetmap.org/node/7779510077
+node:7781917227,Guy Fieri’s Tequila Cocina,bar,42.3659293,-71.0614468,110 Causeway Street Boston 02114,https://www.guyscocina.com/,,,https://www.openstreetmap.org/node/7781917227
+node:7814662846,Better Sorts Social Club,bar,42.3574423,-71.0607367,90 Tremont Street Boston 02108,https://bettersortsboston.com/,,,https://www.openstreetmap.org/node/7814662846
+node:7818703208,Track Zero Taproom,pub,42.3662838,-71.0618415,100 Legends Way Boston 02114,https://www.tdgarden.com/plan-your-visit/food-drink/lounges-bars,"""temporarily closed""",,https://www.openstreetmap.org/node/7818703208
+node:7888191412,Shore Leave,bar,42.345422,-71.064269,11 William E. Mullins Way Boston 02118,https://www.shoreleaveboston.com/,We-Th 17:00-22:00; Fr 17:00-23:00; Sa 13:00-23:00; Su 13:00-22:00,,https://www.openstreetmap.org/node/7888191412
+node:7888717565,Hub Pub,pub,42.3571718,-71.0596569,18 Province Street Boston 02108,https://thehubpub.com/,Mo-Sa 11:00-02:00; Su 12:00-02:00,,https://www.openstreetmap.org/node/7888717565
+node:7888717566,VERSUS,bar,42.3568636,-71.0599611,42 Province Street Boston 02108,https://www.versusboston.com/,Mo-We 15:00-23:00; Th 15:00-24:00; Fr-Sa 15:00-01:00; Su 15:00-23:00,,https://www.openstreetmap.org/node/7888717566
+node:7983478569,Jacque's Cabaret,bar,42.3499774,-71.0674461,79 Broadway Street Boston 02116,https://www.jacques-cabaret.com/jc/home.asp,,,https://www.openstreetmap.org/node/7983478569
+node:9132845857,Bilares,bar,42.3753225,-71.0380734,,,,,https://www.openstreetmap.org/node/9132845857
+node:9268165646,Stanza dei Sigari,bar,42.3641002,-71.0543402,292 Hanover Street Boston 02113,https://www.stanzadeisigari.com/,Mo-Tu 17:00-25:00; We-Su 12:00-25:00,,https://www.openstreetmap.org/node/9268165646
+node:9325563295,Cathedral Station,bar,42.3427838,-71.0668409,1222 Washington Street Boston 02118,http://cathedralstation.com/,,,https://www.openstreetmap.org/node/9325563295
+node:9347596608,Rock & Rye,bar,42.351199,-71.0642489,57 Stuart Street Boston 02116,,,,https://www.openstreetmap.org/node/9347596608
+node:9347596609,Bijou,nightclub,42.3511906,-71.0641511,51 Stuart Street Boston 02116,,,,https://www.openstreetmap.org/node/9347596609
+node:9379806474,Shojo,bar,42.3510738,-71.0607399,9A Tyler Street Boston 02111,https://www.shojoboston.com/,Tu-Th 11:30-23:00; Fr-Sa 11:30-00:00; Su-Mo 16:00-22:00,,https://www.openstreetmap.org/node/9379806474
+node:9416524429,blend,bar,42.3059067,-71.0586718,1312 Dorchester Avenue Dorchester 02122,https://blenddorchester.com/,Tu-Th 17:00-22:00; Fr-Sa 05:00-26:00; Su 11:00-17:00,,https://www.openstreetmap.org/node/9416524429
+node:9426859790,Eire Pub,pub,42.2830758,-71.0560408,795 Adams Street Dorchester 02124,,,,https://www.openstreetmap.org/node/9426859790
+node:9439993879,Shamrock Pub,bar,42.3312526,-71.0412714,501 East Eighth Street South Boston 02127,,24/7,,https://www.openstreetmap.org/node/9439993879
+node:9627847861,O'Brien's Pub,bar,42.3552418,-71.1328691,3 Harvard Avenue Allston 02134,https://obrienspubboston.com/,,,https://www.openstreetmap.org/node/9627847861
+node:9826872528,Model Cafe,bar,42.3537515,-71.1376907,7 North Beacon Street 02134,,Mo-Su 18:00-02:00,,https://www.openstreetmap.org/node/9826872528
+node:9879661334,Garage Boston,nightclub,42.3557354,-71.1306944,,,,,https://www.openstreetmap.org/node/9879661334
+node:9952988219,Stats Bar & Grille,bar,42.3357629,-71.0452964,77 Dorchester Street,https://www.statsboston.com,,,https://www.openstreetmap.org/node/9952988219
+node:10299853344,City Winery,bar,42.3640637,-71.0586667,80 Beverly Street Boston 02114,,,,https://www.openstreetmap.org/node/10299853344
+node:10740410605,City Tap,bar,42.3501043,-71.0471447,10 Boston Wharf Road,,,,https://www.openstreetmap.org/node/10740410605
+node:10893637998,Tavern In The Square,pub,42.3518591,-71.0551761,,https://www.taverninthesquare.com/locations/south-station-ma/,,,https://www.openstreetmap.org/node/10893637998
+node:10948013603,JJ's Irish Pub & Grill,pub,42.3122004,-71.0572099,1130 Dorchester Avenue,,,,https://www.openstreetmap.org/node/10948013603
+node:10963807732,Wig Shop,bar,42.3551912,-71.0622169,27 Temple Place Boston 02111,https://www.wigshopboston.com/,Mo-Su 17:00-26:00,,https://www.openstreetmap.org/node/10963807732
+node:10963819706,haley.henry,bar,42.3575054,-71.0596738,,,,,https://www.openstreetmap.org/node/10963819706
+node:10963939392,Bubble Bath,bar,42.3543113,-71.0556163,,,Mo-We 15:00-21:00; Th-Sa 11:00-23:00; Su off,,https://www.openstreetmap.org/node/10963939392
+node:10963939394,Alewives Taproom,pub,42.3544673,-71.0556764,100 High Street Boston 02110,https://www.alewivesboston.com/,"Mo 15:00-21:00; Tu,We 11:00-21:00; Th-Sa 11:00-23:00; Su off",,https://www.openstreetmap.org/node/10963939394
+node:10963944861,The Tam,bar,42.3515157,-71.06462,,,,,https://www.openstreetmap.org/node/10963944861
+node:10963944863,4th Wall,bar,42.3513531,-71.0646629,,,,,https://www.openstreetmap.org/node/10963944863
+node:10963944865,Bar Moxy,bar,42.3509022,-71.0647555,,,,,https://www.openstreetmap.org/node/10963944865
+node:11284339745,9 Dot,bar,42.3477712,-71.0368163,,,,,https://www.openstreetmap.org/node/11284339745
+node:11415452230,Castle Island,pub,42.3378061,-71.0565542,10 Old Colony Avenue South Boston 02127,https://castleislandbeer.com/south-boston/,Mo 14:00-22:00; Tu-We 11:00-22:00; Th-Sa 11:00-00:00; Su 11:00-22:00,,https://www.openstreetmap.org/node/11415452230
+node:11869722883,The Fed,bar,42.3565689,-71.0543759,,,"Mo-Th 15:00-23:00; Fr 14:00-23:00; Sa,Su 14:30-23:00",,https://www.openstreetmap.org/node/11869722883
+node:11923543084,Napper Tandy,bar,42.2872772,-71.1274783,4195 Washington st,,,,https://www.openstreetmap.org/node/11923543084
+node:12045953853,Cornwall's,bar,42.3493991,-71.0955401,644 Beacon Street Boston 02215,https://www.cornwalls.com,Mo-Sa 11:30-26:00,,https://www.openstreetmap.org/node/12045953853
+node:12046151514,Wild Rover Bar & Nightspot,nightclub,42.3595995,-71.0539916,63 Chatham Street Boston 02109,https://www.wildroverboston.com/,Mo-Fr 16:00-26:00; Sa 11:30-26:00; Su 12:00-26:00,,https://www.openstreetmap.org/node/12046151514
+node:12106580157,Sissy K's,nightclub,42.3596157,-71.0537237,6 Commercial Street Boston 02109,https://www.sissyks.com/,Mo-Fr 11:30-26:00; Sa-Su 12:00-26:00,,https://www.openstreetmap.org/node/12106580157
+node:12133095337,Small Victories,bar,42.3297171,-71.0566616,400 Dorchester Street,https://www.smallvictoriesbar.com/,"Mo-Th 17:00-01:00, Fr-Su 12:00-01:00",,https://www.openstreetmap.org/node/12133095337
+node:12257270036,Croke,bar,42.3392611,-71.0511646,269 W Broadway st,,,,https://www.openstreetmap.org/node/12257270036
+node:12258743392,Dani's Queer Bar,bar,42.3483854,-71.0843034,909 Boylston Street Boston 02115,https://www.danisqueerbar.com,Mo-We 16:00-24:00; Th-Fr 16:00-02:00; Sa-Su 11:00-02:00,,https://www.openstreetmap.org/node/12258743392
+node:12258767238,Drawdown Brewing,pub,42.3125299,-71.101375,3204 Washington Street Jamaica Plain 02130,https://www.drawdownbrewing.com/main,"We,Th 17:00-21:00; Fr 17:00-22:00; Sa 12:00-22:00; Su 12:00-18:30",,https://www.openstreetmap.org/node/12258767238
+node:12663728392,Joe's on Newbury,bar,42.3506038,-71.0794585,181 Newbury Street Boston 02116,,Mo-Su 08:00-23:00,,https://www.openstreetmap.org/node/12663728392
+node:12843184101,The Grand Boston,nightclub,42.353174,-71.04754,29 Northern Avenue,,,,https://www.openstreetmap.org/node/12843184101
+node:12994202508,Sam Deck,bar,42.3463286,-71.0959909,,,,,https://www.openstreetmap.org/node/12994202508
+node:13241430402,Warehouse Kitchen and Sports Bar,bar,42.3581128,-71.0539425,40 Broad Street Boston 02109,https://www.thewarehouseboston.com/,11:30 - 00:00,,https://www.openstreetmap.org/node/13241430402
+node:13296011720,Over the Charles Rooftop Bar,bar,42.3603097,-71.1182612,400 Soldiers Field Road,,,,https://www.openstreetmap.org/node/13296011720
+node:13399044455,Boston Harbor Distillery,bar,42.3701989,-71.0241679,,,,,https://www.openstreetmap.org/node/13399044455
+node:13472522654,G Town,bar,42.3359938,-71.044131,8 G Street South Boston 02127,,,,https://www.openstreetmap.org/node/13472522654
+node:13665612847,The Dubliner,pub,42.3603026,-71.060581,2 Center Plaza Boston 02108,https://www.thedublinerboston.com/,Mo-Fr 11:00-26:00; Sa-Su 10:00-26:00,,https://www.openstreetmap.org/node/13665612847
+node:13785490904,Monument Charlestown Restaurant & Tavern,bar,42.3768823,-71.065978,224 Main Street Charlestown 02129,https://www.monumentcharlestown.com/menu,,,https://www.openstreetmap.org/node/13785490904
+node:13897242358,Marcelino's Seaport,bar,42.354103,-71.0479963,2 Northern Avenue,https://www.marcelinosboutiquebar.com/boston,12:00-24:00,,https://www.openstreetmap.org/node/13897242358
+node:13907769388,Nathálie Wine Bar,bar,42.3440167,-71.1016851,186 Brookline Avenue Boston 02215,,,,https://www.openstreetmap.org/node/13907769388
+node:13947466171,Legacy,nightclub,42.3499063,-71.0658453,79 Warrenton Street Boston 02116,,,,https://www.openstreetmap.org/node/13947466171
+node:14057716192,Urban Wild,bar,42.3793581,-71.0737515,,,,,https://www.openstreetmap.org/node/14057716192
+node:14062750795,Farmacia,bar,42.3639479,-71.0535625,5 North Square Boston 02128,https://www.farmacianorthend.com/,We-Sa 17:00-24:00,,https://www.openstreetmap.org/node/14062750795
+node:14062756045,OFFSUIT,bar,42.3513511,-71.0577965,5 Utica Street Boston 02111,https://www.offsuitboston.com/,Tu-Su 17:00-01:00,,https://www.openstreetmap.org/node/14062756045
+node:14062768734,Extra Dirty Cocktail Club,bar,42.3653162,-71.0512709,326b Commercial Street Boston 02109,https://www.extradirtynorthend.com/,,,https://www.openstreetmap.org/node/14062768734
+node:14142799101,The Dubliner Irish Pub,pub,42.3597899,-71.0601171,2 Center Plaza 02108,http://www.thedublinerboston.com/,Mo-Fr 11:00-02:00; Sa-Su 10:00-02:00,,https://www.openstreetmap.org/node/14142799101
+node:14182746601,The Koji Club,bar,42.3617395,-71.1451466,1420 Soldiers Field Road,https://www.thekojiclub.com/,,,https://www.openstreetmap.org/node/14182746601
+node:14197467302,Tavern of Tales,bar,42.3318576,-71.098409,1478 Tremont Street 02120,https://www.tavernoftales.com/,Mo-Th 15:00-22:00; Fr-Sa 10:00-22:00; Su 10:00-21:00,,https://www.openstreetmap.org/node/14197467302
+node:14219796501,Namu Distilling Co.,bar,42.3266633,-71.1017471,89;91;97 Heath Street,,,,https://www.openstreetmap.org/node/14219796501
+way:29613565,Kelley Square Pub,bar,42.3762215,-71.0357189,84 Bennington Street East Boston 02128,https://www.kelleyssquarepub.com/,,,https://www.openstreetmap.org/way/29613565
+way:29649105,Dorchester Brewing Company,bar,42.322161,-71.06232,1246 Massachusetts Avenue Dorchester 02125,,,,https://www.openstreetmap.org/way/29649105
+way:29649278,The Banshee,bar,42.3190472,-71.0564811,"930,932 Dorchester Avenue Dorchester 02125",,,,https://www.openstreetmap.org/way/29649278
+way:29676864,Roundhead Brewing Company,pub,42.2467972,-71.1310117,1 Westinghouse Plaza,https://roundheadbrewing.com/,,,https://www.openstreetmap.org/way/29676864
+way:29680347,Article 24,pub,42.361937,-71.1422046,458 Western Avenue Boston 02135,,,,https://www.openstreetmap.org/way/29680347
+way:29884971,Midway Cafe,bar,42.3061915,-71.1074781,3496 Washington Street Jamaica Plain 02130,https://midwaycafe.com/,,,https://www.openstreetmap.org/way/29884971
+way:29965705,Barney's Grill,bar,42.3765081,-71.0337724,"297,299 Havre Street East Boston 02128",,,,https://www.openstreetmap.org/way/29965705
+way:29965784,El Diamante Bilares,bar,42.3719734,-71.0388135,71 Meridian Street East Boston 02128,,,,https://www.openstreetmap.org/way/29965784
+way:212122840,The Landing,bar,42.3597752,-71.0503384,296R State Street,,,,https://www.openstreetmap.org/way/212122840
+way:405513084,Wally's Cafe Jazz Club,nightclub,42.3406735,-71.0822887,427 Massachusetts Avenue Boston 02118,https://wallyscafe.com/index.html,,,https://www.openstreetmap.org/way/405513084
+way:408952605,N Farra,bar,42.3701816,-71.0393835,"127,129 Maverick Street East Boston 02128",,,,https://www.openstreetmap.org/way/408952605
+way:562552388,The Last Drop,bar,42.3503258,-71.1666365,596 Washington Street 02135,https://www.lastdropboston.com/,Mo-Su 12:00-02:00,,https://www.openstreetmap.org/way/562552388
+way:579008239,Pockets Billiard Club,bar,42.3861415,-71.0075861,981 Bennington Street East Boston 02128,,Mo-Su 19:00-02:00,,https://www.openstreetmap.org/way/579008239
+way:816310903,Trillium Brewing Company,pub,42.3440947,-71.1030545,401 Park Drive Boston 02215,https://www.trilliumbrewing.com/locations/fenway,,,https://www.openstreetmap.org/way/816310903
+way:917110453,The Quiet Few,bar,42.3670714,-71.0360345,331 Sumner Street East Boston 02128,,,,https://www.openstreetmap.org/way/917110453
+way:949744649,Medallo Bar,bar,42.3799005,-71.026807,"411,413 Chelsea Street East Boston 02128",,,,https://www.openstreetmap.org/way/949744649
+way:1219848286,The Lounge,bar,42.3681146,-71.015262,,,,,https://www.openstreetmap.org/way/1219848286
+way:1219923395,American Airlines Admirals Club,bar,42.3622388,-71.0197836,,,,,https://www.openstreetmap.org/way/1219923395
+way:1346823046,The Bebop,pub,42.346731,-71.088754,1116 Boylston Street Boston 02215,https://www.thebebopboston.com/,Mo-Fr 11:00-01:00; Sa-Su 09:00-01:00,,https://www.openstreetmap.org/way/1346823046
+way:1536993195,Downeast Pop-Up Bar,bar,42.3636504,-71.0340476,,,,,https://www.openstreetmap.org/way/1536993195
+way:1563657701,Fuller's Pub,bar,42.3508931,-71.1035825,,,,,https://www.openstreetmap.org/way/1563657701

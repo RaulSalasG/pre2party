@@ -1,0 +1,3169 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-05T21:22:02Z",
+    "timestamp_areas_base": "2026-12-05T21:22:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 464793771,
+  "lat": 42.3436416,
+  "lon": -71.0652939,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "117",
+    "addr:postcode": "02118",
+    "addr:street": "East Berkeley Street",
+    "alt_name": "J.J. Foley's",
+    "amenity": "bar",
+    "check_date": "2024-08-18",
+    "name": "J.J. Foley's Cafe",
+    "opening_hours": "Mo-Su 00:00-02:00, 10:30-24:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-617-728-9101",
+    "website": "https://www.jjfoleyscafe.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 573364420,
+  "lat": 42.3619187,
+  "lon": -71.0701194,
+  "tags": {
+    "amenity": "pub",
+    "name": "Liberty Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 666580254,
+  "lat": 42.2992353,
+  "lon": -71.0605875,
+  "tags": {
+    "amenity": "pub",
+    "name": "Blarney Stone"
+  }
+},
+{
+  "type": "node",
+  "id": 869470006,
+  "lat": 42.3581490,
+  "lon": -71.0617226,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "6",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Beacon Street",
+    "amenity": "pub",
+    "brewery": "yes",
+    "description": "Irish pub",
+    "name": "Emmet's",
+    "opening_hours": "Mo-Su 11:00-02:00",
+    "outdoor_seating": "no",
+    "phone": "+1-617-742-8565",
+    "reservation": "yes",
+    "website": "http://www.emmetsirishpubandrestaurant.com",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1059831793,
+  "lat": 42.3422326,
+  "lon": -71.0752954,
+  "tags": {
+    "amenity": "bar",
+    "name": "Sister Sorel"
+  }
+},
+{
+  "type": "node",
+  "id": 1317749092,
+  "lat": 42.3547148,
+  "lon": -71.0536691,
+  "tags": {
+    "amenity": "pub",
+    "name": "Biddy Early's",
+    "sport": "billiards"
+  }
+},
+{
+  "type": "node",
+  "id": 1326636203,
+  "lat": 42.3559525,
+  "lon": -71.0712576,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "84",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Beacon Street",
+    "amenity": "pub",
+    "name": "Cheers Beacon Hill",
+    "old_name": "Bull & Finch Pub",
+    "opening_hours": "11:00+",
+    "website": "https://cheersboston.com",
+    "wikidata": "Q1394532",
+    "wikipedia": "en:Cheers Beacon Hill"
+  }
+},
+{
+  "type": "node",
+  "id": 1356794763,
+  "lat": 42.3486678,
+  "lon": -71.0834071,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "867",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "brewery": "Allagash_White;Blue_Moon;Corona_Light;Downeast_Cider;Guinness;Harpoon_IPA;Jack's_Abby;Lagunitas;Lord_Hobo;Sam_Adams;Stella_Artois;Wormtown",
+    "email": "info@backbaysocialclub.com",
+    "level": "0,_-1",
+    "name": "Back Bay Social",
+    "phone": "+1-617-247-3200",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 1712229685,
+  "lat": 42.3461583,
+  "lon": -71.0433047,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "425",
+    "addr:postcode": "02210",
+    "addr:state": "MA",
+    "addr:street": "Summer Street",
+    "amenity": "bar",
+    "name": "Birch Bar",
+    "phone": "+1 617 532 4600"
+  }
+},
+{
+  "type": "node",
+  "id": 1712242950,
+  "lat": 42.3470437,
+  "lon": -71.0967137,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "82A",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "brewery": "yes",
+    "level": "-1",
+    "min_age": "21",
+    "name": "Bleacher Bar",
+    "outdoor_seating": "no",
+    "phone": "+1-617-262-2424",
+    "website": "https://www.bleacherbarboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1712242961,
+  "lat": 42.3473454,
+  "lon": -71.0951514,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "9",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "amenity": "pub",
+    "name": "The Lansdowne Pub",
+    "website": "https://www.lansdownepubboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1712257772,
+  "lat": 42.3501810,
+  "lon": -71.0484400,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "355",
+    "addr:postcode": "02210",
+    "addr:street": "Congress Street",
+    "amenity": "bar",
+    "email": "info@luckyslounge.com",
+    "name": "Lucky's Lounge",
+    "opening_hours": "Mo-Fr 11:00-02:00; Sa-Su 10:00-02:00",
+    "outdoor_seating": "no",
+    "phone": "+1 617 357 5825",
+    "phone:mnemonic": "+1 617 357 LUCK",
+    "website": "https://www.luckyslounge.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 1914779401,
+  "lat": 42.3418448,
+  "lon": -71.0872146,
+  "tags": {
+    "amenity": "pub",
+    "name": "Our House East"
+  }
+},
+{
+  "type": "node",
+  "id": 1947086625,
+  "lat": 42.3533994,
+  "lon": -71.0591955,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "28",
+    "addr:postcode": "02111",
+    "addr:street": "Kingston Street",
+    "amenity": "pub",
+    "name": "Good Life",
+    "opening_hours": "Mo-Fr 11:30-02:00; Sa 17:00-02:00",
+    "website": "https://www.goodlifebar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 1974991860,
+  "lat": 42.3190544,
+  "lon": -71.0565566,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Banshee"
+  }
+},
+{
+  "type": "node",
+  "id": 2129780852,
+  "lat": 42.3507726,
+  "lon": -71.0583898,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "162",
+    "addr:postcode": "02111",
+    "addr:state": "MA",
+    "addr:street": "Lincoln Street",
+    "amenity": "pub",
+    "brewery": "yes",
+    "email": "cornerpubboston@gmail.com",
+    "min_age": "21",
+    "name": "The Corner Pub",
+    "opening_hours": "Mo-Tu 12:00-20:00; We 12:00-21:00; Th-Fr 12:00-22:00; Sa 12:00-19:00",
+    "outdoor_seating": "yes",
+    "phone": "+1-617-542-7080",
+    "website": "https://cornerpubboston.net/"
+  }
+},
+{
+  "type": "node",
+  "id": 2182381076,
+  "lat": 42.3565905,
+  "lon": -71.0527728,
+  "tags": {
+    "addr:housenumber": "184",
+    "addr:street": "High Street",
+    "alt_name": "Howl at the Moon (Boston)",
+    "amenity": "bar",
+    "name": "Howl at the Moon",
+    "opening_hours": "Th 16:00-02:00, Fr,Sa 18:00-02:00",
+    "website": "https://www.howlatthemoon.com/locations/location-boston"
+  }
+},
+{
+  "type": "node",
+  "id": 2230702564,
+  "lat": 42.3363699,
+  "lon": -71.1504142,
+  "tags": {
+    "addr:city": "Brighton",
+    "addr:housenumber": "1960",
+    "addr:street": "Beacon Street",
+    "amenity": "bar",
+    "name": "Cityside American Tavern",
+    "opening_hours": "Mo,Tu,We 11:30-01:00, Th,Fr 11:30-02:00, Sa 10:00-02:00, Su 10:00-01:00",
+    "phone": "+1-617-566-1002",
+    "website": "http://www.citysidebar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2248458142,
+  "lat": 42.3552498,
+  "lon": -71.0623372,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "21",
+    "addr:street": "Temple Place",
+    "amenity": "bar",
+    "name": "jm Curley",
+    "opening_hours": "Mo-Su 11:30-01:45",
+    "website": "http://jmcurleyboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2350330782,
+  "lat": 42.3501216,
+  "lon": -71.0893601,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "421",
+    "addr:postcode": "02115",
+    "addr:state": "MA",
+    "addr:street": "Marlborough Street",
+    "amenity": "pub",
+    "brewery": "yes",
+    "check_date": "2023-06-04",
+    "level": "-1",
+    "name": "The Corner Tavern",
+    "opening_hours": "12:00-02:00",
+    "outdoor_seating": "no",
+    "phone": "+1 617 262 5555",
+    "website": "https://www.thecornerboston.com/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2378753563,
+  "lat": 42.3347313,
+  "lon": -71.1020151,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Squealing Pig"
+  }
+},
+{
+  "type": "node",
+  "id": 2565713387,
+  "lat": 42.3380229,
+  "lon": -71.0356837,
+  "tags": {
+    "addr:housenumber": "837",
+    "addr:street": "Summer Street",
+    "amenity": "bar",
+    "check_date": "2024-08-18",
+    "name": "Murphy's Law",
+    "website": "http://www.murphyslawbar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2687238417,
+  "lat": 42.3617779,
+  "lon": -71.0251466,
+  "tags": {
+    "amenity": "bar",
+    "level": "2",
+    "name": "Boston Bruins",
+    "opening_hours": "PH,Mo-Su 11:00-19:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2700809517,
+  "lat": 42.3610059,
+  "lon": -71.0666758,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "228",
+    "addr:postcode": "02114",
+    "addr:street": "Cambridge Street",
+    "amenity": "pub",
+    "name": "The Hill Tavern",
+    "website": "http://www.thehilltavern.com",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 2700809528,
+  "lat": 42.3604302,
+  "lon": -71.0706360,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "149",
+    "addr:postcode": "02114",
+    "addr:street": "Charles Street",
+    "amenity": "bar",
+    "check_date:opening_hours": "2022-06-11",
+    "indoor_seating": "yes",
+    "name": "Beacon Hill Pub",
+    "opening_hours:signed": "no",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2708165888,
+  "lat": 42.3651059,
+  "lon": -71.0609947,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "168",
+    "addr:postcode": "02114",
+    "addr:street": "Canal Street",
+    "amenity": "bar",
+    "name": "Sullivan's Tap",
+    "opening_hours": "12:00-01:00"
+  }
+},
+{
+  "type": "node",
+  "id": 2708165909,
+  "lat": 42.3638369,
+  "lon": -71.0591047,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "57",
+    "addr:postcode": "02114",
+    "addr:street": "Canal Street",
+    "amenity": "pub",
+    "name": "Grand Canal",
+    "opening_hours": "11:00-02:00",
+    "website": "https://grandcanalboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2708165939,
+  "lat": 42.3645820,
+  "lon": -71.0624441,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "85",
+    "addr:postcode": "02114",
+    "addr:street": "Causeway Street",
+    "amenity": "pub",
+    "name": "The Harp",
+    "website": "https://www.harpboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 2778694306,
+  "lat": 42.3571582,
+  "lon": -71.0607809,
+  "tags": {
+    "amenity": "bar",
+    "name": "Barracuda Tavern"
+  }
+},
+{
+  "type": "node",
+  "id": 3046596085,
+  "lat": 42.3506611,
+  "lon": -71.0662113,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "100",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Warrenton Street",
+    "amenity": "nightclub",
+    "contact:email": "info@rumorboston.com",
+    "name": "Rumor",
+    "note": "Trendy nightclub, dress well",
+    "phone": "+1 617 422 0045",
+    "website": "http://rumorboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 3110365780,
+  "lat": 42.3463152,
+  "lon": -71.0729011,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "100",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Chandler Street",
+    "amenity": "pub",
+    "food": "yes",
+    "level": "0",
+    "name": "DeLux Café",
+    "opening_hours": "Tu-Su 17:00-23:00",
+    "outdoor_seating": "no",
+    "phone": "+1-617-338-5258",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 3584546629,
+  "lat": 42.3607148,
+  "lon": -71.0567346,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2026-10-23",
+    "name": "White Bull Tavern"
+  }
+},
+{
+  "type": "node",
+  "id": 4045929117,
+  "lat": 42.3005521,
+  "lon": -71.1128599,
+  "tags": {
+    "addr:housenumber": "3700",
+    "addr:street": "Washington Street",
+    "amenity": "pub",
+    "name": "Eugene O'Neills",
+    "opening_hours:signed": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4058896650,
+  "lat": 42.3111920,
+  "lon": -71.1146680,
+  "tags": {
+    "addr:city": "Jamaica Plain",
+    "addr:housenumber": "723",
+    "addr:postcode": "02130",
+    "addr:state": "MA",
+    "addr:street": "Centre Street",
+    "amenity": "pub",
+    "contact:facebook": "https://www.facebook.com/costellos.plain",
+    "email": "costellos617@yahoo.com",
+    "name": "Costello's Tavern",
+    "opening_hours": "Mo-We 16:00-02:00; Th-Su 11:00-02:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-617-522-9263"
+  }
+},
+{
+  "type": "node",
+  "id": 4059105771,
+  "lat": 42.3050894,
+  "lon": -71.1145161,
+  "tags": {
+    "addr:city": "Jamaica Plain",
+    "addr:housenumber": "144",
+    "addr:postcode": "02130",
+    "addr:state": "MA",
+    "addr:street": "South Street",
+    "amenity": "pub",
+    "brewery": "yes",
+    "check_date:opening_hours": "2025-09-09",
+    "email": "info@jeaniejohnstonpub.com",
+    "name": "Jeanie Johnston Pub & Grill",
+    "opening_hours": "Mo-Su 12:00-24:00",
+    "opening_hours:signed": "no",
+    "payment:american_express": "yes",
+    "payment:cash": "yes",
+    "payment:discover_card": "yes",
+    "payment:jcb": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+1-617-983-9432",
+    "smoking": "outside",
+    "website": "https://jeaniejohnstonpub.com/",
+    "website:menu": "https://jeaniejohnstonpub.com/menu.html"
+  }
+},
+{
+  "type": "node",
+  "id": 4064444128,
+  "lat": 42.3593344,
+  "lon": -71.0541860,
+  "tags": {
+    "addr:housenumber": "148",
+    "addr:street": "State Street",
+    "amenity": "bar",
+    "name": "The Ginger Man",
+    "website": "http://gingerman-bos.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4370198940,
+  "lat": 42.3600431,
+  "lon": -71.0554328,
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:postcode": "02109",
+    "addr:street": "South Market Street",
+    "amenity": "bar",
+    "name": "Cheers Faneuil Hall",
+    "name:en": "Cheers Faneuil Hall",
+    "phone": "+1 617 227 0150"
+  }
+},
+{
+  "type": "node",
+  "id": 4421257467,
+  "lat": 42.3538790,
+  "lon": -71.0482573,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "70",
+    "addr:postcode": "02210",
+    "addr:state": "MA",
+    "addr:street": "Sleeper Street",
+    "amenity": "bar",
+    "check_date": "2026-05-31",
+    "level": "7",
+    "location": "roof",
+    "min_age": "21",
+    "name": "Lookout Rooftop & Bar",
+    "opening_hours": "11:00-23:30",
+    "operator": "Envoy Hotel",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-617-530-1559",
+    "website": "https://www.envoyrooftop.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4421257471,
+  "lat": 42.3479524,
+  "lon": -71.0396228,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "606",
+    "addr:postcode": "02210",
+    "addr:state": "MA",
+    "addr:street": "Congress Street",
+    "amenity": "bar",
+    "name": "Capiz Bar & Lounge",
+    "phone": "+1-617-334-2215"
+  }
+},
+{
+  "type": "node",
+  "id": 4477469398,
+  "lat": 42.3821725,
+  "lon": -71.0793661,
+  "tags": {
+    "addr:housenumber": "108",
+    "addr:postcode": "02129",
+    "addr:street": "Cambridge Street",
+    "amenity": "pub",
+    "cuisine": "irish",
+    "name": "Tavern At the End of the World",
+    "opening_hours": "Mo-Su 10:00-02:00",
+    "phone": "+1 617 241 4999",
+    "website": "https://www.tavernattheendoftheworld.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4517326093,
+  "lat": 42.3473311,
+  "lon": -71.0945338,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "1",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "amenity": "bar",
+    "name": "Loretta's Last Call",
+    "phone": "+1-617-421-9595",
+    "website": "https://www.lorettaslastcall.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4727366612,
+  "lat": 42.3496646,
+  "lon": -71.1332775,
+  "tags": {
+    "amenity": "bar",
+    "name": "Hopewell Bar + Kitchen",
+    "opening_hours": "Mo-Fr 11:30-02:00, Sa,Su 10:00-02:00",
+    "sport": "billiards",
+    "website": "https://www.hopewellboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4727366613,
+  "lat": 42.3501476,
+  "lon": -71.1321040,
+  "tags": {
+    "addr:housenumber": "1249",
+    "addr:street": "Commonwealth Avenue",
+    "amenity": "bar",
+    "name": "The Avenue",
+    "opening_hours": "Mo-Su 11:00-02:00",
+    "website": "https://www.avenuebar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4727380455,
+  "lat": 42.3531162,
+  "lon": -71.1343879,
+  "tags": {
+    "addr:city": "Allston",
+    "addr:housenumber": "200",
+    "addr:postcode": "02134",
+    "addr:state": "MA",
+    "addr:street": "Brighton Avenue",
+    "amenity": "bar",
+    "contact:facebook": "silhouette200",
+    "contact:instagram": "thesilhouetteallston",
+    "contact:twitter": "Silhouette200",
+    "name": "The Silhouette Lounge",
+    "opening_hours": "Mo-Fr 16:00-01:00; Sa-Su 14:00-01:00",
+    "phone": "+1-617-206-4565",
+    "short_name": "The Sil",
+    "sport": "billiards",
+    "website": "https://www.silhouetteallston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4727635992,
+  "lat": 42.3472132,
+  "lon": -71.0854097,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "50",
+    "addr:postcode": "02115",
+    "addr:state": "MA",
+    "addr:street": "Dalton Street",
+    "amenity": "pub",
+    "brewery": "yes",
+    "club": "mug",
+    "colour": "red",
+    "contact:facebook": "https://www.facebook.com/BukowskiBoston/",
+    "contact:instagram": "https://www.instagram.com/bukowskitavern/",
+    "cuisine": "american",
+    "email": "bukowskitavern@yahoo.com",
+    "microbrewery": "yes",
+    "min_age": "21",
+    "name": "Bukowski Tavern",
+    "name:etymology:wikidata": "Q76409",
+    "name:etymology:wikipedia": "en:Charles Bukowski",
+    "opening_hours": "Tu-Th 17:00-01:00; Fr-Su 12:00-01:00",
+    "outdoor_seating": "no",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "phone": "+1-617-437-9999",
+    "start_date": "1998",
+    "toilets:wheelchair": "no",
+    "website": "https://bukowski-tavern.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 4738704880,
+  "lat": 42.3496292,
+  "lon": -71.1059547,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "722",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Commonwealth Avenue",
+    "amenity": "bar",
+    "ele": "-1",
+    "indoor_seating": "yes",
+    "name": "Dugout Cafe",
+    "opening_hours": "11:30-02:00",
+    "outdoor_seating": "no",
+    "phone": "+1 617 247 8656",
+    "smoking": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 4739780521,
+  "lat": 42.3644568,
+  "lon": -71.0617544,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "197",
+    "addr:postcode": "02114",
+    "addr:state": "MA",
+    "addr:street": "Portland Street",
+    "amenity": "bar",
+    "name": "McGann's Irish Pub",
+    "phone": "+1 617 227 4059",
+    "theme": "irish",
+    "website": "https://www.mcgannsirishpub.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 4739784224,
+  "lat": 42.3483721,
+  "lon": -71.0843802,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "911",
+    "addr:postcode": "02115",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "amenity": "bar",
+    "heritage:website": "https://savingplaces.org/stories/historic-bars-mcgreevys-3rd-base-saloon-boston#.X1mY7mhKiUk",
+    "name": "McGreevy's",
+    "opening_hours": "Mo-Sa 11:00-02:00",
+    "outdoor_seating": "no",
+    "phone": "+1-617-262-0911",
+    "website": "https://www.mcgreevysboston.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4739798321,
+  "lat": 42.3616934,
+  "lon": -71.0565718,
+  "tags": {
+    "addr:housenumber": "108",
+    "addr:postcode": "02109",
+    "addr:street": "Blackstone Street",
+    "amenity": "bar",
+    "name": "Durty Nelly's",
+    "opening_hours": "Mo-Su 11:00-02:00",
+    "phone": "+1 617 742 2090",
+    "website": "http://mobile.dudasite.com/site/somerspubscom?url=http%3A%2F%2Fwww.somerspubs.com%2Fdurty-nellys.html#2936"
+  }
+},
+{
+  "type": "node",
+  "id": 4739810321,
+  "lat": 42.3537530,
+  "lon": -71.0590633,
+  "tags": {
+    "addr:housenumber": "21",
+    "addr:postcode": "02111",
+    "addr:street": "Kingston Street",
+    "amenity": "bar",
+    "name": "JJ Foleys Bar & Grille",
+    "outdoor_seating": "no",
+    "phone": "+1 617 695 2529",
+    "website": "http://www.jjfoleys.com/location.html"
+  }
+},
+{
+  "type": "node",
+  "id": 4867297121,
+  "lat": 42.3581795,
+  "lon": -71.0615308,
+  "tags": {
+    "addr:housenumber": "6B",
+    "addr:street": "Beacon Street",
+    "amenity": "bar",
+    "name": "Roxanne's",
+    "old_name": "6B Lounge",
+    "phone": "+1-617-742-0306"
+  }
+},
+{
+  "type": "node",
+  "id": 4903011569,
+  "lat": 42.3144447,
+  "lon": -71.1032234,
+  "tags": {
+    "addr:city": "Jamaica Plain",
+    "addr:housenumber": "30",
+    "addr:postcode": "02130",
+    "addr:state": "MA",
+    "addr:street": "Germania Street",
+    "amenity": "bar",
+    "brewery": "yes;various",
+    "name": "Sam Adams Boston Brewery",
+    "opening_hours": "Mo-Fr 12:00-21:00; Sa 11:00-21:00; Su 11:00-18:00",
+    "outdoor_seating": "yes",
+    "website": "https://samadamsbostonbrewery.com/",
+    "website:menu": "https://samadamsbostonbrewery.com/whats-on-tap"
+  }
+},
+{
+  "type": "node",
+  "id": 4903031616,
+  "lat": 42.3220030,
+  "lon": -71.1093643,
+  "tags": {
+    "addr:city": "Jamaica Plain",
+    "addr:housenumber": "378",
+    "addr:postcode": "02130",
+    "addr:state": "MA",
+    "addr:street": "Centre Street",
+    "amenity": "pub",
+    "brewery": "various",
+    "contact:facebook": "https://www.facebook.com/people/The-Behan/100041521071933/",
+    "email": "info@brendanbehanjp.com",
+    "name": "Brendan Behan Pub",
+    "opening_hours": "Mo-Su 12:00-01:00",
+    "phone": "+1-617-522-5386",
+    "website": "https://www.brendanbehanjp.com/",
+    "website:menu": "https://www.brendanbehanjp.com/menu-1"
+  }
+},
+{
+  "type": "node",
+  "id": 4971417654,
+  "lat": 42.3617162,
+  "lon": -71.0203912,
+  "tags": {
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "check_date": "2025-06-22",
+    "indoor_seating": "yes",
+    "level": "2",
+    "name": "Samuel Adams Brewhouse",
+    "opening_hours": "Mo-Su 08:00-20:00",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5052549635,
+  "lat": 42.3576683,
+  "lon": -71.0535739,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "77",
+    "addr:postcode": "02109",
+    "addr:state": "MA",
+    "addr:street": "Broad Street",
+    "amenity": "pub",
+    "internet_access": "wlan",
+    "name": "Mr. Dooley's"
+  }
+},
+{
+  "type": "node",
+  "id": 5058623522,
+  "lat": 42.3418295,
+  "lon": -71.0805559,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "535",
+    "addr:postcode": "02118",
+    "addr:street": "Columbus Avenue",
+    "amenity": "pub",
+    "name": "Five Horses Tavern - South End",
+    "phone": "+1 617-936-3930",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.fivehorsestavern.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5212997930,
+  "lat": 42.3615079,
+  "lon": -71.0568617,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "11",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Marshall Street",
+    "amenity": "pub",
+    "check_date:opening_hours": "2026-10-23",
+    "description": "Historic Irish pub offers bar bites, a vibrant scene & live bands on weekend nights.",
+    "name": "The Green Dragon Tavern",
+    "opening_hours": "Mo-Su 11:00-02:00",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5273490730,
+  "lat": 42.3554002,
+  "lon": -71.0615407,
+  "tags": {
+    "addr:housenumber": "2",
+    "addr:street": "Winter Place",
+    "amenity": "nightclub",
+    "contact:facebook": "yvonnesboston",
+    "contact:instagram": "yvonnesboston",
+    "name": "Yvonne's",
+    "opening_hours": "Su-Th 17:00-01:00, Fr-Sa 16:00-02:00",
+    "opening_hours:kitchen": "Su-Th 17:00-23:00, Fr-Sa 16:00-23:00",
+    "opening_hours:url": "https://www.yvonnesboston.com/location/yvonnes-boston/",
+    "phone": "+1-617-267-0047",
+    "reservation:website": "https://www.sevenrooms.com/reservations/yvonneboston",
+    "website": "https://www.yvonnesboston.com/",
+    "website:menu": "https://www.yvonnesboston.com/menus/"
+  }
+},
+{
+  "type": "node",
+  "id": 5380529422,
+  "lat": 42.3674151,
+  "lon": -71.0154702,
+  "tags": {
+    "amenity": "pub",
+    "indoor_seating": "yes",
+    "level": "2",
+    "name": "Mija Cantina & Tequila Bar",
+    "opening_hours": "Mo-Su 06:00-20:00+",
+    "outdoor_seating": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 5380559022,
+  "lat": 42.3658600,
+  "lon": -71.0155014,
+  "tags": {
+    "amenity": "pub",
+    "level": "2",
+    "name": "Boston Beer Works"
+  }
+},
+{
+  "type": "node",
+  "id": 5380572921,
+  "lat": 42.3630328,
+  "lon": -71.0175853,
+  "tags": {
+    "amenity": "pub",
+    "check_date": "2025-09-13",
+    "check_date:opening_hours": "2025-05-31",
+    "level": "2",
+    "name": "Not Your Average Joe’s",
+    "opening_hours": "Mo-Su 05:00-24:00+",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 5760884091,
+  "lat": 42.3571096,
+  "lon": -71.0600365,
+  "tags": {
+    "amenity": "bar",
+    "name": "Mast'"
+  }
+},
+{
+  "type": "node",
+  "id": 5813200953,
+  "lat": 42.3583073,
+  "lon": -71.0532950,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "171",
+    "addr:postcode": "02109",
+    "addr:state": "MA",
+    "addr:street": "Milk Street",
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "check_date": "2024-04-13",
+    "contact:facebook": "https://www.facebook.com/CoogansBoston/",
+    "contact:instagram": "https://www.instagram.com/coogans_boston/",
+    "contact:twitter": "https://twitter.com/coogansboston",
+    "facebook": "https://www.facebook.com/CoogansBoston/",
+    "name": "Coogan‘s",
+    "opening_hours": "Tu 16:00-22:00; We 12:00-22:00; Th 12:00-25:00; Fr-Sa 12:00-26:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1-617-741-3380",
+    "twitter": "https://twitter.com/coogansboston",
+    "website": "https://www.coogansboston.com/",
+    "website:menu": "https://www.coogansboston.com/menu/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6129408327,
+  "lat": 42.3565230,
+  "lon": -71.0600136,
+  "tags": {
+    "amenity": "bar",
+    "name": "Sidebar",
+    "opening_hours": "Mo-Sa 11:00-01:00, Su 12:00-01:00"
+  }
+},
+{
+  "type": "node",
+  "id": 6135655433,
+  "lat": 42.3581085,
+  "lon": -71.0587158,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "14",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Pi Alley",
+    "amenity": "pub",
+    "contact:facebook": "https://facebook.com/thealleybarboston",
+    "lgbtq": "primary",
+    "name": "The Alley Bar",
+    "opening_hours": "14:00-02:00",
+    "phone": "+1 617 263-1449",
+    "sport": "billiards",
+    "website": "http://www.thealleybar.com"
+  }
+},
+{
+  "type": "node",
+  "id": 6166939695,
+  "lat": 42.2992125,
+  "lon": -71.1138118,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "30",
+    "addr:postcode": "02130",
+    "addr:state": "MA",
+    "addr:street": "Hyde Park Avenue",
+    "amenity": "bar",
+    "name": "J.J. Foley's Fireside Tavern",
+    "opening_hours": "11:00-24:00",
+    "phone": "+16175249849"
+  }
+},
+{
+  "type": "node",
+  "id": 6185151434,
+  "lat": 42.3475080,
+  "lon": -71.0337861,
+  "tags": {
+    "amenity": "bar",
+    "brewery": "yes",
+    "check_date": "2023-10-23",
+    "name": "Harpoon Brewery Beer Hall",
+    "opening_hours": "Mo-Tu,Su 12:00-20:00; We 12:00-20:30; Th 12:00-21:00; Fr-Sa 12:00-22:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 6482887979,
+  "lat": 42.3604815,
+  "lon": -71.0549520,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2023-11-04",
+    "name": "J.J. Donovan's Tavern"
+  }
+},
+{
+  "type": "node",
+  "id": 6617314949,
+  "lat": 42.3603045,
+  "lon": -71.0554557,
+  "tags": {
+    "amenity": "bar",
+    "name": "MIJA Cantina"
+  }
+},
+{
+  "type": "node",
+  "id": 6638660610,
+  "lat": 42.3609194,
+  "lon": -71.0568050,
+  "tags": {
+    "amenity": "bar",
+    "name": "Tiki Cove"
+  }
+},
+{
+  "type": "node",
+  "id": 6638662459,
+  "lat": 42.3609935,
+  "lon": -71.0568027,
+  "tags": {
+    "amenity": "bar",
+    "name": "Hennessey's",
+    "origin": "irish"
+  }
+},
+{
+  "type": "node",
+  "id": 7167369784,
+  "lat": 42.3642404,
+  "lon": -71.0327908,
+  "tags": {
+    "amenity": "bar",
+    "craft": "brewery",
+    "name": "Downeast Cider",
+    "opening_hours": "Th 17:00-20:00; Fr 17:00-21:00; Sa 11:00-20:00; Su 12:00-19:00",
+    "website": "https://www.downeastcider.com"
+  }
+},
+{
+  "type": "node",
+  "id": 7535642212,
+  "lat": 42.3484206,
+  "lon": -71.0842079,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "903",
+    "addr:postcode": "02115",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "amenity": "bar",
+    "email": "lironboylston@gmail.com",
+    "name": "Lir",
+    "opening_hours:covid19": "off",
+    "phone": "+1-617-778-0089",
+    "website": "https://www.lironboylston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7535710987,
+  "lat": 42.3492607,
+  "lon": -71.0797749,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "710",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "amenity": "pub",
+    "email": "info@solasboston.com",
+    "name": "Sólás Irish Pub",
+    "opening_hours": "Mo-Su 11:00-02:00",
+    "phone": "+1-617-933-4803",
+    "website": "https://www.solasboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7539441335,
+  "lat": 42.3482396,
+  "lon": -71.0787107,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "90",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Exeter Street",
+    "amenity": "nightclub",
+    "level": "0",
+    "name": "Storyville",
+    "opening_hours:covid19": "off",
+    "phone": "+1-617-236-1134",
+    "website": "https://www.facebook.com/StoryvilleBoston/",
+    "wikidata": "Q2352319",
+    "wikipedia": "en:Storyville (nightclub)"
+  }
+},
+{
+  "type": "node",
+  "id": 7600552462,
+  "lat": 42.3473160,
+  "lon": -71.0981960,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "62",
+    "addr:postcode": "02115",
+    "addr:state": "MA",
+    "addr:street": "Brookline Avenue",
+    "amenity": "bar",
+    "brewery": "yes",
+    "min_age": "21",
+    "name": "Cask 'n Flagon",
+    "outdoor_seating": "yes",
+    "website": "https://casknflagon.com/locations/boston/",
+    "wikidata": "Q5048957",
+    "wikipedia": "en:Cask'n Flagon"
+  }
+},
+{
+  "type": "node",
+  "id": 7601054769,
+  "lat": 42.3452714,
+  "lon": -71.0963611,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "1265",
+    "addr:postcode": "02115",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "level": "1",
+    "min_age": "21",
+    "name": "SOJUba",
+    "outdoor_seating": "yes",
+    "website": "https://www.sojubaboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7603989913,
+  "lat": 42.3470487,
+  "lon": -71.0984891,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "82",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "brewery": "yes",
+    "email": "info@gameonboston.com",
+    "level": "-1",
+    "min_age": "21",
+    "name": "Game On!",
+    "outdoor_seating": "no",
+    "phone": "+1-617-351-7001",
+    "smoking": "no",
+    "website": "https://gameonboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7605546623,
+  "lat": 42.3473233,
+  "lon": -71.0949032,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "5",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "amenity": "bar",
+    "name": "Bill's Bar",
+    "outdoor_seating": "no",
+    "website": "https://www.billsbarboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7605546624,
+  "lat": 42.3473229,
+  "lon": -71.0947146,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "3",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "amenity": "pub",
+    "check_date": "2024-07-12",
+    "microbrewery": "yes",
+    "name": "Cheeky Monkey Brewing Co.",
+    "opening_hours": "Su 12:00-22:00; Mo 15:00-22:00; Tu-We 15:00-23:00; Th 15:00-25:00; Fr 15:00-26:00; Sa 12:00-26:00",
+    "operator": "Bowlero Corporation",
+    "outdoor_seating": "yes",
+    "phone": "+1-617-859-0030",
+    "website": "https://www.luckystrikeent.com/location/cheeky-monkey-brewing-co",
+    "website:menu": "https://www.luckystrikeent.com/sites/luckystrike/files/2024-01/LuckyStrike_Cheeky-Monkey_Menu.pdf"
+  }
+},
+{
+  "type": "node",
+  "id": 7606962996,
+  "lat": 42.3474068,
+  "lon": -71.0959362,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "15",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "amenity": "bar",
+    "capacity": "100",
+    "name": "Foundation Room",
+    "not:brand:wikidata": "Q648898",
+    "opening_hours": "We-Sa 17:00-22:00",
+    "operator": "House of Blues",
+    "website": "https://www.houseofblues.com/boston/fr"
+  }
+},
+{
+  "type": "node",
+  "id": 7609709436,
+  "lat": 42.3617656,
+  "lon": -71.0569604,
+  "tags": {
+    "amenity": "pub",
+    "name": "The Point",
+    "opening_hours": "Mo-We 11:00-23:30, Th,Fr 11:00-02:00, Sa 10:00-02:00, Su 10:00-24:00"
+  }
+},
+{
+  "type": "node",
+  "id": 7613420808,
+  "lat": 42.3460342,
+  "lon": -71.0987783,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "19-21",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Jersey Street",
+    "amenity": "pub",
+    "name": "The Bullpen Kitchen + Tap",
+    "phone": "+1-617-247-3353",
+    "website": "https://www.thebullpenboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7618596856,
+  "lat": 42.3583818,
+  "lon": -71.0617130,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "11",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Beacon Street",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "brewery": "yes",
+    "name": "Carrie Nation",
+    "website": "http://www.carrienationcocktailclub.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7623947955,
+  "lat": 42.3591540,
+  "lon": -71.0544674,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bostonia Public House"
+  }
+},
+{
+  "type": "node",
+  "id": 7641684551,
+  "lat": 42.3673628,
+  "lon": -71.0594069,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "1",
+    "addr:postcode": "02114",
+    "addr:state": "MA",
+    "addr:street": "Lovejoy Wharf",
+    "addr:unit": "Suite 101",
+    "amenity": "pub",
+    "microbrewery": "yes",
+    "name": "Night Shift Brewing",
+    "product": "beer",
+    "website": "https://nightshiftbrewing.com/locations/lovejoy-wharf/"
+  }
+},
+{
+  "type": "node",
+  "id": 7645031454,
+  "lat": 42.3597810,
+  "lon": -71.0503275,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "1",
+    "addr:postcode": "02129",
+    "addr:state": "MA",
+    "addr:street": "Long Wharf",
+    "amenity": "bar",
+    "brewery": "yes",
+    "check_date": "2026-11-29",
+    "name": "The Landing at Long Wharf",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7711828639,
+  "lat": 42.3439541,
+  "lon": -71.1009542,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "1377",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "amenity": "bar",
+    "email": "info@foolserrandboston.com",
+    "name": "Fool's Errand",
+    "website": "https://www.foolserrandboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7762653856,
+  "lat": 42.3474367,
+  "lon": -71.0974877,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "49",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Lansdowne Street",
+    "amenity": "bar",
+    "brewery": "yes",
+    "cuisine": "pizza;sausage",
+    "email": "thedeck@livenation.com",
+    "level": "1",
+    "min_age": "21",
+    "name": "The Deck on Lansdowne",
+    "note": "Open until October 2020",
+    "opening_hours": "Th-Fr 16:00-22:00; Sa 15:00-23:00; Su 15:00-21:00",
+    "operator": "House of Blues Boston",
+    "outdoor_seating": "yes",
+    "payment:mobile_app": "Rooam",
+    "phone": "+1-617-960-8315",
+    "reservation": "yes",
+    "start_date": "2020-06-26",
+    "website": "https://www.houseofblues.com/boston/the-deck-on-lansdowne"
+  }
+},
+{
+  "type": "node",
+  "id": 7763953734,
+  "lat": 42.3474168,
+  "lon": -71.0981290,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "62",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Brookline Avenue",
+    "amenity": "nightclub",
+    "name": "Oliver's",
+    "phone": "+1-617-536-4840"
+  }
+},
+{
+  "type": "node",
+  "id": 7776200191,
+  "lat": 42.3485631,
+  "lon": -71.0938602,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "476",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Commonwealth Avenue",
+    "amenity": "bar",
+    "brewery": "yes",
+    "contact:facebook": "https://www.facebook.com/thekenmoreBOS/",
+    "contact:instagram": "https://www.instagram.com/thekenmoreboston/",
+    "email": "thekenmore476@gmail.com",
+    "indoor_seating": "yes",
+    "min_age": "21",
+    "name": "The Kenmore",
+    "opening_hours": "Mo-We 11:00-01:00, Su 10:00-01:00, Th-Sa 11:00-02:00",
+    "outdoor_seating": "yes",
+    "phone": "+1-617-266-6662",
+    "website": "https://www.thekenmorebar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7778321759,
+  "lat": 42.3596782,
+  "lon": -71.0565790,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "60",
+    "addr:postcode": "02109",
+    "addr:state": "MA",
+    "addr:street": "State Street",
+    "amenity": "pub",
+    "brand:wikidata": "Q21286736",
+    "brand:wikipedia": "en:Samuel Adams (beer)",
+    "email": "btapsupport@bostonbeer.com",
+    "microbrewery": "yes",
+    "min_age": "21",
+    "name": "Samuel Adams Taproom",
+    "opening_hours": "Su-Th 11:30-21:00; Fr,Sa 11:30-22:00",
+    "outdoor_seating": "yes",
+    "phone": "+1-617-466-6418",
+    "website": "https://www.samueladams.com/taprooms#bostontaproom"
+  }
+},
+{
+  "type": "node",
+  "id": 7779510077,
+  "lat": 42.3583275,
+  "lon": -71.0703958,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "77",
+    "addr:postcode": "02114",
+    "addr:state": "MA",
+    "addr:street": "Charles Street",
+    "amenity": "pub",
+    "contact:facebook": "https://www.facebook.com/SevensAle",
+    "contact:instagram": "https://www.instagram.com/sevensboston/",
+    "name": "The Sevens",
+    "opening_hours:signed": "no",
+    "phone": "+1-617-523-9074"
+  }
+},
+{
+  "type": "node",
+  "id": 7781917227,
+  "lat": 42.3659293,
+  "lon": -71.0614468,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "110",
+    "addr:postcode": "02114",
+    "addr:state": "MA",
+    "addr:street": "Causeway Street",
+    "amenity": "bar",
+    "brand:wikidata": "Q12057690",
+    "check_date": "2023-05-30",
+    "email": "info@guyscocina.com",
+    "layer": "1",
+    "level": "1",
+    "min_age": "21",
+    "name": "Guy Fieri’s Tequila Cocina",
+    "operator": "Big Night Entertainment Group",
+    "outdoor_seating": "no",
+    "phone": "+1-617-896-5222",
+    "website": "https://www.guyscocina.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7814662846,
+  "lat": 42.3574423,
+  "lon": -71.0607367,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "90",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Tremont Street",
+    "amenity": "bar",
+    "contact:instagram": "https://www.instagram.com/bettersortsboston/",
+    "email": "info@bettersortsboston.com",
+    "level": "1",
+    "min_age": "21",
+    "name": "Better Sorts Social Club",
+    "opening_hours:covid19": "off",
+    "operator": "Kimpton Hotel & Restaurant Group, LLC",
+    "outdoor_seating": "no",
+    "phone": "+1-617-772-5834",
+    "reservation": "yes",
+    "website": "https://bettersortsboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7818703208,
+  "lat": 42.3662838,
+  "lon": -71.0618415,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "100",
+    "addr:postcode": "02114",
+    "addr:state": "MA",
+    "addr:street": "Legends Way",
+    "amenity": "pub",
+    "brewery": "yes",
+    "direction": "225",
+    "layer": "0",
+    "level": "0",
+    "location": "indoor",
+    "name": "Track Zero Taproom",
+    "opening_hours": "\"temporarily closed\"",
+    "operator": "Jack’s Abby Craft Lagers",
+    "outdoor_seating": "no",
+    "seats": "32",
+    "website": "https://www.tdgarden.com/plan-your-visit/food-drink/lounges-bars"
+  }
+},
+{
+  "type": "node",
+  "id": 7888191412,
+  "lat": 42.3454220,
+  "lon": -71.0642690,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "11",
+    "addr:postcode": "02118",
+    "addr:state": "MA",
+    "addr:street": "William E. Mullins Way",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "bar": "yes",
+    "contact:facebook": "https://www.facebook.com/shoreleavebos",
+    "contact:instagram": "https://www.instagram.com/shoreleavebos/",
+    "drink:beer": "yes",
+    "drink:cocktail": "yes",
+    "drink:wine": "yes",
+    "email": "info@shoreleaveboston.com",
+    "level": "0;-1",
+    "location": "underground;outdoor",
+    "microbrewery": "no",
+    "name": "Shore Leave",
+    "opening_hours": "We-Th 17:00-22:00; Fr 17:00-23:00; Sa 13:00-23:00; Su 13:00-22:00",
+    "outdoor_seating": "yes",
+    "phone": "+1-617-530-1775",
+    "reservation": "yes",
+    "start_date": "2018-11",
+    "takeaway": "yes",
+    "website": "https://www.shoreleaveboston.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7888717565,
+  "lat": 42.3571718,
+  "lon": -71.0596569,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "18",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Province Street",
+    "amenity": "pub",
+    "brewery": "yes",
+    "contact:facebook": "https://www.facebook.com/HubPub/",
+    "email": "HubPubBoston@gmail.com",
+    "min_age": "21",
+    "name": "Hub Pub",
+    "opening_hours": "Mo-Sa 11:00-02:00; Su 12:00-02:00",
+    "outdoor_seating": "yes",
+    "phone": "+1-617-227-8952",
+    "sport": "billiards",
+    "website": "https://thehubpub.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7888717566,
+  "lat": 42.3568636,
+  "lon": -71.0599611,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "42",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Province Street",
+    "amenity": "bar",
+    "contact:facebook": "https://www.facebook.com/versusbos",
+    "contact:instagram": "https://www.instagram.com/versusboston/",
+    "contact:twitter": "https://twitter.com/versusboston",
+    "email": "info@versusboston.com",
+    "food": "yes",
+    "leisure": "amusement_arcade",
+    "name": "VERSUS",
+    "opening_hours": "Mo-We 15:00-23:00; Th 15:00-24:00; Fr-Sa 15:00-01:00; Su 15:00-23:00",
+    "operator": "Big Night Entertainment Group",
+    "phone": "+1-617-482-1213",
+    "start_date": "2018-10-18",
+    "website": "https://www.versusboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 7983478569,
+  "lat": 42.3499774,
+  "lon": -71.0674461,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "79",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Broadway Street",
+    "amenity": "bar",
+    "cuisine": "caberet;french;regional",
+    "lgbtq": "primary",
+    "name": "Jacque's Cabaret",
+    "phone": "+1-617-426-8902",
+    "website": "https://www.jacques-cabaret.com/jc/home.asp"
+  }
+},
+{
+  "type": "node",
+  "id": 9132845857,
+  "lat": 42.3753225,
+  "lon": -71.0380734,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bilares",
+    "sport": "billiards"
+  }
+},
+{
+  "type": "node",
+  "id": 9268165646,
+  "lat": 42.3641002,
+  "lon": -71.0543402,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "292",
+    "addr:postcode": "02113",
+    "addr:state": "MA",
+    "addr:street": "Hanover Street",
+    "amenity": "bar",
+    "check_date": "2022-05-25",
+    "contact:facebook": "https://www.facebook.com/stanzadeisigariboston/",
+    "name": "Stanza dei Sigari",
+    "opening_hours": "Mo-Tu 17:00-25:00; We-Su 12:00-25:00",
+    "phone": "+1-617-227-0295",
+    "smoking": "dedicated",
+    "website": "https://www.stanzadeisigari.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9325563295,
+  "lat": 42.3427838,
+  "lon": -71.0668409,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "1222",
+    "addr:postcode": "02118",
+    "addr:state": "MA",
+    "addr:street": "Washington Street",
+    "amenity": "bar",
+    "bar": "sportsbar",
+    "description": "Neighborhood Sports Pub & Bar catering to the LGBT community and our neighbors.",
+    "lgbtq": "primary",
+    "name": "Cathedral Station",
+    "phone": "+1-617-338-6060",
+    "restaurant": "restaurant",
+    "source": "esri/Boston_MA_Addresses",
+    "sport": "billiards",
+    "website": "http://cathedralstation.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9347596608,
+  "lat": 42.3511990,
+  "lon": -71.0642489,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "57",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Stuart Street",
+    "amenity": "bar",
+    "name": "Rock & Rye",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "node",
+  "id": 9347596609,
+  "lat": 42.3511906,
+  "lon": -71.0641511,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "51",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Stuart Street",
+    "amenity": "nightclub",
+    "check_date:opening_hours": "2025-08-26",
+    "name": "Bijou",
+    "opening_hours:signed": "no",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "node",
+  "id": 9379806474,
+  "lat": 42.3510738,
+  "lon": -71.0607399,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "9A",
+    "addr:postcode": "02111",
+    "addr:state": "MA",
+    "addr:street": "Tyler Street",
+    "amenity": "bar",
+    "contact:instagram": "shojoboston",
+    "cuisine": "asian",
+    "email": "contact@shojoboston.com",
+    "name": "Shojo",
+    "opening_hours": "Tu-Th 11:30-23:00; Fr-Sa 11:30-00:00; Su-Mo 16:00-22:00",
+    "phone": "+1 617-482-8887",
+    "source": "esri/Boston_MA_Addresses",
+    "website": "https://www.shojoboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9416524429,
+  "lat": 42.3059067,
+  "lon": -71.0586718,
+  "tags": {
+    "addr:city": "Dorchester",
+    "addr:housenumber": "1312",
+    "addr:postcode": "02122",
+    "addr:state": "MA",
+    "addr:street": "Dorchester Avenue",
+    "air_conditioning": "yes",
+    "amenity": "bar",
+    "brunch": "yes",
+    "check_date": "2026-06-01",
+    "contact:facebook": "https://www.facebook.com/blenddorchester",
+    "contact:tiktok": "https://www.tiktok.com/@blenddorchester",
+    "instagram": "https://www.instagram.com/@BLENDBOSTON",
+    "lgbtq": "primary",
+    "name": "blend",
+    "opening_hours": "Tu-Th 17:00-22:00; Fr-Sa 05:00-26:00; Su 11:00-17:00",
+    "phone": "+1-617-265-8846",
+    "source": "esri/Boston_MA_Addresses",
+    "twitter": "https://www.x.com/@blenddorchester",
+    "website": "https://blenddorchester.com/",
+    "website:menu": "https://blenddorchester.com/dinner-menu"
+  }
+},
+{
+  "type": "node",
+  "id": 9426859790,
+  "lat": 42.2830758,
+  "lon": -71.0560408,
+  "tags": {
+    "addr:city": "Dorchester",
+    "addr:housenumber": "795",
+    "addr:postcode": "02124",
+    "addr:state": "MA",
+    "addr:street": "Adams Street",
+    "amenity": "pub",
+    "name": "Eire Pub",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "node",
+  "id": 9439993879,
+  "lat": 42.3312526,
+  "lon": -71.0412714,
+  "tags": {
+    "addr:city": "South Boston",
+    "addr:housenumber": "501",
+    "addr:postcode": "02127",
+    "addr:state": "MA",
+    "addr:street": "East Eighth Street",
+    "amenity": "bar",
+    "name": "Shamrock Pub",
+    "opening_hours": "24/7"
+  }
+},
+{
+  "type": "node",
+  "id": 9627847861,
+  "lat": 42.3552418,
+  "lon": -71.1328691,
+  "tags": {
+    "addr:city": "Allston",
+    "addr:housenumber": "3",
+    "addr:postcode": "02134",
+    "addr:state": "MA",
+    "addr:street": "Harvard Avenue",
+    "amenity": "bar",
+    "name": "O'Brien's Pub",
+    "website": "https://obrienspubboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 9826872528,
+  "lat": 42.3537515,
+  "lon": -71.1376907,
+  "tags": {
+    "addr:housenumber": "7",
+    "addr:postcode": "02134",
+    "addr:street": "North Beacon Street",
+    "amenity": "bar",
+    "check_date": "2026-07-17",
+    "contact:facebook": "https://www.facebook.com/modelcafeallston/",
+    "contact:instagram": "https://www.instagram.com/model_cafe/",
+    "name": "Model Cafe",
+    "note:addr": "Also has 9 N Beacon but that door is not used",
+    "opening_hours": "Mo-Su 18:00-02:00",
+    "phone": "+1 617-254-9365"
+  }
+},
+{
+  "type": "node",
+  "id": 9879661334,
+  "lat": 42.3557354,
+  "lon": -71.1306944,
+  "tags": {
+    "amenity": "nightclub",
+    "name": "Garage Boston"
+  }
+},
+{
+  "type": "node",
+  "id": 9952988219,
+  "lat": 42.3357629,
+  "lon": -71.0452964,
+  "tags": {
+    "addr:housenumber": "77",
+    "addr:street": "Dorchester Street",
+    "amenity": "bar",
+    "check_date": "2024-08-18",
+    "cuisine": "american",
+    "internet_access": "wlan",
+    "name": "Stats Bar & Grille",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+1 617-268-9300",
+    "website": "https://www.statsboston.com"
+  }
+},
+{
+  "type": "node",
+  "id": 10299853344,
+  "lat": 42.3640637,
+  "lon": -71.0586667,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "80",
+    "addr:postcode": "02114",
+    "addr:state": "MA",
+    "addr:street": "Beverly Street",
+    "amenity": "bar",
+    "name": "City Winery"
+  }
+},
+{
+  "type": "node",
+  "id": 10740410605,
+  "lat": 42.3501043,
+  "lon": -71.0471447,
+  "tags": {
+    "addr:housenumber": "10",
+    "addr:street": "Boston Wharf Road",
+    "amenity": "bar",
+    "name": "City Tap"
+  }
+},
+{
+  "type": "node",
+  "id": 10893637998,
+  "lat": 42.3518591,
+  "lon": -71.0551761,
+  "tags": {
+    "amenity": "pub",
+    "delivery": "no",
+    "level": "0",
+    "name": "Tavern In The Square",
+    "phone": "+18572334717",
+    "smoking": "no",
+    "takeaway": "yes",
+    "website": "https://www.taverninthesquare.com/locations/south-station-ma/"
+  }
+},
+{
+  "type": "node",
+  "id": 10948013603,
+  "lat": 42.3122004,
+  "lon": -71.0572099,
+  "tags": {
+    "addr:housenumber": "1130",
+    "addr:street": "Dorchester Avenue",
+    "amenity": "pub",
+    "check_date:opening_hours": "2024-01-15",
+    "facebook": "https://www.facebook.com/jjsirishdorchester/",
+    "name": "JJ's Irish Pub & Grill",
+    "opening_hours:signed": "no",
+    "phone": "+1 617-282-5919"
+  }
+},
+{
+  "type": "node",
+  "id": 10963807732,
+  "lat": 42.3551912,
+  "lon": -71.0622169,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "27",
+    "addr:postcode": "02111",
+    "addr:state": "MA",
+    "addr:street": "Temple Place",
+    "alt_name": "The Wig Shop",
+    "amenity": "bar",
+    "check_date": "4/8/2025",
+    "contact:instagram": "https://www.instagram.com/thewigshopboston/",
+    "instagram": "https://www.instagram.com/thewigshopboston/",
+    "min_age": "21",
+    "name": "Wig Shop",
+    "opening_hours": "Mo-Su 17:00-26:00",
+    "phone": "+1-617-338-6333",
+    "website": "https://www.wigshopboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 10963819706,
+  "lat": 42.3575054,
+  "lon": -71.0596738,
+  "tags": {
+    "amenity": "bar",
+    "cuisine": "seafood",
+    "name": "haley.henry",
+    "restaurant": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 10963939392,
+  "lat": 42.3543113,
+  "lon": -71.0556163,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bubble Bath",
+    "opening_hours": "Mo-We 15:00-21:00; Th-Sa 11:00-23:00; Su off"
+  }
+},
+{
+  "type": "node",
+  "id": 10963939394,
+  "lat": 42.3544673,
+  "lon": -71.0556764,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "100",
+    "addr:postcode": "02110",
+    "addr:state": "MA",
+    "addr:street": "High Street",
+    "amenity": "pub",
+    "name": "Alewives Taproom",
+    "opening_hours": "Mo 15:00-21:00; Tu,We 11:00-21:00; Th-Sa 11:00-23:00; Su off",
+    "website": "https://www.alewivesboston.com/",
+    "website:menu": "https://www.alewivesboston.com/menu"
+  }
+},
+{
+  "type": "node",
+  "id": 10963944861,
+  "lat": 42.3515157,
+  "lon": -71.0646200,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Tam"
+  }
+},
+{
+  "type": "node",
+  "id": 10963944863,
+  "lat": 42.3513531,
+  "lon": -71.0646629,
+  "tags": {
+    "amenity": "bar",
+    "name": "4th Wall"
+  }
+},
+{
+  "type": "node",
+  "id": 10963944865,
+  "lat": 42.3509022,
+  "lon": -71.0647555,
+  "tags": {
+    "amenity": "bar",
+    "name": "Bar Moxy"
+  }
+},
+{
+  "type": "node",
+  "id": 11284339745,
+  "lat": 42.3477712,
+  "lon": -71.0368163,
+  "tags": {
+    "amenity": "bar",
+    "check_date": "2023-10-23",
+    "description": "\"Bar & Bites\"",
+    "name": "9 Dot"
+  }
+},
+{
+  "type": "node",
+  "id": 11415452230,
+  "lat": 42.3378061,
+  "lon": -71.0565542,
+  "tags": {
+    "addr:city": "South Boston",
+    "addr:housenumber": "10",
+    "addr:postcode": "02127",
+    "addr:state": "MA",
+    "addr:street": "Old Colony Avenue",
+    "amenity": "pub",
+    "check_date": "2024-09-24",
+    "cuisine": "pizza",
+    "microbrewery": "yes",
+    "name": "Castle Island",
+    "opening_hours": "Mo 14:00-22:00; Tu-We 11:00-22:00; Th-Sa 11:00-00:00; Su 11:00-22:00",
+    "outdoor_seating": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "toilets": "yes",
+    "website": "https://castleislandbeer.com/south-boston/"
+  }
+},
+{
+  "type": "node",
+  "id": 11869722883,
+  "lat": 42.3565689,
+  "lon": -71.0543759,
+  "tags": {
+    "amenity": "bar",
+    "name": "The Fed",
+    "opening_hours": "Mo-Th 15:00-23:00; Fr 14:00-23:00; Sa,Su 14:30-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11923543084,
+  "lat": 42.2872772,
+  "lon": -71.1274783,
+  "tags": {
+    "addr:housenumber": "4195",
+    "addr:street": "Washington st",
+    "amenity": "bar",
+    "name": "Napper Tandy",
+    "sport": "billboard"
+  }
+},
+{
+  "type": "node",
+  "id": 12045953853,
+  "lat": 42.3493991,
+  "lon": -71.0955401,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "644",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Beacon Street",
+    "amenity": "bar",
+    "name": "Cornwall's",
+    "opening_hours": "Mo-Sa 11:30-26:00",
+    "phone": "+1-617-262-3749",
+    "website": "https://www.cornwalls.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12046151514,
+  "lat": 42.3595995,
+  "lon": -71.0539916,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "63",
+    "addr:postcode": "02109",
+    "addr:state": "MA",
+    "addr:street": "Chatham Street",
+    "air_conditioning": "yes",
+    "alt_name": "Wild Rover Bar and Nightspot;Wild Rover",
+    "amenity": "nightclub",
+    "contact:facebook": "https://www.facebook.com/wildroverboston",
+    "contact:instagram": "https://www.instagram.com/wildroverboston/",
+    "facebook": "https://www.facebook.com/wildroverboston",
+    "min_age": "21",
+    "name": "Wild Rover Bar & Nightspot",
+    "opening_hours": "Mo-Fr 16:00-26:00; Sa 11:30-26:00; Su 12:00-26:00",
+    "phone": "+1-857-263-8715",
+    "website": "https://www.wildroverboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12106580157,
+  "lat": 42.3596157,
+  "lon": -71.0537237,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "6",
+    "addr:postcode": "02109",
+    "addr:state": "MA",
+    "addr:street": "Commercial Street",
+    "amenity": "nightclub",
+    "check_date": "2024-08-12",
+    "contact:facebook": "https://www.facebook.com/sissyksboston/",
+    "contact:instagram": "https://www.instagram.com/sissyksboston/",
+    "facebook": "https://www.facebook.com/sissyksboston/",
+    "level": "0,1",
+    "name": "Sissy K's",
+    "opening_hours": "Mo-Fr 11:30-26:00; Sa-Su 12:00-26:00",
+    "website": "https://www.sissyks.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12133095337,
+  "lat": 42.3297171,
+  "lon": -71.0566616,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Dorchester Street",
+    "amenity": "bar",
+    "check_date": "2025-11-14",
+    "check_date:opening_hours": "2025-11-14",
+    "name": "Small Victories",
+    "opening_hours": "Mo-Th 17:00-01:00, Fr-Su 12:00-01:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "website": "https://www.smallvictoriesbar.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 12257270036,
+  "lat": 42.3392611,
+  "lon": -71.0511646,
+  "tags": {
+    "addr:housenumber": "269",
+    "addr:street": "W Broadway st",
+    "amenity": "bar",
+    "name": "Croke",
+    "sport": "billiards"
+  }
+},
+{
+  "type": "node",
+  "id": 12258743392,
+  "lat": 42.3483854,
+  "lon": -71.0843034,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "909",
+    "addr:postcode": "02115",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "amenity": "bar",
+    "contact:facebook": "https://www.facebook.com/people/Danis-Queer-Bar/100089293361883/",
+    "contact:instagram": "https://www.instagram.com/danisqueerbarboston",
+    "contact:tiktok": "https://www.tiktok.com/@danisqueerbar",
+    "email": "contact@danisqueerbar.com",
+    "lgbtq": "primary",
+    "lgbtq:bisexual": "primary",
+    "lgbtq:lesbian": "primary",
+    "lgbtq:queer": "primary",
+    "lgbtq:transgender": "primary",
+    "lgbtq:women": "primary",
+    "name": "Dani's Queer Bar",
+    "non_binary": "primary",
+    "opening_hours": "Mo-We 16:00-24:00; Th-Fr 16:00-02:00; Sa-Su 11:00-02:00",
+    "phone": "+1 617-326-0009",
+    "website": "https://www.danisqueerbar.com"
+  }
+},
+{
+  "type": "node",
+  "id": 12258767238,
+  "lat": 42.3125299,
+  "lon": -71.1013750,
+  "tags": {
+    "addr:city": "Jamaica Plain",
+    "addr:housenumber": "3204",
+    "addr:postcode": "02130",
+    "addr:state": "MA",
+    "addr:street": "Washington Street",
+    "amenity": "pub",
+    "bar:type": "womens_sports_bar",
+    "lgbtq": "welcome",
+    "microbrewery": "yes",
+    "name": "Drawdown Brewing",
+    "opening_hours": "We,Th 17:00-21:00; Fr 17:00-22:00; Sa 12:00-22:00; Su 12:00-18:30",
+    "website": "https://www.drawdownbrewing.com/main"
+  }
+},
+{
+  "type": "node",
+  "id": 12663728392,
+  "lat": 42.3506038,
+  "lon": -71.0794585,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "181",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Newbury Street",
+    "amenity": "bar",
+    "brewery": "yes",
+    "min_age": "21",
+    "name": "Joe's on Newbury",
+    "opening_hours": "Mo-Su 08:00-23:00"
+  }
+},
+{
+  "type": "node",
+  "id": 12843184101,
+  "lat": 42.3531740,
+  "lon": -71.0475400,
+  "tags": {
+    "addr:housenumber": "29",
+    "addr:street": "Northern Avenue",
+    "amenity": "nightclub",
+    "name": "The Grand Boston"
+  }
+},
+{
+  "type": "node",
+  "id": 12994202508,
+  "lat": 42.3463286,
+  "lon": -71.0959909,
+  "tags": {
+    "air_conditioning": "no",
+    "amenity": "bar",
+    "brewery": "yes",
+    "min_age": "21",
+    "name": "Sam Deck",
+    "outdoor_seating": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 13241430402,
+  "lat": 42.3581128,
+  "lon": -71.0539425,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "40",
+    "addr:postcode": "02109",
+    "addr:state": "MA",
+    "addr:street": "Broad Street",
+    "amenity": "bar",
+    "bar:type": "sports_bar",
+    "email": "info@thewarehouseboston.com",
+    "internet_access": "yes",
+    "name": "Warehouse Kitchen and Sports Bar",
+    "opening_hours": "11:30 - 00:00",
+    "opening_hours:url": "https://www.thewarehouseboston.com/location/the-warehouse-kitchen-sports-bar/",
+    "phone": "+1-617-936-4383",
+    "website": "https://www.thewarehouseboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 13296011720,
+  "lat": 42.3603097,
+  "lon": -71.1182612,
+  "tags": {
+    "addr:housenumber": "400",
+    "addr:street": "Soldiers Field Road",
+    "amenity": "bar",
+    "level": "15",
+    "name": "Over the Charles Rooftop Bar",
+    "phone": "+16172220788"
+  }
+},
+{
+  "type": "node",
+  "id": 13399044455,
+  "lat": 42.3701989,
+  "lon": -71.0241679,
+  "tags": {
+    "amenity": "bar",
+    "name": "Boston Harbor Distillery"
+  }
+},
+{
+  "type": "node",
+  "id": 13472522654,
+  "lat": 42.3359938,
+  "lon": -71.0441310,
+  "tags": {
+    "addr:city": "South Boston",
+    "addr:housenumber": "8",
+    "addr:postcode": "02127",
+    "addr:state": "MA",
+    "addr:street": "G Street",
+    "amenity": "bar",
+    "name": "G Town"
+  }
+},
+{
+  "type": "node",
+  "id": 13665612847,
+  "lat": 42.3603026,
+  "lon": -71.0605810,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "2",
+    "addr:postcode": "02108",
+    "addr:state": "MA",
+    "addr:street": "Center Plaza",
+    "addr:unit": "9",
+    "alt_name": "The Dubliner Irish Bar & Restaurant",
+    "amenity": "pub",
+    "check_date": "2026-07-23",
+    "contact:facebook": "https://www.facebook.com/thedublinerboston",
+    "contact:instagram": "https://www.instagram.com/thedublinerboston",
+    "contact:linkedin": "https://www.linkedin.com/showcase/the-dubliner-boston",
+    "contact:tiktok": "https://www.tiktok.com/@thedublinerboston",
+    "email": "info@thedublinerboston.com",
+    "name": "The Dubliner",
+    "opening_hours": "Mo-Fr 11:00-26:00; Sa-Su 10:00-26:00",
+    "phone": "+1-857-317-2695",
+    "start_date": "2022",
+    "theme": "irish",
+    "twitter": "https://twitter.com/dublinerboston",
+    "website": "https://www.thedublinerboston.com/",
+    "website:menu": "https://www.thedublinerboston.com/menus"
+  }
+},
+{
+  "type": "node",
+  "id": 13785490904,
+  "lat": 42.3768823,
+  "lon": -71.0659780,
+  "tags": {
+    "addr:city": "Charlestown",
+    "addr:housenumber": "224",
+    "addr:postcode": "02129",
+    "addr:state": "MA",
+    "addr:street": "Main Street",
+    "amenity": "bar",
+    "name": "Monument Charlestown Restaurant & Tavern",
+    "phone": "+1-617-337-5191",
+    "website": "https://www.monumentcharlestown.com/menu"
+  }
+},
+{
+  "type": "node",
+  "id": 13897242358,
+  "lat": 42.3541030,
+  "lon": -71.0479963,
+  "tags": {
+    "addr:housenumber": "2",
+    "addr:street": "Northern Avenue",
+    "amenity": "bar",
+    "check_date": "2026-05-30",
+    "email": "infoseaport@marcelinosboutiquebar.com",
+    "name": "Marcelino's Seaport",
+    "opening_hours": "12:00-24:00",
+    "phone": "+1 857-957-0094",
+    "website": "https://www.marcelinosboutiquebar.com/boston"
+  }
+},
+{
+  "type": "node",
+  "id": 13907769388,
+  "lat": 42.3440167,
+  "lon": -71.1016851,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "186",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Brookline Avenue",
+    "amenity": "bar",
+    "name": "Nathálie Wine Bar"
+  }
+},
+{
+  "type": "node",
+  "id": 13947466171,
+  "lat": 42.3499063,
+  "lon": -71.0658453,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "79",
+    "addr:postcode": "02116",
+    "addr:state": "MA",
+    "addr:street": "Warrenton Street",
+    "amenity": "nightclub",
+    "name": "Legacy"
+  }
+},
+{
+  "type": "node",
+  "id": 14057716192,
+  "lat": 42.3793581,
+  "lon": -71.0737515,
+  "tags": {
+    "amenity": "bar",
+    "name": "Urban Wild"
+  }
+},
+{
+  "type": "node",
+  "id": 14062750795,
+  "lat": 42.3639479,
+  "lon": -71.0535625,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "5",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "North Square",
+    "amenity": "bar",
+    "email": "info@farmacianorthend.com",
+    "name": "Farmacia",
+    "opening_hours": "We-Sa 17:00-24:00",
+    "website": "https://www.farmacianorthend.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14062756045,
+  "lat": 42.3513511,
+  "lon": -71.0577965,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "5",
+    "addr:postcode": "02111",
+    "addr:state": "MA",
+    "addr:street": "Utica Street",
+    "amenity": "bar",
+    "name": "OFFSUIT",
+    "opening_hours": "Tu-Su 17:00-01:00",
+    "phone": "+16176317064",
+    "website": "https://www.offsuitboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14062768734,
+  "lat": 42.3653162,
+  "lon": -71.0512709,
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "326b",
+    "addr:postcode": "02109",
+    "addr:state": "MA",
+    "addr:street": "Commercial Street",
+    "amenity": "bar",
+    "email": "info@extradirtynorthend.com",
+    "name": "Extra Dirty Cocktail Club",
+    "note": "Located in The Red Fox",
+    "website": "https://www.extradirtynorthend.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14142799101,
+  "lat": 42.3597899,
+  "lon": -71.0601171,
+  "tags": {
+    "addr:housenumber": "2",
+    "addr:postcode": "02108",
+    "addr:street": "Center Plaza",
+    "amenity": "pub",
+    "name": "The Dubliner Irish Pub",
+    "opening_hours": "Mo-Fr 11:00-02:00; Sa-Su 10:00-02:00",
+    "website": "http://www.thedublinerboston.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14182746601,
+  "lat": 42.3617395,
+  "lon": -71.1451466,
+  "tags": {
+    "addr:housenumber": "1420",
+    "addr:street": "Soldiers Field Road",
+    "amenity": "bar",
+    "check_date": "2026-09-15",
+    "cuisine": "japanese",
+    "name": "The Koji Club",
+    "website": "https://www.thekojiclub.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14197467302,
+  "lat": 42.3318576,
+  "lon": -71.0984090,
+  "tags": {
+    "addr:housenumber": "1478",
+    "addr:postcode": "02120",
+    "addr:street": "Tremont Street",
+    "amenity": "bar",
+    "name": "Tavern of Tales",
+    "opening_hours": "Mo-Th 15:00-22:00; Fr-Sa 10:00-22:00; Su 10:00-21:00",
+    "phone": "+16177080172",
+    "website": "https://www.tavernoftales.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 14219796501,
+  "lat": 42.3266633,
+  "lon": -71.1017471,
+  "tags": {
+    "addr:housenumber": "89;91;97",
+    "addr:street": "Heath Street",
+    "amenity": "bar",
+    "check_date": "2026-09-26",
+    "cuisine": "korean",
+    "name": "Namu Distilling Co."
+  }
+},
+{
+  "type": "way",
+  "id": 29613565,
+  "center": {
+    "lat": 42.3762215,
+    "lon": -71.0357189
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "84",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Bennington Street",
+    "amenity": "bar",
+    "brewery": "yes",
+    "building": "yes",
+    "building:levels": "1",
+    "name": "Kelley Square Pub",
+    "phone": "+1 617 567-4627",
+    "website": "https://www.kelleyssquarepub.com/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 29649105,
+  "center": {
+    "lat": 42.3221610,
+    "lon": -71.0623200
+  },
+  "tags": {
+    "addr:city": "Dorchester",
+    "addr:housenumber": "1246",
+    "addr:postcode": "02125",
+    "addr:state": "MA",
+    "addr:street": "Massachusetts Avenue",
+    "amenity": "bar",
+    "building": "yes",
+    "craft": "brewery",
+    "name": "Dorchester Brewing Company",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 29649278,
+  "center": {
+    "lat": 42.3190472,
+    "lon": -71.0564811
+  },
+  "tags": {
+    "addr:city": "Dorchester",
+    "addr:housenumber": "930,932",
+    "addr:postcode": "02125",
+    "addr:state": "MA",
+    "addr:street": "Dorchester Avenue",
+    "amenity": "bar",
+    "building": "commercial",
+    "building:levels": "3",
+    "name": "The Banshee",
+    "outdoor_seating": "no",
+    "roof:shape": "hipped",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 29676864,
+  "center": {
+    "lat": 42.2467972,
+    "lon": -71.1310117
+  },
+  "tags": {
+    "addr:housenumber": "1",
+    "addr:street": "Westinghouse Plaza",
+    "addr:unit": "POWERHOUSE",
+    "amenity": "pub",
+    "building": "yes",
+    "microbrewery": "yes",
+    "name": "Roundhead Brewing Company",
+    "outdoor_seating": "yes",
+    "website": "https://roundheadbrewing.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 29680347,
+  "center": {
+    "lat": 42.3619370,
+    "lon": -71.1422046
+  },
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "458",
+    "addr:postcode": "02135",
+    "addr:street": "Western Avenue",
+    "amenity": "pub",
+    "building": "yes",
+    "name": "Article 24"
+  }
+},
+{
+  "type": "way",
+  "id": 29849211,
+  "center": {
+    "lat": 42.3869478,
+    "lon": -71.0066492
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "1006,1008,1010",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Bennington Street",
+    "amenity": "bar",
+    "building": "yes",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 29884971,
+  "center": {
+    "lat": 42.3061915,
+    "lon": -71.1074781
+  },
+  "tags": {
+    "addr:city": "Jamaica Plain",
+    "addr:housenumber": "3496",
+    "addr:postcode": "02130",
+    "addr:state": "MA",
+    "addr:street": "Washington Street",
+    "amenity": "bar",
+    "brewery": "yes",
+    "building": "yes",
+    "check_date": "2023-07-27",
+    "contact:facebook": "https://www.facebook.com/themidway",
+    "email": "TinyOakBooking@gmail.com",
+    "name": "Midway Cafe",
+    "payment:cash": "only",
+    "phone": "+1-617-524-9038",
+    "website": "https://midwaycafe.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 29965450,
+  "center": {
+    "lat": 42.3868966,
+    "lon": -71.0067874
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "1004",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Bennington Street",
+    "amenity": "bar",
+    "building": "yes",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 29965705,
+  "center": {
+    "lat": 42.3765081,
+    "lon": -71.0337724
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "297,299",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Havre Street",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Barney's Grill",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 29965784,
+  "center": {
+    "lat": 42.3719734,
+    "lon": -71.0388135
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "71",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Meridian Street",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "El Diamante Bilares",
+    "source": "esri/Boston_MA_Addresses",
+    "sport": "billiards"
+  }
+},
+{
+  "type": "way",
+  "id": 212122840,
+  "center": {
+    "lat": 42.3597752,
+    "lon": -71.0503384
+  },
+  "tags": {
+    "addr:housenumber": "296R",
+    "addr:street": "State Street",
+    "amenity": "bar",
+    "building": "yes",
+    "building:levels": "1",
+    "check_date": "2026-11-29",
+    "name": "The Landing",
+    "roof:colour": "white",
+    "roof:shape": "gabled"
+  }
+},
+{
+  "type": "way",
+  "id": 405513084,
+  "center": {
+    "lat": 42.3406735,
+    "lon": -71.0822887
+  },
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "427",
+    "addr:postcode": "02118",
+    "addr:state": "MA",
+    "addr:street": "Massachusetts Avenue",
+    "amenity": "nightclub",
+    "building": "yes",
+    "name": "Wally's Cafe Jazz Club",
+    "outdoor_seating": "no",
+    "smoking": "outside",
+    "website": "https://wallyscafe.com/index.html",
+    "wheelchair": "limited",
+    "wikidata": "Q7963274"
+  }
+},
+{
+  "type": "way",
+  "id": 408952605,
+  "center": {
+    "lat": 42.3701816,
+    "lon": -71.0393835
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "127,129",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Maverick Street",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "N Farra",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 562552388,
+  "center": {
+    "lat": 42.3503258,
+    "lon": -71.1666365
+  },
+  "tags": {
+    "addr:housenumber": "596",
+    "addr:postcode": "02135",
+    "addr:state": "MA",
+    "addr:street": "Washington Street",
+    "amenity": "bar",
+    "building": "retail",
+    "email": "lastdropbrighton@gmail.com",
+    "name": "The Last Drop",
+    "opening_hours": "Mo-Su 12:00-02:00",
+    "phases": "+1 617 7871111",
+    "phone": "+1-617-787-1111",
+    "sport": "billiards",
+    "website": "https://www.lastdropboston.com/",
+    "website:menu": "https://www.lastdropboston.com/drinks/"
+  }
+},
+{
+  "type": "way",
+  "id": 579008239,
+  "center": {
+    "lat": 42.3861415,
+    "lon": -71.0075861
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "981",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Bennington Street",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Pockets Billiard Club",
+    "opening_hours": "Mo-Su 19:00-02:00"
+  }
+},
+{
+  "type": "way",
+  "id": 816310903,
+  "center": {
+    "lat": 42.3440947,
+    "lon": -71.1030545
+  },
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "401",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Park Drive",
+    "air_conditioning": "yes",
+    "amenity": "pub",
+    "brewery": "yes",
+    "building": "retail",
+    "check_date": "2023-05-16",
+    "microbrewery": "yes",
+    "name": "Trillium Brewing Company",
+    "outdoor_seating": "yes",
+    "phone": "+1-857-449-0078",
+    "website": "https://www.trilliumbrewing.com/locations/fenway"
+  }
+},
+{
+  "type": "way",
+  "id": 917110453,
+  "center": {
+    "lat": 42.3670714,
+    "lon": -71.0360345
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "331",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Sumner Street",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "The Quiet Few",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 949744649,
+  "center": {
+    "lat": 42.3799005,
+    "lon": -71.0268070
+  },
+  "tags": {
+    "addr:city": "East Boston",
+    "addr:housenumber": "411,413",
+    "addr:postcode": "02128",
+    "addr:state": "MA",
+    "addr:street": "Chelsea Street",
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Medallo Bar",
+    "source": "esri/Boston_MA_Addresses"
+  }
+},
+{
+  "type": "way",
+  "id": 1219848286,
+  "center": {
+    "lat": 42.3681146,
+    "lon": -71.0152620
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "bar",
+    "area": "yes",
+    "indoor": "room",
+    "level": "2",
+    "name": "The Lounge"
+  }
+},
+{
+  "type": "way",
+  "id": 1219923395,
+  "center": {
+    "lat": 42.3622388,
+    "lon": -71.0197836
+  },
+  "tags": {
+    "access": "customers",
+    "amenity": "bar",
+    "indoor": "room",
+    "level": "2",
+    "name": "American Airlines Admirals Club"
+  }
+},
+{
+  "type": "way",
+  "id": 1346823046,
+  "center": {
+    "lat": 42.3467310,
+    "lon": -71.0887540
+  },
+  "tags": {
+    "addr:city": "Boston",
+    "addr:housenumber": "1116",
+    "addr:postcode": "02215",
+    "addr:state": "MA",
+    "addr:street": "Boylston Street",
+    "amenity": "pub",
+    "brewery": "yes;Guinness;Fiddlehead;Allagash;Night_Shift;Sam_Adams;Yuengling;Smithwicks",
+    "building": "yes",
+    "diet:gluten_free": "yes",
+    "diet:vegan": "yes",
+    "diet:vegetarian": "yes",
+    "email": "thebebop.media@gmail.com",
+    "name": "The Bebop",
+    "opening_hours": "Mo-Fr 11:00-01:00; Sa-Su 09:00-01:00",
+    "outdoor_seating": "yes",
+    "phone": "+1-857-250-4641",
+    "website": "https://www.thebebopboston.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1536993195,
+  "center": {
+    "lat": 42.3636504,
+    "lon": -71.0340476
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "outbuilding",
+    "name": "Downeast Pop-Up Bar",
+    "outdoor_seating": "yes",
+    "seasonal": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1563657701,
+  "center": {
+    "lat": 42.3508931,
+    "lon": -71.1035825
+  },
+  "tags": {
+    "amenity": "bar",
+    "building": "yes",
+    "name": "Fuller's Pub"
+  }
+}
+
+  ]
+}

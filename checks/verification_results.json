@@ -1,0 +1,163 @@
+{
+  "checked_at_utc": "2026-12-06T18:32:44.941448+00:00",
+  "status": "passed",
+  "checks_passed": 15,
+  "checks": [
+    {
+      "check": "Source provenance",
+      "passed": true,
+      "details": {
+        "raw_records": 178,
+        "downloaded_at_utc": "2026-12-06T18:26:52.953746+00:00"
+      }
+    },
+    {
+      "check": "Reproducible cleaning",
+      "passed": true,
+      "details": {
+        "kept": 176,
+        "skipped": {
+          "no_name": 2,
+          "wrong_category": 0,
+          "invalid_coordinates": 0,
+          "duplicate_id": 0,
+          "closed_or_disused": 0
+        }
+      }
+    },
+    {
+      "check": "Six table keys and genuine venues",
+      "passed": true,
+      "details": {
+        "primary_keys": 6,
+        "foreign_keys": 7,
+        "venues": 176
+      }
+    },
+    {
+      "check": "Membership join row count",
+      "passed": true,
+      "details": {
+        "members_before": 8,
+        "users_before": 8,
+        "after": 8
+      }
+    },
+    {
+      "check": "Default plans",
+      "passed": true,
+      "details": {
+        "plans": 3,
+        "matching_venues": 152
+      }
+    },
+    {
+      "check": "Independent host-distance calculation",
+      "passed": true,
+      "details": {
+        "host": "Sam",
+        "haversine_km": 1.033981895369135,
+        "independent_cosine_km": 1.033981896943457
+      }
+    },
+    {
+      "check": "Input validation and parameter safety",
+      "passed": true,
+      "details": {
+        "invalid_cases_rejected": 7,
+        "injection_matching_rows": 0
+      }
+    },
+    {
+      "check": "One changeable vote per member",
+      "passed": true,
+      "details": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "check": "Cross-group votes refused",
+      "passed": true,
+      "details": {
+        "valid_votes_retained": 2
+      }
+    },
+    {
+      "check": "Independent Python versus SQL vote count",
+      "passed": true,
+      "details": [
+        {
+          "Option": "Option 1",
+          "Python count": 0,
+          "SQL count": 0,
+          "Agree": true
+        },
+        {
+          "Option": "Option 2",
+          "Python count": 2,
+          "SQL count": 2,
+          "Agree": true
+        },
+        {
+          "Option": "Option 3",
+          "Python count": 0,
+          "SQL count": 0,
+          "Agree": true
+        }
+      ]
+    },
+    {
+      "check": "Plan join row counts",
+      "passed": true,
+      "details": {
+        "plans_before": 6,
+        "venues_before": 176,
+        "after_venue_join": 6,
+        "users_before": 8,
+        "after_host_join": 6
+      }
+    },
+    {
+      "check": "Replanning clears old votes",
+      "passed": true,
+      "details": {
+        "new_plans": 3,
+        "remaining_old_votes": 0
+      }
+    },
+    {
+      "check": "Empty search clears stale options safely",
+      "passed": true,
+      "details": {
+        "category": "nightclub",
+        "radius_km": 0.1,
+        "plans": 0,
+        "votes": 0
+      }
+    },
+    {
+      "check": "Map HTML escaping and safe links",
+      "passed": true,
+      "details": "Source labels escaped; javascript links omitted; valid HTTPS links retained."
+    },
+    {
+      "check": "No invented venue prices or music",
+      "passed": true,
+      "details": {
+        "music_values_from_source": 0,
+        "invented_price_columns": 0
+      }
+    }
+  ],
+  "not_covered": [
+    "Live AI output requires the student's OpenRouter class key.",
+    "External user feedback and the recorded walkthrough must be provided by the student."
+  ]
+}

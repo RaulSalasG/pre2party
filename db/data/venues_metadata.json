@@ -1,0 +1,50 @@
+{
+  "source": "OpenStreetMap contributors, via Overpass API",
+  "source_url": "https://ovp.dresel.systems/api-na/interpreter",
+  "query": "[out:json][timeout:40];\narea[\"wikidata\"=\"Q100\"][\"boundary\"=\"administrative\"]->.boston;\nnwr[\"amenity\"~\"^(nightclub|bar|pub)$\"](area.boston);\nout center tags;",
+  "downloaded_at_utc": "2026-12-06T18:26:52.953746+00:00",
+  "osm_timestamp_utc": "2026-12-05T21:22:02Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "license": "Open Database License (ODbL) 1.0",
+  "license_url": "https://www.openstreetmap.org/copyright",
+  "raw_sha256": "de10e0e257688292ed75643da5e329976e2bd32f0884b3d271654b0de12c14b3",
+  "raw_bytes": 75719,
+  "raw_elements": 178,
+  "cleaned_venues": 176,
+  "skipped_rows": {
+    "no_name": 2,
+    "wrong_category": 0,
+    "invalid_coordinates": 0,
+    "duplicate_id": 0,
+    "closed_or_disused": 0
+  },
+  "category_counts": {
+    "bar": 113,
+    "pub": 52,
+    "nightclub": 11
+  },
+  "fields_available": {
+    "address": 134,
+    "website": 93,
+    "opening_hours": 76,
+    "music": 0
+  },
+  "missing_fields_stored_as_null": {
+    "address": 42,
+    "website": 83,
+    "opening_hours": 100,
+    "music": 176
+  },
+  "transformations": {
+    "coordinate_pairs_written_as_float": 176,
+    "way_or_relation_centers_used": 21,
+    "names_with_outer_whitespace_removed": 0,
+    "non_http_websites_removed": 0
+  },
+  "limitations": [
+    "OSM is community-maintained and does not confirm that a venue is currently operating.",
+    "A geometry center is an approximate map point, not an entrance or route waypoint.",
+    "Missing information stays empty; no ticket prices, ticket availability or music styles were invented.",
+    "Website links come from OSM and are not verified ticket checkout links."
+  ]
+}

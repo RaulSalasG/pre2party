@@ -1,11 +1,20 @@
 [project]
-name = "project"
+name = "pre2party"
 version = "0.1.0"
-description = "Add your description here"
+description = "A Boston night-out planner with real venue data, group voting and AI-assisted recommendations."
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "marimo[recommended]",
+    "altair>=5.5",
+    "anthropic>=0.70",
+    "duckdb>=1.4",
+    "folium>=0.20",
+    "marimo[recommended]>=0.25.1",
+    "polars>=1.36",
+    "pyarrow>=20",
     "python-dotenv",
     "requests",
 ]
+
+[dependency-groups]
+dev = []

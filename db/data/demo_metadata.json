@@ -1,0 +1,16 @@
+{
+  "purpose": "Fictional sample groups explicitly included in the committed project plan.",
+  "users": 8,
+  "groups": 2,
+  "group_members": 8,
+  "host_candidates": 4,
+  "locations": "Approximate demonstration points in named Boston neighborhoods; no real person's address or live location.",
+  "preferences": "Fictional examples for testing the interface, not observations about real people.",
+  "csv_type_conversions": {
+    "user_id_to_integer": 8,
+    "group_id_to_integer": 2,
+    "user_coordinate_pairs_to_float": 8,
+    "membership_id_pairs_to_integer": 8,
+    "can_host_to_boolean": 8
+  }
+}

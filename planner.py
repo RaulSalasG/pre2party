@@ -139,13 +139,20 @@ def cast_vote(connection, group_id, user_id, plan_id):
     ).fetchone()[0]
     if member != 1 or plan != 1:
         return "Choose a friend and an option from this group."
-    connection.execute(
-        """
-        INSERT INTO votes VALUES (?, ?, ?)
-        ON CONFLICT (group_id, user_id) DO UPDATE SET plan_id = excluded.plan_id
-        """,
-        [group_id, user_id, plan_id],
-    )
+    existing_vote = connection.execute(
+        "SELECT count(*) FROM votes WHERE group_id = ? AND user_id = ?",
+        [group_id, user_id],
+    ).fetchone()[0]
+    if existing_vote == 0:
+        connection.execute(
+            "INSERT INTO votes VALUES (?, ?, ?)",
+            [group_id, user_id, plan_id],
+        )
+    else:
+        connection.execute(
+            "UPDATE votes SET plan_id = ? WHERE group_id = ? AND user_id = ?",
+            [plan_id, group_id, user_id],
+        )
     return "Vote saved. Each friend has one vote and can change it."
 
 

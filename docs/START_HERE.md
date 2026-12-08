@@ -52,25 +52,25 @@ uv run python checks/check_ai.py
 uv run python pre2party.py
 ```
 
-Las comprobaciones de desarrollo pasaron: 15 pruebas de datos y planificación, 24 de validación de respuestas de IA y la ejecución del notebook. No se pudo completar una prueba visual en este entorno. La prueba real de IA y estos clics en tu navegador siguen pendientes.
+Pasaron 15 pruebas de datos y planificación, 24 de validación de IA y la ejecución del notebook. También pasaron 39 comprobaciones de eventos de Marimo; la parte de IA usó respuestas locales preparadas. La prueba visual y las respuestas reales del modelo siguen pendientes. Comprueba estos clics en tu navegador.
 
 Prueba rápida del navegador, unos dos minutos:
 
-1. Elige Friday crew. En Plan & Map, abre Change friends, hosts and venue filters. Elige Nightclubs y 3 km, y pulsa Update plans.
+1. Elige Friday crew. En Plan & Map, abre Change friends, hosts and venue filters. Elige nightclub y 3 km, y pulsa Update plans.
 2. Cambia Explore an option. Comprueba que cambian la ficha y el marcador. Abre Visit venue website si aparece.
 3. En Group, elige Alex, Option 2 y Save vote. Haz lo mismo con Sam. Abre Check the numbers: Python y SQL deben mostrar 0, 2 y 0 votos, con Agree en true.
 4. Cambia el voto de Alex a Option 1. Debe quedar 1, 1 y 0; no debe añadirse un tercer voto.
 5. En los filtros, deja solo Alex como anfitrión dispuesto, manteniéndolo entre los asistentes, y pulsa Update plans. El anfitrión debe cambiar a Alex y los votos anteriores borrarse.
 
-Después, comprueba el caso sin resultados: Nightclubs y 0.1 km. Debe aparecer el mensaje de que no hay locales. Restaura 3 km y cambia a Weekend explorers para ver el segundo grupo.
+Después, comprueba el caso sin resultados: nightclub y 0.1 km. Debe aparecer el mensaje de que no hay locales. Restaura 3 km y cambia a Weekend explorers para ver el segundo grupo.
 
-Con la clave configurada, escribe `a pub within 2 km` en el campo de IA y pulsa Ask AI. Revisa tipo pub y distancia 2; pulsa Apply reviewed filters y luego Suggest an option with AI. La opción elegida debe existir en las propuestas. Si aparece un error, conserva el mensaje exacto para corregirlo antes de grabar.
+Con la clave configurada, escribe `a pub within 2 km` en el campo de IA y pulsa Ask AI. Revisa tipo pub y distancia 2; pulsa Apply reviewed filters y luego Suggest an option with AI. La respuesta indica una opción de las propuestas. Selecciónala en Explore an option para verla en el mapa; la recomendación no cambia ese desplegable automáticamente. Si aparece un error, conserva el mensaje exacto para corregirlo antes de grabar.
 
 Las distancias son aproximaciones en línea recta, no rutas ni tiempos de viaje. Los datos de OpenStreetMap pueden no tener horarios, música, precios o una web. Un enlace a la web de un local no garantiza que existan entradas disponibles.
 
 ## 5. Guardar en GitHub
 
-Lee el JOIN y la IA en el notebook y adapta las explicaciones del README a tus propias palabras. `docs/NEW_CONCEPTS.md` explica las partes nuevas. Debes poder explicar qué pasa al cambiar un filtro.
+Lee el JOIN y la IA en el notebook y adapta las explicaciones del README a tus propias palabras. Empieza por `docs/EXPLAIN_THE_PROJECT.md`, que explica el flujo en español. `docs/NEW_CONCEPTS.md` es el glosario de las partes nuevas. Debes poder explicar qué pasa al cambiar un filtro.
 
 En GitHub Desktop, revisa los cambios. Deben incluir el código, los datos de origen, `pyproject.toml`, `uv.lock` y la documentación. `.env`, `.venv` y `database.duckdb` no deben aparecer.
 

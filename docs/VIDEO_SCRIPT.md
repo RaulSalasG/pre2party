@@ -14,7 +14,7 @@ The app compares willing hosts and offers three nearby venues. Here I change the
 
 ## 0:35–1:05 Show the AI step
 
-Show the actual Ask AI result, Apply reviewed filters and the result of Suggest an option with AI. Show the notebook call and the validator in ai.py.
+Show the actual Ask AI result, Apply reviewed filters and the result of Suggest an option with AI. Choose the suggested option in Explore an option. Show the notebook call and the validator in ai.py.
 
 “I described the night in a sentence. The model extracted a venue type and distance. The program checked the fields, types and allowed values, and I reviewed them before applying the filters.
 
@@ -32,7 +32,7 @@ Each ID matches one row. The check reports [actual number] plans before and [act
 
 Open Group → Check the numbers and show the Python/SQL columns and Agree. Use the actual displayed vote totals.
 
-“SQL counts votes for each plan. A separate Python loop counts individual vote records again, using a dictionary. Both give [actual totals], and the assertion confirms agreement.
+“SQL uses GROUP BY to count votes for each plan. A separate Python loop counts individual vote records again, using a dictionary. Both give [actual totals], and the assertion confirms agreement.
 
 This is independent of SQL's counting method. The row-count check also checks that the joins preserve the plans.”
 

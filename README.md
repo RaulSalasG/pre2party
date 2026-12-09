@@ -30,7 +30,7 @@ I would like to continue developing Pre2Party after this course. The current pro
 
 ## How to use it
 
-Choose a group, then use the venue type and distance filters in Map and press Update map. Compare the place cards below the map, choose Show on map or open a venue's website. In Group, choose a Demo member, write a message with Send, vote and request AI help when needed.
+Choose a group, then use the venue type and distance filters in Map and press Update map. Compare the place cards below the map, choose Show on map or open a venue's website. In Group, choose a Demo member, read or send chat messages, and vote using the full-width results bars. Open **AI assistant (optional)** when you want to interpret a message or recommend a place. The message box is near the bottom of Group, just like a messaging app.
 
 Public app: pending deployment and verification of the real Render URL.
 
@@ -52,13 +52,19 @@ The [Python download script](db/download_venues.py) obtained OpenStreetMap venue
 
 [Metadata](db/data/venues_metadata.json) records the query, endpoint, source timestamp, hash and cleaning counts. OpenStreetMap data uses the [ODbL](https://www.openstreetmap.org/copyright). The eight people, two groups and meeting points are fictional, as planned; no conversations are prefilled.
 
+### Screen design and testing status
+
+The main Group screen now has left/right message bubbles, a vote form and labelled horizontal bars. Each option shows its actual vote count, even at zero; ties are marked clearly. The course-style Altair version is still available in **Project details & SQL checks**. The optional AI section stays collapsed unless needed. The messaging input sits at the bottom. Map has a larger map and place cards below it.
+
+UI fragments have their own CSS styling, so they remain legible if Marimo isolates a component's styles. The [offline UI test](checks/check_ui.py) checks text escaping, zero votes, shared vote scale, ties and missing AI keys. The previous Marimo interaction report is for the earlier screen composition; a full in-app browser check of this refreshed layout is still required. See [REDESIGN_NOTES.md](docs/REDESIGN_NOTES.md).
+
 ## The person who tried it
 
 Pending a real test with someone outside OIM6301. Complete [FEEDBACK.md](docs/FEEDBACK.md), then describe the tester, tasks, question or difficulty, and resulting change. Intended testers remain students from other master's programs in Boston, followed by friends in Spain for a later Madrid version. No external feedback is claimed yet.
 
 ## How I know these numbers are right
 
-The [notebook check](pre2party.py#L413), under Project details & checks below the tabs, recalculates the chart's vote totals. SQL counts votes by plan. An independent Python loop reads individual vote records and counts their IDs in a dictionary. The cell displays both answers and asserts agreement.
+The [notebook check](pre2party.py#L422), under **Project details & SQL checks** below the tabs, independently recounts the votes shown by the horizontal results bars. SQL counts votes by plan. An independent Python loop reads individual vote records and counts their IDs in a dictionary. The cell displays both answers and asserts agreement.
 
 The [verification report](checks/verification_results.json) records 19 passing data and planning checks. Its vote example gives 0, 2 and 0 by both methods. Six plans across two groups remain six after joining venues and hosts; the membership join preserves eight rows. A message test preserves 53 rows through its author join and displays the latest 50. Two geographic formulas also agree at approximately 1.033982 km for the default host's mean group distance.
 
@@ -74,13 +80,13 @@ All 24 offline AI validation cases passed. They check code rules, not model accu
 
 ## Your SQL join and your AI step
 
-The [main SQL cell](pre2party.py#L154) joins `plans` to `venues` on `venue_id`, then to `users` on `host_id = user_id`. Plans store IDs; the other tables supply names, coordinates and websites for the interface. Primary keys allow exactly one venue and host per plan. The cell counts before and after both joins and asserts equal row counts.
+The [main SQL cell](pre2party.py#L159) joins `plans` to `venues` on `venue_id`, then to `users` on `host_id = user_id`. Plans store IDs; the other tables supply names, coordinates and websites for the interface. Primary keys allow exactly one venue and host per plan. The cell counts before and after both joins and asserts equal row counts.
 
 A separate query counts votes with `GROUP BY plan_id`. Python associates totals with options, displaying zero for options without votes. [messages_of](planner.py#L185) joins messages to users to show the author's name and checks row counts before limiting the display. User values enter queries through `?` parameters, separate from SQL text.
 
-In Group, Send saves a message without calling AI. [Ask AI about my last message](pre2party.py#L281) sends only the current demo profile's latest message to [extract_preferences](ai.py#L148), through OpenRouter using the class's Anthropic-client pattern. The response contains venue type, optional distance, unsupported preferences and a clarification flag. Validation checks exact fields, allowed categories, types and a finite distance from 0.1 to 30 km. Apply reviewed filters uses the result after review.
+In Group, Send saves a message without calling AI. Open the **AI assistant (optional)** section; [Ask AI about my last message](pre2party.py#L285) sends only the current demo profile's latest message to [extract_preferences](ai.py#L148), through OpenRouter using the class's Anthropic-client pattern. The response contains venue type, optional distance, unsupported preferences and a clarification flag. Validation checks exact fields, allowed categories, types and a finite distance from 0.1 to 30 km. Apply reviewed filters uses the result after review.
 
-Python chooses the attending volunteer with the lowest mean straight-line distance from the group, then offers up to three closest matching venues. [Suggest a place](pre2party.py#L340) sends those candidates and the applied request to [recommend_plan](ai.py#L191). The reply must name an existing plan ID and an allowed reason; distance claims are checked. Choose the suggested option in Map using Show on map.
+Python chooses the attending volunteer with the lowest mean straight-line distance from the group, then offers up to three closest matching venues. [Suggest a place](pre2party.py#L344) sends those candidates and the applied request to [recommend_plan](ai.py#L191). The reply must name an existing plan ID and an allowed reason; distance claims are checked. Choose the suggested option in Map using Show on map.
 
 The model receives no coordinates or full chat history. Suggestions include venue names and types, fictional host names and calculated distances. AI generates no SQL or distance calculations. Missing keys, invalid replies and API errors leave manual controls available. Requests show token usage. Prices, music, current opening status and tickets cannot be reliably filtered from this snapshot.
 
@@ -88,7 +94,7 @@ The model receives no coordinates or full chat history. Suggestions include venu
 
 AI helped draft the code. Independent vote counts and row-count assertions check that plausible outputs have not duplicated or lost records. A Marimo kernel test also exposed an empty-search error: disabled dropdowns still required a selection. [The selectors](pre2party.py#L180) now allow no selection when there are no options.
 
-The [interaction report](checks/notebook_event_results.json) records 55 passing Marimo kernel checks and zero runtime errors, including messages, profile changes, voting and requested AI actions. Its AI checks used predefined local replies, with zero live model calls. Visual browser testing and live AI evaluation remain pending.
+The [interaction report](checks/notebook_event_results.json) records 55 passing Marimo kernel checks on the **earlier screen layout**, including messages, profile changes, voting and requested AI actions. The underlying database logic remains the same. For the redesigned interface, [25 offline UI checks](checks/check_ui.py) passed, including zero-vote labels, vote proportions, responsive HTML, safe chat text and empty states. A layout preview was also inspected in desktop and mobile Chromium; this is **not** the same as rerunning the actual Marimo app. Its AI checks used predefined local replies, with zero live model calls. Live AI and a full Marimo browser test of the updated layout remain pending.
 
 ## Going further
 

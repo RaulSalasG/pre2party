@@ -27,10 +27,10 @@ Los locales son datos reales de OpenStreetMap; amigos y puntos de reunión son f
 ## 3. Comprobar el diseño, unos tres minutos
 
 1. Elige Friday crew. En Map, selecciona nightclub y 3 km, y pulsa Update map. Deben aparecer el mapa y tres tarjetas debajo. Cambia Show on map y abre una web cuando exista.
-2. En Group, elige Alex en Demo member. Escribe `a pub within 2 km` en el campo inferior y pulsa Send. Debe aparecer el mensaje sin llamar a la IA.
-3. Elige Option 2 y pulsa Vote as Alex. Cambia Demo member a Sam y pulsa Vote as Sam para la misma opción. Debe tener dos votos.
-4. Abre Project details & checks, debajo de las pestañas. Las columnas Python y SQL deben coincidir: 0, 2 y 0. Cambia el voto de Alex a Option 1; debe quedar 1, 1 y 0.
-5. Vuelve a Map, abre Friends & pre-party y deja solo a Alex como anfitrión dispuesto, manteniéndolo entre los asistentes. Pulsa Update friends. El pre debe pasar a Alex y los votos deben borrarse; el mensaje debe seguir en Group.
+2. En Group, elige Alex en Demo member. Baja hasta **Write to the group** y escribe `a pub within 2 km` en el campo inferior y pulsa Send. Debe aparecer el mensaje sin llamar a la IA.
+3. Elige Option 2 y pulsa Vote as Alex. Cambia Demo member a Sam y pulsa Vote as Sam para la misma opción. Debe tener dos votos. Las tres barras deben mostrar su número de votos, incluso las que tengan 0.
+4. Abre Project details & SQL checks, debajo de las pestañas. Las columnas Python y SQL deben coincidir: 0, 2 y 0. Cambia el voto de Alex a Option 1; debe quedar 1, 1 y 0.
+5. Vuelve a Map, abre Who's coming & hosting? y deja solo a Alex como anfitrión dispuesto, manteniéndolo entre los asistentes. Pulsa Update friends. El pre debe pasar a Alex y los votos deben borrarse; el mensaje debe seguir en Group.
 6. Prueba nightclub y 0.1 km con Update map. Debe aparecer un resultado vacío. Restaura 3 km. Cambia a Weekend explorers y vuelve a Friday crew: sus mensajes deben estar separados.
 
 Las distancias son en línea recta. El mapa no demuestra una ruta ni que un local esté abierto ahora. No hay precios ni disponibilidad de entradas verificados.
@@ -39,7 +39,7 @@ Las distancias son en línea recta. El mapa no demuestra una ruta ni que un loca
 
 Copia `.env.example` como `.env`. Añade en OPENROUTER_API_KEY la clave de OpenRouter Class Key de Canvas. La clave de Babson del agente de programación es otra. No subas `.env` a GitHub ni lo enseñes en el vídeo. Reinicia la aplicación tras configurar la clave.
 
-En Group, selecciona Alex y envía `a pub within 2 km`. Pulsa Ask AI about my last message. La petición usa solo el último mensaje de ese perfil, no toda la conversación. Revisa pub y 2, pulsa Apply reviewed filters y después Suggest a place. Busca la opción recomendada en Map usando Show on map.
+En Group, selecciona Alex y envía `a pub within 2 km`. Abre **AI assistant (optional)** y pulsa **Ask AI about my last message**. La petición usa solo el último mensaje de ese perfil, no toda la conversación. Revisa pub y 2, pulsa Apply reviewed filters y después Suggest a place. Busca la opción recomendada en Map usando Show on map.
 
 Enviar mensajes, votar o mirar otro local no debe generar peticiones por sí solo. Si envías una preferencia nueva, revísala y aplícala antes de pedir otra sugerencia. Sin clave puedes seguir escribiendo mensajes, filtrando y votando.
 
@@ -48,10 +48,11 @@ Ejecuta las comprobaciones:
 ```bash
 uv run python checks/verify.py
 uv run python checks/check_ai.py
+uv run python checks/check_ui.py
 uv run python pre2party.py
 ```
 
-Pasaron 19 comprobaciones de datos y mensajes, 24 de validación de IA y 55 de eventos reales de Marimo. Estas últimas usaron respuestas de IA preparadas, sin contactar al modelo. La prueba visual y las respuestas reales de IA siguen pendientes.
+La versión anterior pasó 19 comprobaciones de datos y mensajes, 24 de validación de IA y 55 eventos reales de Marimo (con respuestas de IA preparadas). Esta versión actualiza solo la interfaz: ha pasado 25 comprobaciones offline de HTML, y he revisado una vista previa estática con tamaños de escritorio y móvil. **Aún tienes que probar esta versión en Marimo**, especialmente los botones y formularios, y conectar la IA con la clave real.
 
 Con la clave configurada, ejecuta:
 

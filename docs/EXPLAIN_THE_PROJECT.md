@@ -16,7 +16,7 @@ plans guarda los IDs del local y anfitrión. Los detalles están en venues y use
 
 Las relaciones son `plans.venue_id = venues.venue_id` y `plans.host_id = users.user_id`. Las claves primarias permiten una coincidencia por ID. Se cuentan las filas antes y después para comprobar que no se pierdan ni dupliquen planes.
 
-Otro JOIN relaciona messages con users para mostrar el nombre del autor. Mostrar los últimos 50 mensajes limita la pantalla; no borra los anteriores. En el vídeo, explica el JOIN principal y enseña sus números reales en Project details & checks.
+Otro JOIN relaciona messages con users para mostrar el nombre del autor. Mostrar los últimos 50 mensajes limita la pantalla; no borra los anteriores. En el vídeo, explica el JOIN principal y enseña sus números reales en Project details & SQL checks.
 
 ## Cómo explicar la IA
 

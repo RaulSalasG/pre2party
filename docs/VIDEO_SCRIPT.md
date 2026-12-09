@@ -6,7 +6,7 @@ Before recording, choose Friday crew and Alex. Send a real preference, request t
 
 ## 0:00–0:35 Use the product
 
-Show Map, its filters and the place cards. Change Show on map. Switch to Group and show the message and votes.
+Show Map, its filters and the place cards. Change Show on map. Switch to Group and show the message bubbles and horizontal voting results.
 
 “Pre2Party helps friends decide where to meet before going out and which venue to visit afterwards. The venues come from OpenStreetMap; the people and meeting points are fictional examples.
 
@@ -14,7 +14,7 @@ Map puts filters above the map and suggested places below it. Here I change the 
 
 ## 0:35–1:05 Explain the AI step
 
-Show the actual message and validated result. Point to Ask AI about my last message, Apply reviewed filters and Suggest a place. Briefly show the call and validation code.
+Open **AI assistant (optional)** and show the actual message and validated result. Expand the optional AI assistant and point to Ask AI about my last message, Apply reviewed filters and Suggest a place. Briefly show the call and validation code.
 
 “Sending a message does not call AI. When requested, the model reads only my selected profile's latest message and extracts the venue type and distance. The code validates those values before I apply them.
 
@@ -30,7 +30,7 @@ Each key matches one row. The check reports [actual number] plans before and [ac
 
 ## 1:40–2:10 Show the independent check
 
-Open Project details & checks below the tabs. Show Python, SQL and Agree.
+Open Project details & SQL checks below the tabs. Show Python, SQL and Agree.
 
 “SQL groups votes by plan and counts them. An independent Python loop counts the individual vote records again. Both give [actual totals], and an assertion checks agreement.
 

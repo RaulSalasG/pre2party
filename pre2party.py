@@ -1,7 +1,7 @@
 import marimo
 
 __generated_with = "0.25.1"
-app = marimo.App(width="medium", app_title="Pre2Party")
+app = marimo.App(width="medium", app_title="Pre2Party", css_file="assets/style.css")
 
 
 @app.cell
@@ -17,13 +17,16 @@ def _():
     from db.build import load_database
     from map_view import make_map
     from planner import candidates_for_ai, cast_vote, defaults_for, distance_km, make_plans, members_of, messages_of, send_message
-    from views import chat_html, footer_html, header_html, heading_html, venue_list_html
+    from views import (
+        ai_status_html, chat_html, footer_html, header_html,
+        heading_html, section_html, venue_list_html, vote_results_html,
+    )
 
     return (
-        ai_available, alt, candidates_for_ai, cast_vote, chat_html, defaults_for,
+        ai_available, ai_status_html, alt, candidates_for_ai, cast_vote, chat_html, defaults_for,
         distance_km, duckdb, extract_preferences, footer_html, header_html,
         heading_html, json, load_database, make_map, make_plans, members_of,
-        messages_of, mo, pl, recommend_plan, send_message, venue_list_html,
+        messages_of, mo, pl, recommend_plan, section_html, send_message, venue_list_html, vote_results_html,
     )
 
 
@@ -202,7 +205,7 @@ def _(ask, distance_km, make_map, members, mo, pl, plan_picker, plan_rows, setti
             if distance_km(selected_plan["host_latitude"], selected_plan["host_longitude"], _venue["latitude"], _venue["longitude"]) <= settings["radius"]:
                 _visible.append(_venue)
     _venues = pl.DataFrame(_visible, schema=_venues.schema)
-    map_panel = mo.iframe(make_map(_venues, members, selected_plan, settings["attendees"]), height="330px")
+    map_panel = mo.iframe(make_map(_venues, members, selected_plan, settings["attendees"]), height="405px")
     pre_summary = mo.md("No matching places. Try another venue type or a larger distance.")
     if selected_plan:
         pre_summary = mo.md(f"Pre at {selected_plan['host_name']}'s example meeting point · {selected_plan['host_distance_km']:.2f} km average journey.")
@@ -363,7 +366,7 @@ def _(current_user_id, current_user_name, mo, plan_rows, settings):
     _choices = {}
     for _row in plan_rows.to_dicts():
         _choices[_row["title"] + " · " + _row["venue_name"]] = _row["plan_id"]
-    vote_form = mo.md("{plan}").batch(
+    vote_form = mo.md("Choose a place {plan}").batch(
         plan=mo.ui.dropdown(_choices, value=next(iter(_choices), None), allow_select_none=not bool(_choices), full_width=True, disabled=not bool(_choices)),
     ).form(submit_button_label="Vote as " + current_user_name, bordered=False,
            submit_button_disabled=not bool(_choices) or current_user_id not in settings["attendees"])
@@ -385,7 +388,7 @@ def _(ask, cast_vote, connection, current_user_id, group_id, vote_form):
 
 
 @app.cell
-def _(alt, mo, pl, plan_rows, sql_vote_totals):
+def _(alt, mo, pl, plan_rows, sql_vote_totals, vote_results_html):
     vote_counts = {}
     for _row in sql_vote_totals.to_dicts():
         vote_counts[_row["plan_id"]] = _row["votes"]
@@ -396,18 +399,23 @@ def _(alt, mo, pl, plan_rows, sql_vote_totals):
             "Type": _row["category"], "Pre to venue (km)": round(_row["venue_distance_km"], 2),
             "Votes": vote_counts.get(_row["plan_id"], 0),
         })
+
+    # Readable, full-width bars are shown on Group, including before anybody votes.
+    votes_panel = mo.Html(vote_results_html(plan_rows, vote_counts))
+    # The course's Altair chart remains available under Project details & checks.
     votes_chart = mo.md("Make a plan to start voting.")
     comparison_table = mo.md("No options match the current filters.")
     if _comparison:
         _frame = pl.DataFrame(_comparison)
-        _chart = alt.Chart(_frame).mark_bar(color="#9271c7").encode(
-            x=alt.X("Votes:Q", title="Votes", axis=alt.Axis(tickMinStep=1)),
-            y=alt.Y("Option:N", title=None),
+        _largest = max(1, max(_row["Votes"] for _row in _comparison))
+        _chart = alt.Chart(_frame).mark_bar(color="#8c64d6", cornerRadiusEnd=4).encode(
+            x=alt.X("Votes:Q", title="Votes", scale=alt.Scale(domain=[0, _largest]), axis=alt.Axis(tickMinStep=1)),
+            y=alt.Y("Venue:N", sort=None, title=None, axis=alt.Axis(labelLimit=210)),
             tooltip=["Option:N", "Venue:N", "Votes:Q"],
-        ).properties(height=100)
-        votes_chart = mo.ui.altair_chart(_chart)
+        ).properties(width=480, height=135, title="Votes by venue — Altair example")
+        votes_chart = mo.ui.altair_chart(_chart, chart_selection=False, legend_selection=False)
         comparison_table = mo.ui.table(_frame, selection=None, show_data_types=False, show_column_summaries=False, pagination=False)
-    return comparison_table, vote_counts, votes_chart
+    return comparison_table, vote_counts, votes_chart, votes_panel
 
 
 @app.cell
@@ -449,57 +457,68 @@ def _(members, mo, pl, planning):
 
 @app.cell
 def _(
-    ai_result, ai_review_panel, ask_ai_button, chat_panel, checks_panel,
-    comparison_table, filter_form, friends_form, get_tab, group_name,
-    heading_html, hosts_table, last_my_message, map_panel, members_table,
-    message_form, message_status, mo, plan_picker, planning, pre_summary,
-    profile_picker, recommend_button, recommendation_panel, set_tab,
-    venue_cards, vote_form, vote_message, votes_chart,
+    ai_available, ai_result, ai_review_panel, ai_status_html, ask_ai_button,
+    chat_panel, checks_panel, comparison_table, filter_form, friends_form,
+    get_tab, group_name, heading_html, hosts_table, last_my_message,
+    map_panel, members_table, message_form, message_status, mo, plan_picker,
+    planning, pre_summary, profile_picker, recommend_button,
+    recommendation_panel, section_html, set_tab, venue_cards,
+    vote_form, vote_message, votes_chart, votes_panel,
 ):
     _map_tab = mo.vstack([
-        mo.Html(heading_html(group_name, "Choose the pre. Find somewhere to go.")),
+        mo.Html(heading_html(group_name, "Explore Boston. Pick your pre-party. Find a place together.")),
         filter_form,
-        mo.accordion({"Friends & pre-party": friends_form}),
-        mo.md(planning["message"]).style({"font-size": "11px"}),
-        pre_summary.style({"font-size": "12px"}),
+        mo.accordion({"Who's coming & hosting?": friends_form}),
+        mo.md(planning["message"]).style({"font-size": "12px"}),
+        mo.Html(section_html("Explore on the map", "Purple dots: venues · teal dots: example meeting points · orange: suggested pre.")),
         map_panel,
-        mo.Html('<p class="p2p-small">Orange: pre · Purple: venues · Teal: friends. Distances are in a straight line.</p>'),
+        pre_summary.style({"font-size": "12px"}),
+        mo.Html(section_html("Three places to compare", "Choose a place to highlight it on the map.")),
         plan_picker,
         venue_cards,
-    ], gap=0.6)
+    ], gap=0.55)
 
+    # One-device group chat. Keep the real SQL and Altair evidence in the
+    # collapsed details section so the main app looks like a product.
     _poll = mo.vstack([
-        mo.Html('<div class="p2p-section">Vote for a place</div>'),
-        mo.hstack([vote_form.style({"min-width": "220px"}), votes_chart.style({"min-width": "220px"})], widths=[1, 1], wrap=True, align="center"),
-        mo.md(vote_message).style({"font-size": "11px"}),
-    ], gap=0.4).style({"border": "1px solid #e8e2f0", "border-radius": "12px", "padding": "10px"})
+        mo.Html(section_html("Where should we go?", "Pick one of the three proposed places. You can change your vote later.", "GROUP VOTE")),
+        vote_form,
+        votes_panel,
+        mo.md(vote_message).style({"font-size": "12px"}),
+    ], gap=0.45)
 
-    _ai_items = [ask_ai_button, ai_review_panel]
-    if not last_my_message:
-        _ai_items.append(mo.md("Send a message such as 'a pub within 2 km', then ask AI."))
-    if ai_result and ai_result["ok"]:
-        _ai_items.extend([recommend_button, recommendation_panel])
-    _ai_panel = mo.vstack(_ai_items, gap=0.4)
+    _ai_items = [mo.Html(ai_status_html(ai_available()))]
+    if ai_available():
+        if not last_my_message:
+            _ai_items.append(mo.md("Send a message like **a pub within 2 km**, then ask AI to interpret it."))
+        _ai_items.extend([ask_ai_button, ai_review_panel])
+        if ai_result and ai_result["ok"]:
+            _ai_items.extend([recommend_button, recommendation_panel])
+    _ai_panel = mo.vstack(_ai_items, gap=0.55)
 
     _group_tab = mo.vstack([
-        mo.Html(heading_html(group_name, "Talk it through. Vote. Make a plan.")),
+        mo.Html(heading_html(group_name, "Talk, vote and decide where to go.")),
+        mo.Html(section_html("Group chat", "This is a one-device demo. Switch the member to write another person's reply.", "DEMO")),
         profile_picker,
         chat_panel,
         _poll,
-        _ai_panel,
+        mo.accordion({"✨ AI assistant (optional)": _ai_panel}),
+        mo.Html(section_html("Write to the group", "Messages appear in the conversation above and stay until you restart.")),
         message_form,
-        mo.md(message_status).style({"font-size": "11px"}),
-        mo.Html('<p class="p2p-small">Demo conversation on this device. Choose another demo member to write their reply.</p>'),
-    ], gap=0.6)
+        mo.md(message_status).style({"font-size": "12px"}),
+    ], gap=0.55)
 
     _details = mo.vstack([
-        mo.md("Members and host comparison"), members_table, hosts_table,
-        comparison_table, checks_panel,
-        mo.md("Fictional people and meeting points. Plan changes clear votes, but keep messages. Other visitors have separate sessions."),
-        mo.md("AI receives only your latest message when you request it. A suggestion also receives venue options, example host names and calculated distances. Avoid entering personal addresses."),
-    ], gap=0.6)
+        mo.md("## Proof of the data and queries"),
+        mo.md("**Members and possible pre-party hosts**"), members_table, hosts_table,
+        mo.md("**Available plans and their votes**"), comparison_table,
+        mo.md("**Altair version of the voting results**"), votes_chart,
+        mo.md("**Check the JOIN and independent vote totals**"), checks_panel,
+        mo.md("Members and locations are fictional; venue rows come from OpenStreetMap. Votes reset if the group changes its filters. This is not a live, shared chat service."),
+        mo.md("The AI interprets only the last message of the selected member, then receives the list of actual options when suggesting a venue. Do not enter personal addresses."),
+    ], gap=0.7)
     main_tabs = mo.ui.tabs({"Map": _map_tab, "Group": _group_tab}, value=get_tab(), on_change=set_tab)
-    mo.vstack([main_tabs, mo.accordion({"Project details & checks": _details})], gap=0.8)
+    mo.vstack([main_tabs, mo.accordion({"Project details & SQL checks": _details})], gap=0.8)
     return (main_tabs,)
 
 

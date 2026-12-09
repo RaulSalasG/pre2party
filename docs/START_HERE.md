@@ -37,7 +37,7 @@ Las distancias son en línea recta. El mapa no demuestra una ruta ni que un loca
 
 ## 4. Activar y probar la IA
 
-Copia `.env.example` como `.env`. Añade en OPENROUTER_API_KEY la clave de OpenRouter Class Key de Canvas. La clave de Babson del agente de programación es otra. No subas `.env` a GitHub ni lo enseñes en el vídeo. Reinicia la aplicación tras configurar la clave.
+Sigue la nueva guia **[AI_SETUP_ES.md](AI_SETUP_ES.md)**: en Windows puedes ejecutar `Copy-Item .env.example .env` desde la raiz del repositorio, abrir `.env` en VS Code y pegar **tu OpenRouter Class Key de Canvas** despues de `OPENROUTER_API_KEY=`. La clave del agente de programacion de Babson es otra. No compartas ni subas `.env` a GitHub. Despues **reinicia Marimo**. La guia explica una prueba corta de solo dos solicitudes reales y como corregir errores de conexion, credito o modelo.
 
 En Group, selecciona Alex y envía `a pub within 2 km`. Abre **AI assistant (optional)** y pulsa **Ask AI about my last message**. La petición usa solo el último mensaje de ese perfil, no toda la conversación. Revisa pub y 2, pulsa Apply reviewed filters y después Suggest a place. Busca la opción recomendada en Map usando Show on map.
 
@@ -48,19 +48,20 @@ Ejecuta las comprobaciones:
 ```bash
 uv run python checks/verify.py
 uv run python checks/check_ai.py
+uv run python checks/test_ai_client.py
 uv run python checks/check_ui.py
 uv run python pre2party.py
 ```
 
-La versión anterior pasó 19 comprobaciones de datos y mensajes, 24 de validación de IA y 55 eventos reales de Marimo (con respuestas de IA preparadas). Esta versión actualiza solo la interfaz: ha pasado 25 comprobaciones offline de HTML, y he revisado una vista previa estática con tamaños de escritorio y móvil. **Aún tienes que probar esta versión en Marimo**, especialmente los botones y formularios, y conectar la IA con la clave real.
+Las comprobaciones ya existentes incluyen 19 de datos y mensajes, 24 de validacion de IA, 25 pruebas offline de HTML y un registro previo de 55 eventos del kernel de Marimo para una interfaz anterior. **Ahora se han anadido 9 pruebas nuevas** con un cliente de API simulado, todas superadas localmente. No son llamadas reales ni sustituyen la prueba de botones y formularios en tu navegador. La clave real debe configurarse localmente; no figura en el ZIP.
 
-Con la clave configurada, ejecuta:
+Con la clave configurada, empieza con la prueba corta:
 
 ```bash
-uv run python checks/check_ai.py --live
+uv run python checks/check_ai.py --smoke
 ```
 
-Este comando hace peticiones reales y guarda el resultado en checks/ai_results.json. Conserva los aciertos y fallos reales; no cambies las respuestas esperadas para aumentar la puntuación.
+Hace **2 peticiones reales** y, si se ejecutan, guarda un informe en `checks/ai_smoke_results.json`. Solo despues, si quieres comprobar doce ejemplos, utiliza `uv run python checks/check_ai.py --live`. Conserva tanto los aciertos como los fallos reales; no cambies las respuestas esperadas para aumentar la puntuacion. Los errores se explican en [AI_SETUP_ES.md](AI_SETUP_ES.md).
 
 ## 5. Entender y guardar el trabajo
 

@@ -1,0 +1,37 @@
+{
+  "status": "completed",
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "checked_at_utc": "2026-12-09T00:59:28.669615+00:00",
+  "key_stored": false,
+  "description": "Live API test with fictional recommendation candidates, not a browser test.",
+  "extraction": {
+    "sentence": "We want a pub within 2 km of the pre-party in Boston.",
+    "expected": {
+      "venue_type": "pub",
+      "max_distance_km": 2,
+      "unsupported_preferences": [],
+      "needs_clarification": false
+    },
+    "actual": {
+      "venue_type": "pub",
+      "max_distance_km": 2,
+      "unsupported_preferences": [],
+      "needs_clarification": false
+    },
+    "passed": true,
+    "message": "Preferences are ready to review."
+  },
+  "recommendation": {
+    "passed": true,
+    "actual": {
+      "plan_id": 1,
+      "reason": "closest_to_host",
+      "explanation": "This option has the shortest straight-line distance from the proposed host to a venue among the compared plans."
+    },
+    "message": "The recommendation uses an existing plan and validated facts."
+  },
+  "input_tokens": 641,
+  "output_tokens": 50,
+  "live_requests_attempted": 2,
+  "passed": true
+}

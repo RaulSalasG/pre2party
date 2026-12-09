@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from ai import ai_available, check_preferences, check_recommendation, extract_preferences, get_model, read_json
+from ai import ai_available, check_preferences, check_recommendation, extract_preferences, get_model, read_json, recommend_plan
 
 
 def run_offline_checks():
@@ -125,10 +125,89 @@ def run_live_checks():
     }
 
 
+
+def run_smoke_checks():
+    """Two genuine API calls: interpret a request, then select from two demo plans.
+
+    The example places and distances in this small API test are fixtures,
+    not claims about the public venue data or a real trip.
+    """
+    if not ai_available():
+        return {"status": "not_run", "reason": "OPENROUTER_API_KEY is not configured."}
+
+    sentence = "We want a pub within 2 km of the pre-party in Boston."
+    expected = {
+        "venue_type": "pub", "max_distance_km": 2,
+        "unsupported_preferences": [], "needs_clarification": False,
+    }
+    extraction = extract_preferences(sentence)
+    extraction_ok = extraction["ok"] and expected_matches(extraction["values"], expected)
+    report = {
+        "status": "completed", "model": get_model(),
+        "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+        "key_stored": False,
+        "description": "Live API test with fictional recommendation candidates, not a browser test.",
+        "extraction": {
+            "sentence": sentence,
+            "expected": expected,
+            "actual": extraction["values"],
+            "passed": extraction_ok,
+            "message": extraction["message"],
+        },
+        "recommendation": {"passed": False, "message": "Not requested because extraction did not pass."},
+        "input_tokens": extraction["input_tokens"],
+        "output_tokens": extraction["output_tokens"],
+        "live_requests_attempted": 1,
+    }
+    if extraction_ok:
+        candidates = [
+            {"plan_id": 1, "venue_name": "Sample Pub A", "venue_type": "pub", "host_name": "Alex (demo)",
+             "host_to_venue_km": 0.3, "mean_distance_to_host_km": 1.1},
+            {"plan_id": 2, "venue_name": "Sample Pub B", "venue_type": "pub", "host_name": "Alex (demo)",
+             "host_to_venue_km": 1.0, "mean_distance_to_host_km": 1.1},
+        ]
+        suggestion = recommend_plan("Choose the pub closest to the pre-party host.", candidates)
+        report["live_requests_attempted"] = 2
+        report["input_tokens"] += suggestion["input_tokens"]
+        report["output_tokens"] += suggestion["output_tokens"]
+        nearest_selected = bool(suggestion["ok"] and suggestion["values"]["plan_id"] == 1)
+        report["recommendation"] = {
+            "passed": nearest_selected,
+            "actual": suggestion["values"],
+            "message": (
+                suggestion["message"] if nearest_selected
+                else "The response did not select the closest sample venue, or it failed validation. " + suggestion["message"]
+            ),
+        }
+    report["passed"] = bool(report["extraction"]["passed"] and report["recommendation"]["passed"])
+    output = Path(__file__).with_name("ai_smoke_results.json")
+    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--live", action="store_true")
+    flags = parser.add_mutually_exclusive_group()
+    flags.add_argument("--live", action="store_true", help="Run twelve live examples (multiple API calls).")
+    flags.add_argument("--smoke", action="store_true", help="Make two live API requests and save a brief report.")
     arguments = parser.parse_args()
+    if arguments.smoke:
+        results = run_smoke_checks()
+        if results["status"] != "completed":
+            print("LIVE TEST NOT RUN: OPENROUTER_API_KEY is missing.")
+            print("Follow docs/AI_SETUP_ES.md. Do not share the key.")
+            raise SystemExit(2)
+        print("Live API smoke test:")
+        print("  Extraction:", "PASS" if results["extraction"]["passed"] else "FAIL", results["extraction"]["message"] )
+        print("  Recommendation:", "PASS" if results["recommendation"]["passed"] else "FAIL", results["recommendation"]["message"] )
+        print("  Extracted values:", results["extraction"].get("actual"))
+        print("  Suggested plan:", results["recommendation"].get("actual"))
+        print("  Model:", results["model"] )
+        print("  Tokens:", results["input_tokens"], "input /", results["output_tokens"], "output")
+        print("  Saved report: checks/ai_smoke_results.json (no API key stored).")
+        if not results["passed"]:
+            raise SystemExit(1)
+        return
     if arguments.live:
         results = run_live_checks()
         if results["status"] == "completed":

@@ -44,7 +44,9 @@ uv run python db/build.py
 uv run marimo run pre2party.py
 ```
 
-Inspect cells with `uv run marimo edit pre2party.py`. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY` to the class key from Canvas. Keep it out of Git. [START_HERE.md](docs/START_HERE.md) covers setup, testing and the later Render deployment using [render.yaml](render.yaml).
+Inspect the cells with `uv run marimo edit pre2party.py`. For the AI, follow the **[Spanish setup and test guide](docs/AI_SETUP_ES.md)**: copy `.env.example` to `.env`, add the OpenRouter Class Key from Canvas locally, and restart Marimo. Do not commit the key. The model is `deepseek/deepseek-v4.1-flash-1017`, using the same Anthropic-client pattern as Notebook 9. The manual map and votes work without an API key. [START_HERE.md](docs/START_HERE.md) covers the rest of setup and the later Render deployment using [render.yaml](render.yaml).
+
+**AI progress (December 8, 2026 — verified with the class key):** The student ran `uv run python checks/check_ai.py --smoke` on Windows and got **`Extraction: PASS`** and **`Recommendation: PASS`** from live OpenRouter requests, using `deepseek/deepseek-v4.1-flash-1017`. The terminal displayed 641 input and 50 output tokens for the reported recommendation, and saved `checks/ai_smoke_results.json` locally without storing the API key. The report is not included in this ZIP. The Group screen was also tested with a message asking for a **pub within 2 km**; the AI extracted the expected values, the reviewed filters were applied, and **Suggest a place** recommended **Option 1 — Emmet’s**, a venue visible in the filtered shortlist. The recommended next commit is `test: add OpenRouter checks and document AI setup`.
 
 Each visitor has a separate temporary database. The original six tables are joined by `messages`; all use the schema built by db/build.py. Messages start empty and the latest 50 are displayed; earlier messages remain in the session. Choosing a demo profile is not authentication. Different visitors do not share messages or votes. Updating plans clears votes but preserves messages.
 
@@ -56,7 +58,7 @@ The [Python download script](db/download_venues.py) obtained OpenStreetMap venue
 
 The main Group screen now has left/right message bubbles, a vote form and labelled horizontal bars. Each option shows its actual vote count, even at zero; ties are marked clearly. The course-style Altair version is still available in **Project details & SQL checks**. The optional AI section stays collapsed unless needed. The messaging input sits at the bottom. Map has a larger map and place cards below it.
 
-UI fragments have their own CSS styling, so they remain legible if Marimo isolates a component's styles. The [offline UI test](checks/check_ui.py) checks text escaping, zero votes, shared vote scale, ties and missing AI keys. The previous Marimo interaction report is for the earlier screen composition; a full in-app browser check of this refreshed layout is still required. See [REDESIGN_NOTES.md](docs/REDESIGN_NOTES.md).
+UI fragments have their own CSS styling, so they remain legible if Marimo isolates a component's styles. The [offline UI test](checks/check_ui.py) checks text escaping, zero votes, shared vote scale, ties and missing AI keys. The previous automated Marimo interaction report is for the earlier screen composition. The student has now manually used the current Map and Group screens in Marimo, including AI extraction, applying filters and requesting a recommendation. A systematic in-app check of every control is still pending. See [REDESIGN_NOTES.md](docs/REDESIGN_NOTES.md).
 
 ## The person who tried it
 
@@ -76,7 +78,9 @@ uv run python checks/check_ai.py
 uv run python pre2party.py
 ```
 
-All 24 offline AI validation cases passed. They check code rules, not model accuracy. Live results need the class key: run `uv run python checks/check_ai.py --live` and keep the actual `checks/ai_results.json`. A visual browser test also remains pending.
+The 24 offline AI validation cases passed. Nine additional local checks in [test_ai_client.py](checks/test_ai_client.py) exercise the actual `ask_json` calling path with a simulated Anthropic client: they check the model ID, system and user messages, token counts, allowed answers, invented-plan rejection, malformed replies and safe handling of rejected keys, rate limits and timeouts. They do **not** contact OpenRouter and do not demonstrate model accuracy.
+
+**Live AI check completed on the student's computer:** `uv run python checks/check_ai.py --smoke` made two OpenRouter requests (preference extraction and a recommendation among test candidates); both returned PASS. The JSON report was saved locally but is not included in this ZIP. The user also tested both AI actions in the running Marimo app: it understood `pub` and `2 km`, then selected Emmet’s after the filters were applied. An optional broader evaluation is `uv run python checks/check_ai.py --live` (12 further API calls; **not yet performed**). An exhaustive UI test, external-user test and Render deployment remain pending.
 
 ## Your SQL join and your AI step
 
@@ -88,13 +92,15 @@ In Group, Send saves a message without calling AI. Open the **AI assistant (opti
 
 Python chooses the attending volunteer with the lowest mean straight-line distance from the group, then offers up to three closest matching venues. [Suggest a place](pre2party.py#L344) sends those candidates and the applied request to [recommend_plan](ai.py#L191). The reply must name an existing plan ID and an allowed reason; distance claims are checked. Choose the suggested option in Map using Show on map.
 
-The model receives no coordinates or full chat history. Suggestions include venue names and types, fictional host names and calculated distances. AI generates no SQL or distance calculations. Missing keys, invalid replies and API errors leave manual controls available. Requests show token usage. Prices, music, current opening status and tickets cannot be reliably filtered from this snapshot.
+The model receives no coordinates or full chat history. Suggestions include venue names and types, fictional host names and calculated distances. AI generates no SQL or distance calculations. Missing keys, invalid replies and API errors leave manual controls available. Requests show token usage. Prices, music, current opening status and tickets cannot be reliably filtered from this snapshot. **The student has now tested both live AI actions** with the class key and checked the in-app result against the displayed shortlist. [AI_SETUP_ES.md](docs/AI_SETUP_ES.md) explains how to reproduce the tests and interpret failures.
 
 ## The verification question
 
 AI helped draft the code. Independent vote counts and row-count assertions check that plausible outputs have not duplicated or lost records. A Marimo kernel test also exposed an empty-search error: disabled dropdowns still required a selection. [The selectors](pre2party.py#L180) now allow no selection when there are no options.
 
-The [interaction report](checks/notebook_event_results.json) records 55 passing Marimo kernel checks on the **earlier screen layout**, including messages, profile changes, voting and requested AI actions. The underlying database logic remains the same. For the redesigned interface, [25 offline UI checks](checks/check_ui.py) passed, including zero-vote labels, vote proportions, responsive HTML, safe chat text and empty states. A layout preview was also inspected in desktop and mobile Chromium; this is **not** the same as rerunning the actual Marimo app. Its AI checks used predefined local replies, with zero live model calls. Live AI and a full Marimo browser test of the updated layout remain pending.
+The [interaction report](checks/notebook_event_results.json) records 55 passing Marimo kernel checks on the **earlier screen layout**, including messages, profile changes, voting and requested AI actions. The underlying database logic remains the same. For the redesigned interface, [25 offline UI checks](checks/check_ui.py) passed, including zero-vote labels, vote proportions, responsive HTML, safe chat text and empty states. A layout preview was also inspected in desktop and mobile Chromium. These offline checks and the nine fake-client API tests are separate from the **live OpenRouter smoke test**, which the student subsequently ran successfully. Screenshots from the running Marimo app also show both AI actions working. A systematic browser test of all controls, the outside-user trial and the public Render deployment remain pending.
+
+**Live AI verification:** I first reviewed the extracted values before applying them: `venue_type = pub` and `max_distance_km = 2`. After applying these filters, the three options displayed were **Emmet’s, Hub Pub and Good Life**. The AI recommended **Option 1 — Emmet’s**. I checked that Emmet’s was actually in the filtered shortlist, rather than accepting a new or invented venue from the model. The app also validates the returned plan ID against the available options. This confirms that the response was constrained to the displayed data; it does not independently verify live venue hours or prices.
 
 ## Going further
 

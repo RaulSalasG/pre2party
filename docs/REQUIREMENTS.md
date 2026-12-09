@@ -11,7 +11,7 @@ This follows the seven-page assignment PDF supplied by the student, last updated
 | Real data loaded by Python | The download script, raw snapshot and metadata preserve provenance. Cleaning keeps 176 of 178 records after removing two unnamed bars. |
 | SQL joins used by the product | Plans join venues and hosts. Messages join their authors. Row counts are checked before and after joining. |
 | Interactive Marimo interface and Altair chart | Map contains filters, a map and place cards. Group has styled messages, voting with readable horizontal bars, and optional AI in an accordion. The Altair chart remains in the Project details section. The 55 Marimo kernel checks passed for the previous layout; the latest version passed 25 offline UI checks and desktop/mobile layout-preview checks. A full new Marimo browser check remains pending. |
-| Useful AI step | The user's latest message is interpreted only on request. Validated filters and constrained suggestions are implemented. All 24 offline validator checks passed; live responses still need the class key. |
+| Useful AI step | The user's latest message is interpreted only on request. Validated filters and constrained suggestions are implemented. All 24 offline validator checks and 9 fake-client request-path tests passed. Real OpenRouter replies still need the class key and the two-call smoke test. |
 | Safe user parameters | User choices and messages use `?` parameters. Invalid-input and SQL-like message cases passed. |
 | Independent notebook check | Python counts individual votes independently of SQL GROUP BY. The nonzero test gives 0, 2 and 0 by both methods. |
 | Required README sections | All seven sections are present. The real product/video links and tester account remain pending. |
@@ -20,7 +20,7 @@ This follows the seven-page assignment PDF supplied by the student, last updated
 | Public Render app | render.yaml is prepared; deployment and checking the actual URL remain pending. The assignment schedules deployment work in class on December 9. |
 | Video of at most three minutes | VIDEO_SCRIPT.md is a guide. Record the actual walkthrough in WebEx with camera and screen. |
 
-checks/verification_results.json records 19 passing data checks, including message constraints, group separation, join counts and retaining messages after replanning. checks/notebook_event_results.json records 55 interaction checks made with the **earlier** screen layout, using the actual Marimo kernel and session database. The AI portions used predefined local replies and the missing-key path; no live model calls were made. A redesigned HTML preview was inspected in Chromium at desktop and mobile sizes (no horizontal overflow). These tests do not replace running the new notebook in Marimo, live model evaluation or external feedback.
+checks/verification_results.json records 19 passing data checks, including message constraints, group separation, join counts and retaining messages after replanning. checks/notebook_event_results.json records 55 interaction checks made with the **earlier** screen layout, using the actual Marimo kernel and session database. The AI portions used predefined local replies and the missing-key path; no live model calls were made. The nine later request-path checks also use a fake Anthropic client and no live API calls. A redesigned HTML preview was inspected in Chromium at desktop and mobile sizes (no horizontal overflow). These tests do not replace running the new notebook in Marimo, live model evaluation or external feedback.
 
 ## Required README sections
 
@@ -35,7 +35,7 @@ checks/verification_results.json records 19 passing data checks, including messa
 ## Remaining personal work
 
 - Follow the browser check in START_HERE.md.
-- Configure the class key and inspect actual AI results.
+- Configure the class key locally (docs/AI_SETUP_ES.md), run `uv run python checks/check_ai.py --smoke`, and inspect the actual extraction/recommendation result. Do not commit `.env`.
 - Ask someone outside OIM6301 to try the product and record what changed afterwards.
 - Deploy and test the public URL. If deployment actually fails, document the failure and show the local app as permitted.
 - Review the explanations in your own words and record the video.

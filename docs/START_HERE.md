@@ -24,22 +24,24 @@ uv run marimo edit pre2party.py
 
 Los locales son datos reales de OpenStreetMap; amigos y puntos de reunión son ficticios. Los mensajes empiezan vacíos. Se muestran los últimos 50, pero los anteriores siguen en la sesión. Otras personas tienen sesiones distintas: elegir Demo member no inicia sesión con una cuenta real.
 
-## 3. Comprobar el diseño, unos tres minutos
+## 3. Comprobar la nueva interfaz de chat
 
-1. Elige Friday crew. En Map, selecciona nightclub y 3 km, y pulsa Update map. Deben aparecer el mapa y tres tarjetas debajo. Cambia Show on map y abre una web cuando exista.
-2. En Group, elige Alex en Demo member. Baja hasta **Write to the group** y escribe `a pub within 2 km` en el campo inferior y pulsa Send. Debe aparecer el mensaje sin llamar a la IA.
-3. Elige Option 2 y pulsa Vote as Alex. Cambia Demo member a Sam y pulsa Vote as Sam para la misma opción. Debe tener dos votos. Las tres barras deben mostrar su número de votos, incluso las que tengan 0.
-4. Abre Project details & SQL checks, debajo de las pestañas. Las columnas Python y SQL deben coincidir: 0, 2 y 0. Cambia el voto de Alex a Option 1; debe quedar 1, 1 y 0.
-5. Vuelve a Map, abre Who's coming & hosting? y deja solo a Alex como anfitrión dispuesto, manteniéndolo entre los asistentes. Pulsa Update friends. El pre debe pasar a Alex y los votos deben borrarse; el mensaje debe seguir en Group.
-6. Prueba nightclub y 0.1 km con Update map. Debe aparecer un resultado vacío. Restaura 3 km. Cambia a Weekend explorers y vuelve a Friday crew: sus mensajes deben estar separados.
+En esta versión, **Map** muestra tres locales con números 1, 2 y 3 en un único panel interactivo. Pulsa **Show on map** en una tarjeta de ese panel para cambiar la selección: la tarjeta y el marcador se ven morados y los otros, azules. El nombre, la distancia y la línea de la previa al local también cambian. **Group** mantiene dos columnas: a la izquierda, un chat más alto con la caja para escribir integrada en su parte inferior; a la derecha, la encuesta y las recomendaciones de IA. El selector Demo member está encima de la conversación.
 
-Las distancias son en línea recta. El mapa no demuestra una ruta ni que un local esté abierto ahora. No hay precios ni disponibilidad de entradas verificados.
+1. Selecciona Friday crew. En Map, filtra `pub`, `2 km` y pulsa **Update map**. Comprueba los tres marcadores numerados. Pulsa **Show on map** debajo de las tarjetas 2 y 3 y comprueba que se destaca la correspondiente, cambia el resumen y se conserva la línea a la previa. El mapa y las tarjetas están dentro del mismo panel; mira los cambios en el resumen a la derecha del mapa.
+2. Abre **Group**. No debe aparecer un segundo mapa. En el desplegable Demo member elige Alex, escribe `We want a pub within 2 km` en el campo justo debajo del chat y pulsa **Send**.
+3. Cambia a Maya y envía otra respuesta. Cada mensaje debe mostrar su autor en una burbuja.
+4. En la tarjeta **Group poll** de la columna derecha, elige un local y pulsa **Vote as Maya**. Cambia a Alex y vota: deben actualizarse los números y barras de la encuesta **en la encuesta de la derecha**. Una persona puede cambiar su voto.
+5. En el panel **AI recommendations** (derecha), pide que interprete el último mensaje del perfil seleccionado, aplica los filtros revisados y solicita una sugerencia. El resultado debe aparecer en el panel derecho.
+6. Abre **Project details & SQL checks** y compara los votos contados en SQL y Python.
+
+Las ubicaciones de los amigos son ficticias. Los votos se borran al regenerar planes; los mensajes solo permanecen durante la sesión. No es un chat en tiempo real entre dispositivos.
 
 ## 4. Activar y probar la IA
 
 Sigue la nueva guia **[AI_SETUP_ES.md](AI_SETUP_ES.md)**: en Windows puedes ejecutar `Copy-Item .env.example .env` desde la raiz del repositorio, abrir `.env` en VS Code y pegar **tu OpenRouter Class Key de Canvas** despues de `OPENROUTER_API_KEY=`. La clave del agente de programacion de Babson es otra. No compartas ni subas `.env` a GitHub. Despues **reinicia Marimo**. La guia explica una prueba corta de solo dos solicitudes reales y como corregir errores de conexion, credito o modelo.
 
-En Group, selecciona Alex y envía `a pub within 2 km`. Abre **AI assistant (optional)** y pulsa **Ask AI about my last message**. La petición usa solo el último mensaje de ese perfil, no toda la conversación. Revisa pub y 2, pulsa Apply reviewed filters y después Suggest a place. Busca la opción recomendada en Map usando Show on map.
+En Group, selecciona Alex y envía `a pub within 2 km`. En el panel **AI recommendations** a la derecha, pulsa **Ask AI about my last message**. La petición usa solo el último mensaje de ese perfil, no toda la conversación. Revisa pub y 2, pulsa Apply reviewed filters y después Suggest a place. Busca la opción recomendada en Map usando Show on map.
 
 Enviar mensajes, votar o mirar otro local no debe generar peticiones por sí solo. Si envías una preferencia nueva, revísala y aplícala antes de pedir otra sugerencia. Sin clave puedes seguir escribiendo mensajes, filtrando y votando.
 
@@ -50,6 +52,7 @@ uv run python checks/verify.py
 uv run python checks/check_ai.py
 uv run python checks/test_ai_client.py
 uv run python checks/check_ui.py
+uv run python checks/check_chat_layout.py
 uv run python pre2party.py
 ```
 
@@ -67,7 +70,7 @@ Hace **2 peticiones reales** y, si se ejecutan, guarda un informe en `checks/ai_
 
 Lee docs/EXPLAIN_THE_PROJECT.md y revisa el JOIN y la IA en el notebook. Adapta el README a tus palabras. Debes poder predecir qué pasará al cambiar un filtro.
 
-En GitHub Desktop, revisa los archivos. `.env`, `.venv` y database.duckdb no deben aparecer. Haz commit, por ejemplo `style: redesign dashboard and group sidebar`, y pulsa Push origin.
+En GitHub Desktop, revisa los archivos. `.env`, `.venv` y database.duckdb no deben aparecer. Haz commit, por ejemplo `fix: restore group layout and make venue cards clickable`, y pulsa Push origin.
 
 ## 6. Render, prueba externa y entrega
 

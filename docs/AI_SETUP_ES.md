@@ -56,7 +56,7 @@ Si necesitas evaluar mas ejemplos reales, ejecuta `uv run python checks/check_ai
 1. Si Marimo estaba abierto, detente en la terminal con `Ctrl+C`.
 2. Ejecuta `uv run python db/build.py` y despues `uv run marimo run pre2party.py`.
 3. En **Group**, elige el miembro `Alex` (o cualquier otro), escribe `a pub within 2 km` y pulsa **Send**.
-4. Abre **AI assistant (optional)** y pulsa **Ask AI about my last message**. Deberia mostrar `pub`, `2 km`, la validacion y el consumo de tokens.
+4. Busca el mensaje **Pre2Party AI** dentro del chat y pulsa **Ask AI about my last message**. Deberia mostrar `pub`, `2 km`, la validacion y el consumo de tokens.
 5. Pulsa **Apply reviewed filters**. Si hay locales, pulsa **Suggest a place** y comprueba que recomienda una de las opciones que existen en el mapa.
 6. Vuelve a **Map** y selecciona esa opcion en **Show on map**.
 

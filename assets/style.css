@@ -179,3 +179,177 @@ form button[type="submit"] { background:linear-gradient(115deg,#8f50e0,#aa56d8) 
   font-weight:740 !important;padding-inline:16px !important;box-shadow:0 4px 14px #8b48bc35; }
 form button[type="submit"]:hover {filter:brightness(1.13);}
 textarea, input, button[role="combobox"] {border-radius:10px !important;}
+
+/* Group tab — one conversation with chat messages, a group poll and AI replies.
+   This is a session demo, not a real multi-device messaging service. */
+.p2p-wa-side, .p2p-wa-head, .p2p-wa-poll, .p2p-wa-assistant,
+.p2p-wa-compose-hint {
+  box-sizing:border-box;
+  font-family:Inter,ui-sans-serif,system-ui,'Segoe UI',sans-serif;
+  color:#f5f1ff;
+  color-scheme:dark;
+}
+.p2p-wa-side {
+  position:relative;min-width:0;min-height:690px;overflow:hidden;
+  background:linear-gradient(165deg,#252038,#181327 63%,#151021);
+  border:1px solid #473453;border-radius:20px;
+  box-shadow:0 12px 32px #00000028;
+}
+.p2p-wa-side-top {display:flex;align-items:center;gap:12px;padding:23px 19px 20px;
+  border-bottom:1px solid #40344c;background:linear-gradient(140deg,#342149,#211832)}
+.p2p-wa-side-icon {flex:0 0 48px;height:48px;border-radius:17px;background:linear-gradient(145deg,#8e4ddd,#522d85);
+  display:grid;place-items:center;color:#fff;font-size:27px;box-shadow:0 9px 19px #6d36b74d;}
+.p2p-wa-side-caption {font-size:9px;font-weight:790;letter-spacing:.15em;color:#c3a2ed;}
+.p2p-wa-side-top h2 {margin:3px 0;font-size:22px;line-height:1.1;letter-spacing:-.5px;color:#fff;overflow-wrap:anywhere}
+.p2p-wa-side-top p {margin:0;color:#b4a6c6;font-size:12px;}
+.p2p-wa-side-section {display:flex;justify-content:space-between;padding:20px 17px 10px;
+  font-size:10px;letter-spacing:.13em;color:#ae9abe;font-weight:800;}
+.p2p-wa-side-section span {font-size:12px;color:#d4b2fb;letter-spacing:normal;}
+.p2p-wa-members {display:flex;flex-direction:column;gap:5px;padding:0 10px 18px;}
+.p2p-wa-member {display:flex;align-items:center;gap:10px;min-height:53px;padding:9px 11px;
+  border-radius:12px;color:#dcd1eb;font-size:13px;}
+.p2p-wa-member-selected {background:#403055;border:1px solid #7956a1;}
+.p2p-wa-avatar {width:35px;height:35px;border-radius:50%;display:grid;place-items:center;
+  flex:0 0 35px;font-size:13px;font-weight:850;color:#fff;background:#68468b;}
+.p2p-wa-member:nth-child(2n) .p2p-wa-avatar {background:#346c83;}
+.p2p-wa-member:nth-child(3n) .p2p-wa-avatar {background:#6e518f;}
+.p2p-wa-member-label {min-width:0;overflow-wrap:anywhere;}
+.p2p-wa-you {display:block;color:#bca3dc;font-size:10px;margin-top:3px;}
+.p2p-wa-side-bottom {padding:19px;border-top:1px solid #40344c;color:#b0a4c1;
+  background:#191426;font-size:11px;line-height:1.6;}
+.p2p-wa-side-bottom strong {color:#e1d2f5;}
+.p2p-wa-side-bottom p {margin:7px 0 0;}
+.p2p-wa-head {display:flex;align-items:center;gap:14px;min-width:0;padding:17px 19px;
+  background:linear-gradient(110deg,#30213e,#21192e);border:1px solid #564365;border-radius:15px;}
+.p2p-wa-group-icon {width:43px;height:43px;flex:0 0 43px;border-radius:14px;display:grid;place-items:center;
+  color:#fff;background:linear-gradient(145deg,#a156ee,#6933aa);font-size:21px;font-weight:850;}
+.p2p-wa-head-details {display:flex;flex-direction:column;gap:5px;min-width:0;flex:1;}
+.p2p-wa-head-details strong {color:#fff;font-size:20px;line-height:1.18;overflow-wrap:anywhere;}
+.p2p-wa-head-details span {color:#c3b5d6;font-size:11px;line-height:1.45;}
+.p2p-wa-head-badge {border-radius:999px;padding:6px 9px;background:#48305d;color:#e3bafc;
+  border:1px solid #6a4684;font-size:9px;font-weight:800;letter-spacing:.1em;white-space:nowrap;}
+/* The history has no separate card border — it flows into the poll and AI. */
+.p2p-chat-frame.p2p-wa-history {background:transparent;border:0;border-radius:14px;overflow:hidden;}
+.p2p-wa-history .p2p-chat-topline {background:#292139;border:1px solid #413450;border-bottom:0;
+  border-radius:12px 12px 0 0;}
+.p2p-wa-history .p2p-chat {height:auto;max-height:380px;min-height:155px;padding:18px 19px;
+  border:1px solid #40324e;border-radius:0 0 12px 12px;
+  background:radial-gradient(circle at 8% 22%,#3427473b 0,transparent 35%),
+    radial-gradient(circle at 92% 88%,#704a8530 0,transparent 32%),#1c1729;}
+.p2p-wa-history .p2p-message-row {max-width:100%;}
+.p2p-wa-history .p2p-message-bubble {max-width:min(78%,550px);border:1px solid #514361;
+  box-shadow:0 3px 12px #00000020;}
+.p2p-wa-history .p2p-message-own .p2p-message-bubble {border-color:#9e66d2;
+  background:linear-gradient(110deg,#6d3cb2,#7e45b8);}
+.p2p-wa-poll,.p2p-wa-assistant {min-width:0;}
+.p2p-wa-system-author {display:flex;align-items:center;gap:9px;margin-bottom:12px;
+  font-size:12px;color:#f4eaff;}
+.p2p-wa-system-author strong {font-size:13px;}
+.p2p-wa-bot-icon {width:33px;height:33px;border-radius:12px;display:grid;place-items:center;
+  background:#62417e;color:#f5deff;font-size:21px;}
+.p2p-wa-system-tag {padding:4px 7px;border-radius:999px;border:1px solid #735396;
+  color:#d8b8f4;background:#403055;font-size:9px;font-weight:800;letter-spacing:.08em;}
+.p2p-wa-poll-body {background:#302642;border:1px solid #544067;border-radius:13px;
+  padding:16px 16px 11px;}
+.p2p-wa-poll h3 {margin:0 0 7px;font-size:18px;line-height:1.25;color:#fff;letter-spacing:-.35px;}
+.p2p-wa-poll p {margin:0 0 13px;color:#bfb2d0;font-size:12px;line-height:1.5;}
+.p2p-wa-poll-option {padding:12px 2px 10px;border-top:1px solid #51415e;}
+.p2p-wa-poll-option-head {display:flex;justify-content:space-between;gap:10px;
+  align-items:center;color:#f8f1ff;font-size:13px;}
+.p2p-wa-poll-option-head strong {font-size:14px;overflow-wrap:anywhere;}
+.p2p-wa-poll-option-head span {font-size:11px;font-variant-numeric:tabular-nums;
+  color:#e2caef;white-space:nowrap;}
+.p2p-wa-poll-option-info {font-size:11px;color:#a8a0ba;margin-top:4px;}
+.p2p-wa-poll-track {height:8px;border-radius:99px;overflow:hidden;background:#4b405e;margin-top:9px;}
+.p2p-wa-poll-fill {height:100%;border-radius:99px;
+  background:linear-gradient(90deg,#8a61f1,#cc79ee);transition:width .25s ease;}
+.p2p-wa-poll-footer {font-size:11px;color:#b9a9ca;border-top:1px solid #4e3c5d;
+  padding:10px 2px 2px;margin-top:5px;}
+.p2p-wa-poll-empty {color:#cdbfe0 !important;}
+.p2p-wa-assistant-body {background:#30253f;border:1px solid #57436b;border-radius:14px;
+  padding:16px;color:#ded0ed;font-size:13px;line-height:1.6;}
+.p2p-wa-assistant-body p {margin:0 0 10px;}
+.p2p-wa-assistant-body p:last-child {margin-bottom:0;}
+.p2p-wa-ai-pills {display:flex;flex-wrap:wrap;gap:7px;margin:9px 0;}
+.p2p-wa-ai-pills span {padding:6px 9px;background:#493060;border:1px solid #8350ab;
+  border-radius:999px;font-weight:700;color:#efd8ff;font-size:11px;}
+.p2p-wa-ai-warning {color:#f3b9ba !important;}
+.p2p-wa-ai-applied {color:#8fe6c6 !important;}
+.p2p-wa-ai-tokens {margin-top:10px;color:#a99cba;font-size:10px;}
+.p2p-wa-ai-recommend {border-radius:13px;border:1px solid #905cb0;background:#433055;
+  margin-top:15px;padding:13px;}
+.p2p-wa-ai-recommend > div {font-size:9px;font-weight:830;letter-spacing:.13em;color:#dbb6ff;}
+.p2p-wa-ai-recommend strong {font-size:17px;color:#fff;display:block;margin:7px 0;overflow-wrap:anywhere;}
+.p2p-wa-ai-recommend p {margin:0 0 7px;}
+.p2p-wa-ai-recommend > span {font-size:10px;color:#c9addc;}
+.p2p-wa-compose-hint {display:flex;justify-content:space-between;gap:10px;
+  padding:11px 12px;color:#e9d6ff;background:#282035;border:1px solid #524066;
+  border-radius:12px;font-size:12px;font-weight:750;}
+.p2p-wa-compose-hint span {font-size:11px;font-weight:400;color:#baafd0;}
+.p2p-wa-compose-hint strong {color:#efddff;}
+@media (max-width:850px){
+  .p2p-wa-side {min-height:0;}
+  .p2p-wa-members {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));}
+  .p2p-wa-side-bottom {padding:13px 16px;}
+}
+@media (max-width:600px){
+  .p2p-wa-side-top {padding:16px 13px;}
+  .p2p-wa-head {padding:12px;gap:10px;}
+  .p2p-wa-group-icon {width:34px;height:34px;flex-basis:34px;}
+  .p2p-wa-head-details strong {font-size:17px;}
+  .p2p-wa-head-badge {display:none;}
+  .p2p-wa-members {grid-template-columns:1fr 1fr;}
+  .p2p-wa-history .p2p-message-bubble {max-width:85%;}
+  .p2p-wa-poll-option-head {align-items:flex-start;}
+  .p2p-wa-compose-hint {flex-direction:column;gap:4px;}
+}
+
+/* Interactive venue cards in Map: the real click target is a native Marimo button. */
+.p2p-venue-interactive { border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+.p2p-venue-interactive:hover { transform:none !important; }
+.p2p-venue-interactive .p2p-art-icon { font-size:35px; font-weight:850; }
+.p2p-venue-interactive .p2p-venue-art { height:83px; }
+/* Group layout: tall conversation with an ATTACHED bottom composer.
+   Poll and AI are in the right column. The screen still stacks responsively. */
+.p2p-wa-side { min-height: 0 !important; }
+.p2p-chat-frame.p2p-wa-history {
+  border: 0 !important;
+  border-radius: 14px 14px 0 0 !important;
+  overflow: hidden !important;
+}
+.p2p-wa-history .p2p-chat-topline {
+  border: 0 !important;
+  border-bottom: 1px solid #423452 !important;
+  border-radius: 0 !important;
+}
+.p2p-wa-history .p2p-chat {
+  height: clamp(370px, 48vh, 540px) !important;
+  min-height: 370px !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 20px !important;
+  scrollbar-color: #694b82 #241b35;
+}
+.p2p-wa-history .p2p-chat-empty { min-height: 250px !important; }
+.p2p-wa-compose-hint {
+  padding: 0 0 6px !important;
+  border: 0 !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-size: 11px !important;
+}
+@media (max-width: 900px) {
+  .p2p-wa-history .p2p-chat {
+    height: clamp(320px, 42vh, 460px) !important;
+    min-height: 320px !important;
+  }
+}
+@media (max-width: 600px) {
+  .p2p-wa-history .p2p-chat {
+    height: 360px !important;
+    min-height: 300px !important;
+    padding: 14px !important;
+  }
+}

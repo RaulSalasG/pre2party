@@ -143,6 +143,32 @@ def venue_list_html(plan_rows, selected_plan_id):
     return styled_html('<div class="p2p-venue-grid">' + "".join(cards) + "</div>")
 
 
+
+def venue_card_html(plan, index, selected_venue_id):
+    """One card for a native interactive 'Show on map' button below it.
+
+    The card displays factual venue data only. Marimo handles the click.
+    """
+    selected = plan["venue_id"] == selected_venue_id
+    selected_class = " p2p-venue-selected" if selected else ""
+    selected_label = '<span class="p2p-on-map">Selected on map</span>' if selected else ""
+    links = venue_links_html(plan.get("website"), plan.get("osm_url"))
+    return f"""
+    <article class="p2p-venue-card p2p-venue-interactive{selected_class}">
+      <div class="p2p-venue-art p2p-art-{index % 3}" aria-hidden="true">
+        <span class="p2p-art-orb"></span><span class="p2p-art-icon">{index + 1}</span>
+        <span class="p2p-art-label">OPTION {index + 1} · BOSTON</span>
+      </div>
+      <div class="p2p-venue-content">
+        <div class="p2p-venue-top"><span class="p2p-option">{escape(str(plan['title']))}</span>{selected_label}</div>
+        <h3>{escape(str(plan['venue_name']))}</h3>
+        <p><span class="p2p-type-tag">{escape(str(plan['category']).title())}</span>
+        <span>⌖ {float(plan['venue_distance_km']):.2f} km from the pre</span></p>
+        {links}
+      </div>
+    </article>
+    """
+
 def chat_html(messages, current_user_id):
     """A one-device demo conversation. Messages are HTML-escaped."""
     rows = []
@@ -162,9 +188,9 @@ def chat_html(messages, current_user_id):
         </div>
         """)
     if not rows:
-        rows.append('''<div class="p2p-chat-empty"><span class="p2p-chat-empty-icon">✦</span><strong>Your group chat starts here</strong><span>Pick a demo member below and send the first message.</span></div>''')
+        rows.append('''<div class="p2p-chat-empty"><span class="p2p-chat-empty-icon">✦</span><strong>Your group chat starts here</strong><span>Choose a demo member above, then send the first message.</span></div>''')
     return styled_html('''
-    <div class="p2p-chat-frame">
+    <div class="p2p-chat-frame p2p-wa-history">
       <div class="p2p-chat-topline"><strong>CONVERSATION</strong><span>ONE-DEVICE DEMO</span></div>
       <div class="p2p-chat" role="log" aria-label="Group conversation" aria-live="polite">''' + "".join(rows) + "</div></div>")
 
@@ -220,3 +246,127 @@ def footer_html(count, date):
       <p>Events, ticket prices and current opening hours are not verified. Example meeting points and single-session chat.</p>
     </footer>
     """)
+
+
+def group_sidebar_html(group_name, members, current_user_id):
+    """WhatsApp-style group information, not a second map or extra features."""
+    members_html = []
+    for member in members:
+        name = escape(str(member["name"]))
+        initial = escape(str(member["name"])[:1].upper())
+        selected = " p2p-wa-member-selected" if member["user_id"] == current_user_id else ""
+        you = ' <span class="p2p-wa-you">writing as</span>' if selected else ""
+        members_html.append(
+            f'<div class="p2p-wa-member{selected}"><span class="p2p-wa-avatar">{initial}</span>'
+            f'<span class="p2p-wa-member-label">{name}{you}</span></div>'
+        )
+    return styled_html(f"""
+    <aside class="p2p-wa-side" aria-label="Group information">
+      <div class="p2p-wa-side-top"><span class="p2p-wa-side-icon">✦</span>
+        <div><div class="p2p-wa-side-caption">YOUR GROUP</div>
+        <h2>{escape(str(group_name))}</h2><p>Boston · demo conversation</p></div></div>
+      <div class="p2p-wa-side-section">MEMBERS <span>{len(members)}</span></div>
+      <div class="p2p-wa-members">{''.join(members_html)}</div>
+      <div class="p2p-wa-side-bottom"><strong>One-device prototype</strong>
+      <p>Choose a demo member in the chat to send messages or votes as that person. Changes last until the app restarts.</p>
+      <p>To change venues or the meeting point, open <strong>Map</strong>.</p></div>
+    </aside>
+    """)
+
+
+def conversation_header_html(group_name, number_of_members):
+    initial = escape(str(group_name)[:1].upper())
+    return styled_html(f"""
+    <div class="p2p-wa-head" role="banner">
+      <span class="p2p-wa-group-icon" aria-hidden="true">{initial}</span>
+      <div class="p2p-wa-head-details"><strong>{escape(str(group_name))}</strong>
+      <span>{number_of_members} demo members · Send messages and plan together</span></div>
+      <span class="p2p-wa-head-badge">SESSION DEMO</span>
+    </div>
+    """)
+
+
+def poll_message_html(plan_rows, vote_counts):
+    """A poll sent to the group, with SQL-backed progress bars."""
+    plans = plan_rows.to_dicts()
+    if not plans:
+        content = '<p class="p2p-wa-poll-empty">No proposals yet. Set the filters in Map to create a poll.</p>'
+        total = 0
+    else:
+        total = sum(int(vote_counts.get(plan["plan_id"], 0)) for plan in plans)
+        pieces = []
+        for plan in plans:
+            count = int(vote_counts.get(plan["plan_id"], 0))
+            percent = round(100 * count / total) if total else 0
+            name = escape(str(plan["venue_name"]))
+            venue_type = escape(str(plan["category"]).title())
+            distance = float(plan["venue_distance_km"])
+            pieces.append(f'''<div class="p2p-wa-poll-option">
+                <div class="p2p-wa-poll-option-head"><strong>{name}</strong>
+                  <span>{count} {'vote' if count == 1 else 'votes'} · {percent}%</span></div>
+                <div class="p2p-wa-poll-option-info">{venue_type} · {distance:.2f} km from pre</div>
+                <div class="p2p-wa-poll-track" role="progressbar" aria-label="{name}: {count} votes"
+                  aria-valuemin="0" aria-valuemax="100" aria-valuenow="{percent}">
+                  <div class="p2p-wa-poll-fill" style="width:{percent}%"></div>
+                </div></div>''')
+        content = "".join(pieces)
+    return styled_html(f'''
+    <section class="p2p-wa-poll" aria-label="Group poll">
+      <div class="p2p-wa-system-author"><span class="p2p-wa-bot-icon">▥</span>
+        <strong>Group poll</strong><span class="p2p-wa-system-tag">LIVE VOTE</span></div>
+      <div class="p2p-wa-poll-body"><h3>Where should we go tonight?</h3>
+        <p>Vote for one of the three real venues in your shortlist. You can change your vote.</p>
+        {content}
+        <div class="p2p-wa-poll-footer">{total} {'vote' if total == 1 else 'votes'} · One vote per person · New filters reset the poll</div>
+      </div>
+    </section>''')
+
+
+def ai_message_html(available, ai_result, recommendation_result, recommended_venue="", applied=False):
+    """Show only verified AI replies. All model text is escaped."""
+    if not available:
+        body = '<p>AI is unavailable until you add your private class key. Messaging and voting still work.</p>'
+    elif not ai_result:
+        body = '<p>Send a message like <strong>We want a pub within 2 km</strong>, then ask me to interpret it.</p>'
+    elif not ai_result.get("ok"):
+        body = '<p>' + escape(str(ai_result.get("message", "Could not understand that request."))) + '</p>'
+    else:
+        values = ai_result["values"]
+        category = escape(str(values.get("venue_type", "any")))
+        distance = values.get("max_distance_km")
+        distance_label = f'{float(distance):g} km' if distance is not None else 'unchanged'
+        body = ('<p><strong>I understood your preferences:</strong></p>'
+                f'<div class="p2p-wa-ai-pills"><span>Venue: {category}</span>'
+                f'<span>Maximum distance: {escape(distance_label)}</span></div>')
+        if values.get("unsupported_preferences"):
+            unsupported = escape(', '.join(str(x) for x in values["unsupported_preferences"]))
+            body += f'<p class="p2p-wa-ai-warning">Not in our dataset: {unsupported}</p>'
+        if values.get("needs_clarification"):
+            body += '<p>Could you clarify what kind of place you prefer?</p>'
+        elif applied:
+            body += '<p class="p2p-wa-ai-applied">✓ Reviewed filters applied to the map and venue shortlist.</p>'
+        else:
+            body += '<p>Review the interpretation before applying it.</p>'
+        body += f'<div class="p2p-wa-ai-tokens">Request: {int(ai_result.get("input_tokens", 0))} input / {int(ai_result.get("output_tokens", 0))} output tokens</div>'
+    if recommendation_result:
+        if recommendation_result.get("ok"):
+            message = escape(str(recommendation_result["values"].get("explanation", "")))
+            selected = escape(str(recommended_venue))
+            body += (f'<div class="p2p-wa-ai-recommend"><div>✦ MY SUGGESTION</div>'
+                     f'<strong>{selected}</strong><p>{message}</p>'
+                     '<span>Only venues from the current shortlist are considered.</span></div>')
+        else:
+            body += '<p class="p2p-wa-ai-warning">' + escape(str(recommendation_result.get("message", "No suggestion available."))) + '</p>'
+    return styled_html(f'''
+    <section class="p2p-wa-assistant" aria-label="AI assistant message">
+      <div class="p2p-wa-system-author"><span class="p2p-wa-bot-icon">✧</span>
+        <strong>Pre2Party AI</strong><span class="p2p-wa-system-tag">ASSISTANT</span></div>
+      <div class="p2p-wa-assistant-body">{body}</div>
+    </section>''')
+
+
+def compose_hint_html(current_user_name):
+    return styled_html(f'''
+    <div class="p2p-wa-compose-hint">Message
+      <span>Sending as <strong>{escape(str(current_user_name))}</strong></span>
+    </div>''')

@@ -14,7 +14,7 @@ Map puts filters above the map and suggested places below it. Here I change the 
 
 ## 0:35–1:05 Explain the AI step
 
-Open **AI assistant (optional)** and show the actual message and validated result. Expand the optional AI assistant and point to Ask AI about my last message, Apply reviewed filters and Suggest a place. Briefly show the call and validation code.
+In the Group chat, find the **Pre2Party AI** message and show the actual message and validated result. Use the AI message inside the conversation and point to Ask AI about my last message, Apply reviewed filters and Suggest a place. Briefly show the call and validation code.
 
 “Sending a message does not call AI. When requested, the model reads only my selected profile's latest message and extracts the venue type and distance. The code validates those values before I apply them.
 

@@ -1,28 +1,28 @@
-# Pre2Party — latest screen redesign
+# Pre2Party — rediseño visual (9 de diciembre de 2026)
 
-This is an improved version of the user's original two-screen sketch. The project remains a Marimo notebook with one in-memory DuckDB database per visitor.
+## Qué cambia
 
-## What changed
+- La aplicación ahora usa el ancho completo de Marimo y una interfaz oscura con acentos morados.
+- **Map** es una pestaña independiente: filtros, radio de búsqueda visible en el mapa, ficha de la previa y tres opciones para comparar.
+- **Group** es otra pestaña independiente: **el mapa y los locales quedan a la izquierda; el chat, las votaciones y la IA aparecen a la derecha**. Al volver a Map no permanece visible el panel de chat.
+- El mapa usa mosaicos oscuros de CartoDB y sigue mostrando datos reales de OpenStreetMap.
+- Los recuadros de los locales tienen fondos decorativos de CSS, no fotografías supuestamente reales de los establecimientos.
+- Se mantienen las comprobaciones de SQL, las votaciones por miembro y la IA probada en la versión anterior.
 
-- **Map:** bigger map, type/distance filters above it, place selector and cards below it; the friend/host settings are in one collapsible section.
-- **Group chat:** distinct, left/right bubbles and a visible empty-chat prompt. Messages are attributed to the selected demo member. The composer is at the bottom of Group, as in the sketch.
-- **Votes:** three full-width horizontal bars; each shows its venue and vote count even when nobody has voted. When there is a tie, both leading venues are marked. The optional Altair chart and the original SQL/Python cross-check remain under Project details & SQL checks.
-- **AI:** a separate optional accordion, instead of a large disabled gray button. Without a key, the manual product still works. With a key, the user opens the accordion, reviews the AI interpretation and optionally asks for a venue recommendation.
-- **Appearance:** style rules accompany each HTML component, so dark Marimo theme or isolated style scopes should not leave text unreadable. Color contrast and mobile widths were checked in a static browser preview.
+## Cómo comprobarlo en tu ordenador
 
-## How to try it
+1. Detén Marimo (`Ctrl+C`) y vuelve a ejecutar `uv run marimo run pre2party.py`.
+2. En **Map**, selecciona `pub` y `2 km` y pulsa **Update map**. Verifica que aparecen locales y el círculo del radio.
+3. Selecciona una de las opciones en **Show on map**; comprueba que cambian el pin y la ficha de la previa.
+4. Entra en **Group**: debe verse la vista del mapa **a la izquierda** y el panel **Group chat** **a la derecha**.
+5. Escribe un mensaje con **Send** y prueba otro **Demo member**. Vota y comprueba el gráfico horizontal.
+6. Despliega **Open AI assistant**. Envía `We want a pub within 2 km`, pulsa **Ask AI about my last message**, comprueba los valores, usa **Apply reviewed filters** y luego **Suggest a place**.
+7. Abre **Project details & SQL checks** para mostrar la consulta JOIN y la comprobación independiente de votos.
 
-1. In VS Code, stop the previous app with `Ctrl + C`.
-2. Update the project files from this ZIP. **Keep your `.git` folder** and your local `.env` if you have one.
-3. Run `uv sync --locked`, `uv run python db/build.py` and `uv run marimo run pre2party.py`, in that order.
-4. Open Group. Choose a demo member, send a message, vote and change your choice. Check that every venue has a readable count and all votes sum correctly.
-5. Open Project details & SQL checks to compare the Python count and the SQL `GROUP BY`. Test a different group and return to the first.
-6. If you have the class OpenRouter key, configure `.env`, restart the app, open the optional AI section and request a suggestion. Never commit or send your key.
+Si el navegador sigue mostrando la versión antigua, detén Marimo, cierra la pestaña antigua y ejecuta de nuevo `uv run marimo run pre2party.py`.
 
-## Verification and limits
+## Alcance de las pruebas
 
-- The new HTML components passed **25/25 offline UI tests** in `checks/check_ui.py`, including zero votes, ties, escaping user messages, links and missing keys.
-- A static **layout preview**, not a running Marimo app, was rendered at desktop and 375 px mobile widths with Chromium. The mobile version had no horizontal overflow.
-- The previously supplied reports for database (19 tests), AI validation (24) and Marimo interactions (55) were made **before** this redesign. They remain useful regression evidence but are **not a claim that the new layout was run end-to-end here**.
-- The current environment could not install Python 3.14 and its packages, so real Marimo runtime and API checks need to be performed on the user's computer. See `START_HERE.md` for exact steps.
-- This is a **one-device demo**, not shared chat. Changing a group's plan resets its votes. Host locations are fictional, and distances are straight-line. Venue hours, prices and music are not guaranteed.
+`python checks/check_ui.py` valida 25 casos de HTML (incluida la seguridad al mostrar mensajes y los resultados con cero votos). `python checks/check_redesign.py` valida 26 condiciones de estructura, estilos, mapa y entradas de Marimo. Se inspeccionó una **vista previa HTML** con Chromium, pero **no se ha podido ejecutar aquí el servidor Marimo completo con Python 3.14**; la comprobación visual final debe hacerse en el ordenador del estudiante. No se ha realizado un despliegue nuevo en Render y el chat sigue siendo una demostración de una sola sesión.
+
+Commit sugerido: `style: redesign dashboard and group sidebar`.

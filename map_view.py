@@ -28,16 +28,17 @@ def venue_popup(venue):
     return content
 
 
-def make_map(venues, members, selected_plan, attendee_ids):
+def make_map(venues, members, selected_plan, attendee_ids, radius_km=None):
     map_object = folium.Map(
         location=[42.3505, -71.0705], zoom_start=13,
-        tiles="OpenStreetMap", control_scale=True, height=395,
+        tiles="CartoDB dark_matter", control_scale=True, height=470,
+        prefer_canvas=True,
     )
     locations = []
     for venue in venues.to_dicts():
         folium.CircleMarker(
             location=[venue["latitude"], venue["longitude"]],
-            radius=4, color="#8170b3", weight=1, fill=True, fill_opacity=0.65,
+            radius=4, color="#b68efc", fill_color="#b68efc", weight=1, fill=True, fill_opacity=0.7,
             tooltip=escape(venue["name"]), popup=folium.Popup(venue_popup(venue), max_width=260),
         ).add_to(map_object)
     for member in members.to_dicts():
@@ -45,7 +46,7 @@ def make_map(venues, members, selected_plan, attendee_ids):
             point = [member["latitude"], member["longitude"]]
             locations.append(point)
             folium.CircleMarker(
-                location=point, radius=8, color="#268d87", weight=2, fill=True,
+                location=point, radius=7, color="#50d8d1", weight=2, fill=True,
                 fill_color="#ffffff", fill_opacity=1,
                 tooltip=escape(member["name"]) + " · example meeting point",
                 popup=escape(member["name"]) + "<br>" + escape(member["meeting_area"]),
@@ -53,6 +54,14 @@ def make_map(venues, members, selected_plan, attendee_ids):
     if selected_plan:
         host_point = [selected_plan["host_latitude"], selected_plan["host_longitude"]]
         venue_point = [selected_plan["latitude"], selected_plan["longitude"]]
+        if radius_km is not None:
+            # Filter circle is a straight-line radius, not a travel-time estimate.
+            folium.Circle(
+                location=host_point, radius=float(radius_km) * 1000,
+                color="#c183f9", weight=1.5, fill=True,
+                fill_color="#b781ff", fill_opacity=0.07,
+                tooltip="Maximum venue distance from the pre",
+            ).add_to(map_object)
         locations.extend([host_point, venue_point])
         folium.Marker(
             host_point, tooltip="Pre-party: " + escape(selected_plan["host_name"]),
@@ -67,7 +76,7 @@ def make_map(venues, members, selected_plan, attendee_ids):
             icon=folium.Icon(color="purple", icon="music", prefix="fa"),
         ).add_to(map_object)
         folium.PolyLine(
-            [host_point, venue_point], color="#6941c6", weight=4, opacity=0.8,
+            [host_point, venue_point], color="#cb86ff", weight=3, opacity=0.9,
             dash_array="7 8", tooltip="Straight-line comparison, not a walking route",
         ).add_to(map_object)
     if locations:

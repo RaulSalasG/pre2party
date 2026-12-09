@@ -67,7 +67,7 @@ Hace **2 peticiones reales** y, si se ejecutan, guarda un informe en `checks/ai_
 
 Lee docs/EXPLAIN_THE_PROJECT.md y revisa el JOIN y la IA en el notebook. Adapta el README a tus palabras. Debes poder predecir qué pasará al cambiar un filtro.
 
-En GitHub Desktop, revisa los archivos. `.env`, `.venv` y database.duckdb no deben aparecer. Haz commit, por ejemplo `final: arrange map and group screens`, y pulsa Push origin.
+En GitHub Desktop, revisa los archivos. `.env`, `.venv` y database.duckdb no deben aparecer. Haz commit, por ejemplo `style: redesign dashboard and group sidebar`, y pulsa Push origin.
 
 ## 6. Render, prueba externa y entrega
 

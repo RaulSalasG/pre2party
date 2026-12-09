@@ -1,7 +1,7 @@
 import marimo
 
 __generated_with = "0.25.1"
-app = marimo.App(width="medium", app_title="Pre2Party", css_file="assets/style.css")
+app = marimo.App(width="full", app_title="Pre2Party", css_file="assets/style.css")
 
 
 @app.cell
@@ -19,14 +19,15 @@ def _():
     from planner import candidates_for_ai, cast_vote, defaults_for, distance_km, make_plans, members_of, messages_of, send_message
     from views import (
         ai_status_html, chat_html, footer_html, header_html,
-        heading_html, section_html, venue_list_html, vote_results_html,
+        heading_html, hero_html, map_stats_html, plan_html,
+        section_html, venue_list_html, vote_results_html,
     )
 
     return (
         ai_available, ai_status_html, alt, candidates_for_ai, cast_vote, chat_html, defaults_for,
         distance_km, duckdb, extract_preferences, footer_html, header_html,
-        heading_html, json, load_database, make_map, make_plans, members_of,
-        messages_of, mo, pl, recommend_plan, section_html, send_message, venue_list_html, vote_results_html,
+        heading_html, hero_html, json, load_database, make_map, make_plans, map_stats_html, members_of,
+        messages_of, mo, pl, plan_html, recommend_plan, section_html, send_message, venue_list_html, vote_results_html,
     )
 
 
@@ -58,6 +59,12 @@ def _(connection):
 @app.cell(hide_code=True)
 def _(header_html, mo, root):
     mo.Html(header_html((root / "assets/style.css").read_text()))
+    return
+
+
+@app.cell(hide_code=True)
+def _(group_name, hero_html, mo):
+    mo.Html(hero_html(group_name))
     return
 
 
@@ -193,7 +200,7 @@ def _(mo, plan_rows):
 
 
 @app.cell
-def _(ask, distance_km, make_map, members, mo, pl, plan_picker, plan_rows, settings, venue_list_html):
+def _(ask, distance_km, make_map, map_stats_html, members, mo, pl, plan_html, plan_picker, plan_rows, settings, venue_list_html):
     selected_plan = None
     for _row in plan_rows.to_dicts():
         if _row["plan_id"] == plan_picker.value:
@@ -205,12 +212,16 @@ def _(ask, distance_km, make_map, members, mo, pl, plan_picker, plan_rows, setti
             if distance_km(selected_plan["host_latitude"], selected_plan["host_longitude"], _venue["latitude"], _venue["longitude"]) <= settings["radius"]:
                 _visible.append(_venue)
     _venues = pl.DataFrame(_visible, schema=_venues.schema)
-    map_panel = mo.iframe(make_map(_venues, members, selected_plan, settings["attendees"]), height="405px")
-    pre_summary = mo.md("No matching places. Try another venue type or a larger distance.")
-    if selected_plan:
-        pre_summary = mo.md(f"Pre at {selected_plan['host_name']}'s example meeting point · {selected_plan['host_distance_km']:.2f} km average journey.")
+    # Each tab has its own iframe instance, so Marimo never needs to render
+    # the same live widget in two places. Group keeps the map on the left.
+    _map_html = make_map(_venues, members, selected_plan, settings["attendees"], settings["radius"])
+    map_panel = mo.iframe(_map_html, height="480px")
+    group_map_panel = mo.iframe(_map_html, height="370px")
+    pre_summary = mo.Html(plan_html(selected_plan, settings))
+    map_stats = mo.Html(map_stats_html(settings["category"], settings["radius"], _venues.height))
     venue_cards = mo.Html(venue_list_html(plan_rows, plan_picker.value))
-    return map_panel, pre_summary, selected_plan, venue_cards
+    return group_map_panel, map_panel, map_stats, pre_summary, selected_plan, venue_cards
+
 
 
 @app.cell
@@ -459,29 +470,28 @@ def _(members, mo, pl, planning):
 def _(
     ai_available, ai_result, ai_review_panel, ai_status_html, ask_ai_button,
     chat_panel, checks_panel, comparison_table, filter_form, friends_form,
-    get_tab, group_name, heading_html, hosts_table, last_my_message,
-    map_panel, members_table, message_form, message_status, mo, plan_picker,
+    get_tab, group_map_panel, group_name, heading_html, hosts_table, last_my_message,
+    map_panel, map_stats, members_table, message_form, message_status, mo, plan_picker,
     planning, pre_summary, profile_picker, recommend_button,
     recommendation_panel, section_html, set_tab, venue_cards,
-    vote_form, vote_message, votes_chart, votes_panel,
+    venue_list_html, plan_rows, vote_form, vote_message, votes_chart, votes_panel,
 ):
+    # MAP tab: the map gets the large left column and a real-data plan card.
+    # We keep the original SQL, form controls and selected venue behavior.
     _map_tab = mo.vstack([
-        mo.Html(heading_html(group_name, "Explore Boston. Pick your pre-party. Find a place together.")),
+        mo.Html(section_html("Explore & plan the pre-party", "Choose a venue type and a maximum distance from the proposed pre.", "MAP")),
         filter_form,
         mo.accordion({"Who's coming & hosting?": friends_form}),
         mo.md(planning["message"]).style({"font-size": "12px"}),
-        mo.Html(section_html("Explore on the map", "Purple dots: venues · teal dots: example meeting points · orange: suggested pre.")),
-        map_panel,
-        pre_summary.style({"font-size": "12px"}),
-        mo.Html(section_html("Three places to compare", "Choose a place to highlight it on the map.")),
+        map_stats,
+        mo.hstack([map_panel, pre_summary], widths=[1.72, 1], gap=1.2, align="start", wrap=True),
+        mo.Html(section_html("Three places to compare", "Real Boston venues in your filtered shortlist. Choose which one is highlighted on the map.")),
         plan_picker,
         venue_cards,
-    ], gap=0.55)
+    ], gap=0.8)
 
-    # One-device group chat. Keep the real SQL and Altair evidence in the
-    # collapsed details section so the main app looks like a product.
     _poll = mo.vstack([
-        mo.Html(section_html("Where should we go?", "Pick one of the three proposed places. You can change your vote later.", "GROUP VOTE")),
+        mo.Html(section_html("Where should we go?", "Each demo member can vote once, then change their choice.", "GROUP VOTE")),
         vote_form,
         votes_panel,
         mo.md(vote_message).style({"font-size": "12px"}),
@@ -490,23 +500,36 @@ def _(
     _ai_items = [mo.Html(ai_status_html(ai_available()))]
     if ai_available():
         if not last_my_message:
-            _ai_items.append(mo.md("Send a message like **a pub within 2 km**, then ask AI to interpret it."))
+            _ai_items.append(mo.md("Send a message such as **a pub within 2 km**, then ask AI to interpret it."))
         _ai_items.extend([ask_ai_button, ai_review_panel])
         if ai_result and ai_result["ok"]:
             _ai_items.extend([recommend_button, recommendation_panel])
     _ai_panel = mo.vstack(_ai_items, gap=0.55)
 
-    _group_tab = mo.vstack([
-        mo.Html(heading_html(group_name, "Talk, vote and decide where to go.")),
-        mo.Html(section_html("Group chat", "This is a one-device demo. Switch the member to write another person's reply.", "DEMO")),
+    # GROUP tab is a second page: map & selected places remain on the LEFT,
+    # while the full conversation, vote and optional AI appear on the RIGHT.
+    # This is intentionally different from displaying the sidebar on Map.
+    _group_left = mo.vstack([
+        mo.Html(section_html("Tonight's plan", "Your map stays visible while the group makes its decision.", "BOSTON")),
+        group_map_panel,
+        pre_summary,
+        mo.Html(section_html("Current shortlist", "Choose a different venue in the Map tab.")),
+        mo.Html(venue_list_html(plan_rows, plan_picker.value)),
+    ], gap=0.7)
+    _group_right = mo.vstack([
+        mo.Html(section_html("Group chat", "One-device demo: switch the member to send another person's reply.", "DEMO")),
         profile_picker,
         chat_panel,
-        _poll,
-        mo.accordion({"✨ AI assistant (optional)": _ai_panel}),
-        mo.Html(section_html("Write to the group", "Messages appear in the conversation above and stay until you restart.")),
         message_form,
         mo.md(message_status).style({"font-size": "12px"}),
-    ], gap=0.55)
+        _poll,
+        mo.Html(section_html("AI nightlife assistant", "Ask AI to interpret preferences, then review its suggested venue.", "OPTIONAL")),
+        mo.accordion({"✨ Open AI assistant": _ai_panel}),
+    ], gap=0.65)
+    _group_tab = mo.vstack([
+        mo.Html(heading_html(group_name, "Map on the left. Conversations, voting and AI on the right.")),
+        mo.hstack([_group_left, _group_right], widths=[1.32, 1], gap=1.25, align="start", wrap=True),
+    ], gap=0.8)
 
     _details = mo.vstack([
         mo.md("## Proof of the data and queries"),
@@ -514,12 +537,13 @@ def _(
         mo.md("**Available plans and their votes**"), comparison_table,
         mo.md("**Altair version of the voting results**"), votes_chart,
         mo.md("**Check the JOIN and independent vote totals**"), checks_panel,
-        mo.md("Members and locations are fictional; venue rows come from OpenStreetMap. Votes reset if the group changes its filters. This is not a live, shared chat service."),
-        mo.md("The AI interprets only the last message of the selected member, then receives the list of actual options when suggesting a venue. Do not enter personal addresses."),
+        mo.md("Group member coordinates are fictional. Venue data comes from OpenStreetMap. Votes reset after changing the plan; messages remain until the session restarts."),
+        mo.md("The AI only receives the latest message of the selected demo user and the available shortlist. No private addresses or live ticket/crowd information are available."),
     ], gap=0.7)
     main_tabs = mo.ui.tabs({"Map": _map_tab, "Group": _group_tab}, value=get_tab(), on_change=set_tab)
-    mo.vstack([main_tabs, mo.accordion({"Project details & SQL checks": _details})], gap=0.8)
+    mo.vstack([main_tabs, mo.accordion({"Project details & SQL checks": _details})], gap=1.0)
     return (main_tabs,)
+
 
 
 @app.cell(hide_code=True)

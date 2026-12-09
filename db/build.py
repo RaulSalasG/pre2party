@@ -76,6 +76,17 @@ def load_database(connection):
             FOREIGN KEY (group_id, plan_id) REFERENCES plans(group_id, plan_id)
         )
         """,
+        """
+        CREATE TABLE messages (
+            message_id INTEGER PRIMARY KEY,
+            group_id INTEGER NOT NULL,
+            user_id INTEGER NOT NULL,
+            body VARCHAR NOT NULL
+                CHECK (length(body) BETWEEN 1 AND 500 AND length(trim(body)) > 0),
+            created_at VARCHAR NOT NULL,
+            FOREIGN KEY (group_id, user_id) REFERENCES group_members(group_id, user_id)
+        )
+        """,
     ]
     for statement in statements:
         connection.execute(statement)
@@ -119,6 +130,7 @@ def build():
                 UNION ALL SELECT 'group_members', count(*) FROM group_members
                 UNION ALL SELECT 'plans', count(*) FROM plans
                 UNION ALL SELECT 'votes', count(*) FROM votes
+                UNION ALL SELECT 'messages', count(*) FROM messages
             """).fetchall()
         temporary.replace(DATABASE)
     except Exception:
@@ -126,7 +138,7 @@ def build():
         raise
     for table, count in counts:
         print(f"{table}: {count} rows")
-    print("Database rebuilt from db/data/. Plans and votes start empty.")
+    print("Database rebuilt from db/data/. Plans, votes and messages start empty.")
     print("Demo data: fictional people and preferences; approximate meeting points, not home addresses.")
     return counts
 

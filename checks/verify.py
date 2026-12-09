@@ -13,7 +13,7 @@ sys.path.insert(0, str(ROOT))
 from db.build import DATA_DIR, load_database
 from db.download_venues import clean_snapshot
 from map_view import safe_link, venue_popup
-from planner import cast_vote, defaults_for, independent_vote_check, make_plans, members_of, rank_hosts
+from planner import cast_vote, defaults_for, independent_vote_check, make_plans, members_of, messages_of, rank_hosts, send_message
 
 PLAN_QUERY = """
     SELECT p.plan_id, p.group_id, p.host_id, p.venue_id, p.title,
@@ -74,8 +74,8 @@ def verify():
                 primary_keys += 1
             else:
                 foreign_keys += 1
-        record(results, "Six table keys and genuine venues",
-               primary_keys == 6 and foreign_keys == 7 and venue_count == metadata["cleaned_venues"],
+        record(results, "Seven table keys and genuine venues",
+               primary_keys == 7 and foreign_keys == 8 and venue_count == metadata["cleaned_venues"],
                {"primary_keys": primary_keys, "foreign_keys": foreign_keys, "venues": venue_count})
 
         members_before = connection.execute("SELECT count(*) FROM group_members").fetchone()[0]
@@ -192,6 +192,91 @@ def verify():
         price_columns = connection.execute("SELECT count(*) FROM information_schema.columns WHERE table_name = 'venues' AND column_name IN ('price', 'ticket_price', 'price_usd')").fetchone()[0]
         record(results, "No invented venue prices or music", music_count == metadata["fields_available"]["music"] and price_columns == 0,
                {"music_values_from_source": music_count, "invented_price_columns": price_columns})
+
+        initial_messages = connection.execute("SELECT count(*) FROM messages").fetchone()[0]
+        empty_chat = messages_of(connection, 1)
+        sent = send_message(connection, 1, 1, "  Meet at eight?  ")
+        chat = messages_of(connection, 1).to_dicts()
+        stamp = datetime.fromisoformat(chat[0]["created_at"])
+        record(results, "Empty chat and attributed UTC message",
+               initial_messages == 0 and empty_chat.height == 0
+               and sent == "Message sent in this session." and len(chat) == 1
+               and chat[0]["name"] == "Alex" and chat[0]["body"] == "Meet at eight?"
+               and stamp.utcoffset().total_seconds() == 0,
+               {"initial_messages": initial_messages, "author": chat[0]["name"],
+                "message_saved": chat[0]["body"], "timestamp_has_utc_offset": True})
+
+        invalid_messages = [
+            [1, 1, ""],
+            [1, 1, " \n\t "],
+            [1, 1, None],
+            [1, 1, "x" * 501],
+            [1, 5, "Wrong group"],
+            [99, 1, "Missing group"],
+            [1, "1 OR 1 = 1", "Invalid author"],
+        ]
+        for group_id, author_id, body in invalid_messages:
+            reply = send_message(connection, group_id, author_id, body)
+            assert reply != "Message sent in this session."
+        kept_messages = connection.execute("SELECT count(*) FROM messages").fetchone()[0]
+        rejected_constraints = 0
+        invalid_rows = [
+            [1, 1, 1, "Duplicate ID", chat[0]["created_at"]],
+            [2, 1, 5, "Cross-group author", chat[0]["created_at"]],
+        ]
+        for row in invalid_rows:
+            try:
+                connection.execute("INSERT INTO messages VALUES (?, ?, ?, ?, ?)", row)
+            except duckdb.ConstraintException:
+                rejected_constraints += 1
+        boundary_reply = send_message(connection, 1, 2, "x" * 500)
+        record(results, "Chat input and membership constraints",
+               kept_messages == 1 and rejected_constraints == 2
+               and boundary_reply == "Message sent in this session.",
+               {"invalid_inputs_rejected": len(invalid_messages),
+                "duplicate_id_and_cross_group_fk_rejected": rejected_constraints,
+                "maximum_500_character_message_accepted": True})
+
+        send_message(connection, 2, 5, "Weekend group message")
+        literal_body = "Meet at Sam's? <script>alert(1)</script>'); DROP TABLE venues; --"
+        send_message(connection, 1, 3, literal_body)
+        group_one_chat = messages_of(connection, 1).to_dicts()
+        group_two_chat = messages_of(connection, 2).to_dicts()
+        isolated = len(group_one_chat) == 3 and len(group_two_chat) == 1
+        for message in group_one_chat:
+            isolated = isolated and message["group_id"] == 1
+        for message in group_two_chat:
+            isolated = isolated and message["group_id"] == 2
+        venues_after_chat = connection.execute("SELECT count(*) FROM venues").fetchone()[0]
+        record(results, "Chat group isolation and parameter safety",
+               isolated and group_one_chat[-1]["body"] == literal_body and venues_after_chat == venue_count,
+               {"group_one_messages": len(group_one_chat), "group_two_messages": len(group_two_chat),
+                "sql_like_text_stored_literally": True, "venues_unchanged": venues_after_chat})
+
+        for number in range(50):
+            send_message(connection, 1, 1, "Verification message " + str(number + 1))
+        chat_replan = make_plans(connection, 1, settings)
+        messages_before = connection.execute("SELECT count(*) FROM messages WHERE group_id = ?", [1]).fetchone()[0]
+        messages_after = connection.execute("""
+            SELECT count(*) FROM messages AS m
+            JOIN users AS u ON m.user_id = u.user_id
+            WHERE m.group_id = ?
+        """, [1]).fetchone()[0]
+        all_message_ids = connection.execute(
+            "SELECT message_id FROM messages WHERE group_id = ? ORDER BY message_id", [1]
+        ).fetchall()
+        expected_recent_ids = []
+        for row in all_message_ids[-50:]:
+            expected_recent_ids.append(row[0])
+        recent = messages_of(connection, 1)
+        record(results, "Chat join counts and latest 50 without deletion",
+               chat_replan["ok"] and messages_before == messages_after == 53 and recent.height == 50
+               and recent["message_id"].to_list() == expected_recent_ids
+               and messages_of(connection, 2).height == 1,
+               {"messages_before_join": messages_before, "users_before_join": users_before,
+                "messages_after_join_before_limit": messages_after,
+                "displayed_in_id_order": recent.height, "earlier_messages_retained": messages_before - recent.height,
+                "messages_retained_after_replanning": messages_before})
 
     report = {
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),

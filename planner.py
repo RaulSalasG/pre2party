@@ -1,3 +1,4 @@
+from datetime import datetime, timezone
 import math
 
 
@@ -154,6 +155,59 @@ def cast_vote(connection, group_id, user_id, plan_id):
             [plan_id, group_id, user_id],
         )
     return "Vote saved. Each friend has one vote and can change it."
+
+
+def send_message(connection, group_id, user_id, body):
+    if type(group_id) is not int or type(user_id) is not int:
+        return "Choose a friend from this group."
+    member = connection.execute(
+        "SELECT count(*) FROM group_members WHERE group_id = ? AND user_id = ?",
+        [group_id, user_id],
+    ).fetchone()[0]
+    if member != 1:
+        return "Choose a friend from this group."
+    if type(body) is not str or not body.strip():
+        return "Write a message before sending."
+    body = body.strip()
+    if len(body) > 500:
+        return "Keep messages to 500 characters or fewer."
+    message_id = connection.execute(
+        "SELECT coalesce(max(message_id), 0) + 1 FROM messages"
+    ).fetchone()[0]
+    created_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    connection.execute(
+        "INSERT INTO messages VALUES (?, ?, ?, ?, ?)",
+        [message_id, group_id, user_id, body, created_at],
+    )
+    return "Message sent in this session."
+
+
+def messages_of(connection, group_id):
+    before = connection.execute(
+        "SELECT count(*) FROM messages WHERE group_id = ?", [group_id]
+    ).fetchone()[0]
+    after = connection.execute(
+        """
+        SELECT count(*)
+        FROM messages AS m
+        JOIN users AS u ON m.user_id = u.user_id
+        WHERE m.group_id = ?
+        """,
+        [group_id],
+    ).fetchone()[0]
+    assert before == after, "The message join changed the number of messages."
+    return connection.sql(
+        """
+        SELECT m.message_id, m.group_id, m.user_id, m.body, m.created_at,
+               u.name
+        FROM messages AS m
+        JOIN users AS u ON m.user_id = u.user_id
+        WHERE m.group_id = ?
+        ORDER BY m.message_id DESC
+        LIMIT 50
+        """,
+        params=[group_id],
+    ).pl().sort("message_id")
 
 
 def independent_vote_check(connection, group_id, sql_results):

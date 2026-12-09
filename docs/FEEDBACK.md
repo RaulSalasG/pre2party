@@ -12,8 +12,9 @@ Date: Not yet recorded.
 
 1. Choose a group and find a suitable place to meet before going out.
 2. Compare two venues using the map and the available filters.
-3. Type a preference and inspect the AI suggestion.
-4. Vote for a proposal in the group view.
+3. Send a message in Group, then explicitly request and inspect the AI interpretation and suggestion.
+4. Vote for a place as a demo member.
+5. Explain whether the difference between a session conversation and shared chat was clear.
 
 ## What happened
 

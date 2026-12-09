@@ -31,7 +31,7 @@ def venue_popup(venue):
 def make_map(venues, members, selected_plan, attendee_ids):
     map_object = folium.Map(
         location=[42.3505, -71.0705], zoom_start=13,
-        tiles="OpenStreetMap", control_scale=True, height=480,
+        tiles="OpenStreetMap", control_scale=True, height=325,
     )
     locations = []
     for venue in venues.to_dicts():

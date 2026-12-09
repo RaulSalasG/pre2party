@@ -16,14 +16,14 @@ def _():
     from ai import ai_available, extract_preferences, recommend_plan
     from db.build import load_database
     from map_view import make_map
-    from planner import candidates_for_ai, cast_vote, defaults_for, distance_km, make_plans, members_of
-    from views import footer_html, header_html, plan_html
+    from planner import candidates_for_ai, cast_vote, defaults_for, distance_km, make_plans, members_of, messages_of, send_message
+    from views import chat_html, footer_html, header_html, heading_html, venue_list_html
 
     return (
-        ai_available, alt, candidates_for_ai, cast_vote, defaults_for,
+        ai_available, alt, candidates_for_ai, cast_vote, chat_html, defaults_for,
         distance_km, duckdb, extract_preferences, footer_html, header_html,
-        json, load_database, make_map, make_plans, members_of, mo, pl,
-        plan_html, recommend_plan,
+        heading_html, json, load_database, make_map, make_plans, members_of,
+        messages_of, mo, pl, recommend_plan, send_message, venue_list_html,
     )
 
 
@@ -39,9 +39,9 @@ def _(defaults_for, duckdb, json, load_database, make_plans, mo):
     for _id, in connection.execute("SELECT group_id FROM groups ORDER BY group_id").fetchall():
         _groups[_id] = make_plans(connection, _id, defaults_for(connection, _id))
         _groups[_id]["ai_sentence"] = ""
-        _groups[_id]["message"] = "Choose a group and compare three nearby options."
+        _groups[_id]["message"] = ""
     get_groups, set_groups = mo.state(_groups)
-    get_tab, set_tab = mo.state("Plan & Map")
+    get_tab, set_tab = mo.state("Map")
     return connection, get_groups, get_tab, metadata, root, set_groups, set_tab
 
 
@@ -65,7 +65,7 @@ def _(ask, mo):
     for _row in _groups.to_dicts():
         _options[_row["name"]] = _row["group_id"]
     group_picker = mo.ui.dropdown(
-        _options, value=next(iter(_options)), label="Your group",
+        _options, value=next(iter(_options)), label="Group",
         allow_select_none=False, full_width=True,
     )
     group_picker
@@ -73,9 +73,10 @@ def _(ask, mo):
 
 
 @app.cell
-def _(group_picker):
+def _(ask, group_picker):
     group_id = group_picker.value
-    return (group_id,)
+    group_name = ask("SELECT name FROM groups WHERE group_id = ?", [group_id])["name"][0]
+    return group_id, group_name
 
 
 @app.cell
@@ -106,6 +107,30 @@ def _(connection, get_groups, group_id, make_plans, set_groups):
 
 @app.cell
 def _(members, mo, settings, update_plan):
+    def update_filters(values):
+        if values is not None:
+            changes = dict(settings)
+            changes["category"] = values["category"]
+            changes["radius"] = values["radius"]
+            update_plan(changes)
+
+    def update_friends(values):
+        if values is not None:
+            changes = dict(settings)
+            changes["attendees"] = values["attendees"]
+            changes["hosts"] = values["hosts"]
+            update_plan(changes)
+
+    filter_form = mo.md("""
+    <div class="p2p-filter-grid">
+      <div>Venue type {category}</div>
+      <div>Distance (km) {radius}</div>
+    </div>
+    """).batch(
+        category=mo.ui.dropdown(["any", "bar", "pub", "nightclub"], value=settings["category"], allow_select_none=False, full_width=True),
+        radius=mo.ui.number(start=0.1, stop=30, step=0.1, value=settings["radius"]),
+    ).form(submit_button_label="Update map", bordered=False, on_change=update_filters)
+
     _people = {}
     _attending = []
     _hosts = []
@@ -115,21 +140,15 @@ def _(members, mo, settings, update_plan):
             _attending.append(_row["name"])
         if _row["user_id"] in settings["hosts"]:
             _hosts.append(_row["name"])
-    planning_form = mo.md("""
+    friends_form = mo.md("""
     Who is joining? {attendees}
 
     Who agrees to host? {hosts}
-
-    Venue type {category}
-
-    Maximum distance from the pre, in km {radius}
     """).batch(
         attendees=mo.ui.multiselect(_people, value=_attending, full_width=True),
         hosts=mo.ui.multiselect(_people, value=_hosts, full_width=True),
-        category=mo.ui.dropdown(["any", "bar", "pub", "nightclub"], value=settings["category"], allow_select_none=False, full_width=True),
-        radius=mo.ui.number(start=0.1, stop=30, step=0.1, value=settings["radius"]),
-    ).form(submit_button_label="Update plans", bordered=False, on_change=update_plan)
-    return (planning_form,)
+    ).form(submit_button_label="Update friends", bordered=False, on_change=update_friends)
+    return filter_form, friends_form
 
 
 @app.cell
@@ -164,14 +183,14 @@ def _(mo, plan_rows):
     for _row in plan_rows.to_dicts():
         _options[_row["title"] + " · " + _row["venue_name"]] = _row["plan_id"]
     plan_picker = mo.ui.dropdown(
-        _options, value=next(iter(_options), None), label="Explore an option",
+        _options, value=next(iter(_options), None), label="Show on map",
         allow_select_none=not bool(_options), disabled=not bool(_options), full_width=True,
     )
     return (plan_picker,)
 
 
 @app.cell
-def _(ask, distance_km, make_map, members, mo, pl, plan_html, plan_picker, plan_rows, settings):
+def _(ask, distance_km, make_map, members, mo, pl, plan_picker, plan_rows, settings, venue_list_html):
     selected_plan = None
     for _row in plan_rows.to_dicts():
         if _row["plan_id"] == plan_picker.value:
@@ -183,38 +202,98 @@ def _(ask, distance_km, make_map, members, mo, pl, plan_html, plan_picker, plan_
             if distance_km(selected_plan["host_latitude"], selected_plan["host_longitude"], _venue["latitude"], _venue["longitude"]) <= settings["radius"]:
                 _visible.append(_venue)
     _venues = pl.DataFrame(_visible, schema=_venues.schema)
-    map_panel = mo.iframe(make_map(_venues, members, selected_plan, settings["attendees"]), height="485px")
-    selected_card = mo.callout("No matching plan. Try a larger distance or another venue type.", kind="info")
+    map_panel = mo.iframe(make_map(_venues, members, selected_plan, settings["attendees"]), height="330px")
+    pre_summary = mo.md("No matching places. Try another venue type or a larger distance.")
     if selected_plan:
-        selected_card = mo.Html(plan_html(selected_plan, settings))
-    return map_panel, selected_card, selected_plan
+        pre_summary = mo.md(f"Pre at {selected_plan['host_name']}'s example meeting point · {selected_plan['host_distance_km']:.2f} km average journey.")
+    venue_cards = mo.Html(venue_list_html(plan_rows, plan_picker.value))
+    return map_panel, pre_summary, selected_plan, venue_cards
 
 
 @app.cell
-def _(group_id, mo):
-    _group = group_id
-    ai_request = mo.ui.text_area(
-        value="We would like a nightclub within 3 km of the pre-party in Boston.",
-        placeholder="Tell us what kind of night you want...", rows=3,
-        max_length=1200, full_width=True,
-    ).form(submit_button_label="Ask AI", bordered=False)
-    return (ai_request,)
+def _(connection, group_id, members_of, mo):
+    profile_members = members_of(connection, group_id)
+    _profiles = {}
+    for _row in profile_members.to_dicts():
+        _profiles[_row["name"]] = _row["user_id"]
+    profile_picker = mo.ui.dropdown(
+        _profiles, value=next(iter(_profiles)), label="Demo member",
+        allow_select_none=False, full_width=True,
+    )
+    return profile_members, profile_picker
 
 
 @app.cell
-def _(ai_request, extract_preferences):
+def _(profile_members, profile_picker):
+    current_user_id = profile_picker.value
+    current_user_name = ""
+    for _row in profile_members.to_dicts():
+        if _row["user_id"] == current_user_id:
+            current_user_name = _row["name"]
+    return current_user_id, current_user_name
+
+
+@app.cell
+def _(current_user_id, current_user_name, group_id, mo):
+    _sender = group_id, current_user_id
+    message_form = mo.ui.text_area(
+        placeholder="Message the group, or describe a plan to ask AI about...",
+        label="Message as " + current_user_name,
+        value="", rows=2, max_length=500, full_width=True,
+    ).form(submit_button_label="Send", clear_on_submit=True, bordered=False)
+    return (message_form,)
+
+
+@app.cell
+def _(chat_html, connection, current_user_id, group_id, message_form, messages_of, mo, send_message):
+    message_status = ""
+    if message_form.value is not None:
+        message_status = send_message(connection, group_id, current_user_id, message_form.value)
+    chat_rows = messages_of(connection, group_id)
+    chat_panel = mo.Html(chat_html(chat_rows.to_dicts(), current_user_id))
+    return chat_panel, chat_rows, message_status
+
+
+@app.cell
+def _(ask, chat_rows, current_user_id, group_id):
+    _chat_updated = chat_rows.height
+    _latest = ask("""
+        SELECT body FROM messages
+        WHERE group_id = ? AND user_id = ?
+        ORDER BY message_id DESC
+        LIMIT 1
+    """, [group_id, current_user_id])
+    last_my_message = ""
+    if _latest.height:
+        last_my_message = _latest["body"][0]
+    return (last_my_message,)
+
+
+@app.cell
+def _(ai_available, last_my_message, mo):
+    ask_ai_button = mo.ui.run_button(
+        label="Ask AI about my last message", full_width=True,
+        disabled=not ai_available() or not last_my_message,
+    )
+    return (ask_ai_button,)
+
+
+@app.cell
+def _(ask_ai_button, extract_preferences, last_my_message):
     ai_result = None
-    if ai_request.value is not None:
-        ai_result = extract_preferences(ai_request.value)
-    return (ai_result,)
+    ai_sentence = ""
+    if ask_ai_button.value and last_my_message:
+        ai_sentence = last_my_message
+        ai_result = extract_preferences(ai_sentence)
+    return ai_result, ai_sentence
 
 
 @app.cell
-def _(ai_available, ai_request, ai_result, mo, planning, settings, update_plan):
+def _(ai_available, ai_result, ai_sentence, mo, planning, settings, update_plan):
     _items = []
     _ready = False
     if not ai_available():
-        _items.append(mo.callout("AI is not configured yet. Manual planning works; the owner can add the class OpenRouter key to enable AI.", kind="info"))
+        _items.append(mo.md("AI needs the class OpenRouter key. You can still chat, filter and vote."))
     if ai_result:
         _items.append(mo.md(ai_result["message"]))
         if ai_result["ok"]:
@@ -236,11 +315,12 @@ def _(ai_available, ai_request, ai_result, mo, planning, settings, update_plan):
         changes["category"] = values["venue_type"]
         if values["max_distance_km"] is not None:
             changes["radius"] = values["max_distance_km"]
-        update_plan(changes, ai_request.value)
+        update_plan(changes, ai_sentence)
 
-    _applied = ai_request.value is not None and planning["ai_sentence"] == ai_request.value
+    _applied = bool(ai_sentence) and planning["ai_sentence"] == ai_sentence
     apply_ai_button = mo.ui.button(label="Apply reviewed filters", on_click=apply_ai, disabled=not _ready or _applied)
-    _items.append(apply_ai_button)
+    if ai_result and ai_result["ok"]:
+        _items.append(apply_ai_button)
     if _applied:
         _items.append(mo.md("Reviewed AI filters applied."))
     ai_review_panel = mo.vstack(_items, gap=1)
@@ -248,10 +328,10 @@ def _(ai_available, ai_request, ai_result, mo, planning, settings, update_plan):
 
 
 @app.cell
-def _(ai_available, mo, plan_rows):
+def _(ai_available, ai_sentence, mo, plan_rows, planning):
     recommend_button = mo.ui.run_button(
-        label="Suggest an option with AI",
-        disabled=not ai_available() or plan_rows.height == 0,
+        label="Suggest a place",
+        disabled=not ai_available() or plan_rows.height == 0 or not planning["ai_sentence"] or planning["ai_sentence"] != ai_sentence,
         full_width=True,
     )
     return (recommend_button,)
@@ -270,7 +350,7 @@ def _(candidates_for_ai, mo, plan_rows, planning, recommend_button, recommend_pl
             for _row in plan_rows.to_dicts():
                 if _row["plan_id"] == _result["values"]["plan_id"]:
                     _text = _row["title"] + " · " + _row["venue_name"] + ". " + _result["values"]["explanation"]
-            _text += " Choose this option in Explore an option to see it on the map."
+            _text += " Find this option in the Map tab."
         recommendation_panel = mo.vstack([
             mo.callout(_text, kind="info"),
             mo.md(f"Tokens: {_result['input_tokens']} input, {_result['output_tokens']} output."),
@@ -279,30 +359,22 @@ def _(candidates_for_ai, mo, plan_rows, planning, recommend_button, recommend_pl
 
 
 @app.cell
-def _(members, mo, plan_rows, settings):
-    _voters = {}
-    for _row in members.to_dicts():
-        if _row["user_id"] in settings["attendees"]:
-            _voters[_row["name"]] = _row["user_id"]
+def _(current_user_id, current_user_name, mo, plan_rows, settings):
     _choices = {}
     for _row in plan_rows.to_dicts():
         _choices[_row["title"] + " · " + _row["venue_name"]] = _row["plan_id"]
-    vote_form = mo.md("""
-    Voting as {voter}
-
-    My choice {plan}
-    """).batch(
-        voter=mo.ui.dropdown(_voters, value=next(iter(_voters), None), allow_select_none=False, full_width=True),
+    vote_form = mo.md("{plan}").batch(
         plan=mo.ui.dropdown(_choices, value=next(iter(_choices), None), allow_select_none=not bool(_choices), full_width=True, disabled=not bool(_choices)),
-    ).form(submit_button_label="Save vote", bordered=False, submit_button_disabled=not bool(_choices))
+    ).form(submit_button_label="Vote as " + current_user_name, bordered=False,
+           submit_button_disabled=not bool(_choices) or current_user_id not in settings["attendees"])
     return (vote_form,)
 
 
 @app.cell
-def _(ask, cast_vote, connection, group_id, vote_form):
-    vote_message = "Choose a friend and save their vote."
+def _(ask, cast_vote, connection, current_user_id, group_id, vote_form):
+    vote_message = "One vote each. You can change your choice."
     if vote_form.value is not None and vote_form.value["plan"] is not None:
-        vote_message = cast_vote(connection, group_id, vote_form.value["voter"], vote_form.value["plan"])
+        vote_message = cast_vote(connection, group_id, current_user_id, vote_form.value["plan"])
     sql_vote_totals = ask("""
         SELECT plan_id, count(*) AS votes
         FROM votes
@@ -329,10 +401,10 @@ def _(alt, mo, pl, plan_rows, sql_vote_totals):
     if _comparison:
         _frame = pl.DataFrame(_comparison)
         _chart = alt.Chart(_frame).mark_bar(color="#9271c7").encode(
-            x=alt.X("Option:N", title=None, axis=alt.Axis(labelAngle=0)),
-            y=alt.Y("Votes:Q", title="Group votes", axis=alt.Axis(tickMinStep=1)),
+            x=alt.X("Votes:Q", title="Votes", axis=alt.Axis(tickMinStep=1)),
+            y=alt.Y("Option:N", title=None),
             tooltip=["Option:N", "Venue:N", "Votes:Q"],
-        ).properties(height=180)
+        ).properties(height=100)
         votes_chart = mo.ui.altair_chart(_chart)
         comparison_table = mo.ui.table(_frame, selection=None, show_data_types=False, show_column_summaries=False, pagination=False)
     return comparison_table, vote_counts, votes_chart
@@ -377,37 +449,57 @@ def _(members, mo, pl, planning):
 
 @app.cell
 def _(
-    ai_request, ai_review_panel, checks_panel, comparison_table, get_tab,
-    hosts_table, map_panel, members_table, mo, plan_picker, planning,
-    planning_form, recommend_button, recommendation_panel, selected_card,
-    set_tab, vote_form, vote_message, votes_chart,
+    ai_result, ai_review_panel, ask_ai_button, chat_panel, checks_panel,
+    comparison_table, filter_form, friends_form, get_tab, group_name,
+    heading_html, hosts_table, last_my_message, map_panel, members_table,
+    message_form, message_status, mo, plan_picker, planning, pre_summary,
+    profile_picker, recommend_button, recommendation_panel, set_tab,
+    venue_cards, vote_form, vote_message, votes_chart,
 ):
-    _plan_tab = mo.vstack([
-        mo.callout(planning["message"], kind="info"),
-        mo.Html('<div class="p2p-section">Your night, on one map</div>'),
-        mo.md("Purple dots are venues. Teal dots are friends' example meeting points. Orange is the pre; the purple pin is the selected venue."),
-        map_panel, plan_picker, selected_card,
-        mo.md("Distances are straight-line kilometres. Meeting points are fictional examples, not live locations or private homes."),
-        mo.accordion({"Change friends, hosts and venue filters": planning_form}),
-        mo.Html('<div class="p2p-section">Tell us your kind of night</div>'),
-        mo.md("Describe a venue type and distance. Review the AI interpretation before applying it."),
-        ai_request, ai_review_panel, recommend_button, recommendation_panel,
-        mo.md("The AI receives your request and, for a suggestion, the venue options with example host names and calculated distances. Avoid entering personal addresses."),
-    ], gap=1.2)
+    _map_tab = mo.vstack([
+        mo.Html(heading_html(group_name, "Choose the pre. Find somewhere to go.")),
+        filter_form,
+        mo.accordion({"Friends & pre-party": friends_form}),
+        mo.md(planning["message"]).style({"font-size": "11px"}),
+        pre_summary.style({"font-size": "12px"}),
+        map_panel,
+        mo.Html('<p class="p2p-small">Orange: pre · Purple: venues · Teal: friends. Distances are in a straight line.</p>'),
+        plan_picker,
+        venue_cards,
+    ], gap=0.6)
+
+    _poll = mo.vstack([
+        mo.Html('<div class="p2p-section">Vote for a place</div>'),
+        mo.hstack([vote_form.style({"min-width": "220px"}), votes_chart.style({"min-width": "220px"})], widths=[1, 1], wrap=True, align="center"),
+        mo.md(vote_message).style({"font-size": "11px"}),
+    ], gap=0.4).style({"border": "1px solid #e8e2f0", "border-radius": "12px", "padding": "10px"})
+
+    _ai_items = [ask_ai_button, ai_review_panel]
+    if not last_my_message:
+        _ai_items.append(mo.md("Send a message such as 'a pub within 2 km', then ask AI."))
+    if ai_result and ai_result["ok"]:
+        _ai_items.extend([recommend_button, recommendation_panel])
+    _ai_panel = mo.vstack(_ai_items, gap=0.4)
+
     _group_tab = mo.vstack([
-        mo.Html('<div class="p2p-section">Get the group on board</div>'),
-        mo.md("One-device demo: choose a friend to record their vote. Votes and plan changes last for this session."),
-        members_table,
-        mo.Html('<div class="p2p-section">Where should the pre be?</div>'),
-        mo.md("The attending volunteer with the lowest average distance from the group becomes the host. The host's own journey is zero."),
-        hosts_table,
-        mo.Html('<div class="p2p-section">Choose together</div>'),
-        comparison_table, vote_form, mo.md(vote_message), votes_chart,
-        mo.md("One vote per friend. Saving another choice replaces that vote. Updating plan filters clears this group's previous votes."),
-        mo.accordion({"Check the numbers": checks_panel}),
-    ], gap=1.2)
-    main_tabs = mo.ui.tabs({"Plan & Map": _plan_tab, "Group": _group_tab}, value=get_tab(), on_change=set_tab)
-    main_tabs
+        mo.Html(heading_html(group_name, "Talk it through. Vote. Make a plan.")),
+        profile_picker,
+        chat_panel,
+        _poll,
+        _ai_panel,
+        message_form,
+        mo.md(message_status).style({"font-size": "11px"}),
+        mo.Html('<p class="p2p-small">Demo conversation on this device. Choose another demo member to write their reply.</p>'),
+    ], gap=0.6)
+
+    _details = mo.vstack([
+        mo.md("Members and host comparison"), members_table, hosts_table,
+        comparison_table, checks_panel,
+        mo.md("Fictional people and meeting points. Plan changes clear votes, but keep messages. Other visitors have separate sessions."),
+        mo.md("AI receives only your latest message when you request it. A suggestion also receives venue options, example host names and calculated distances. Avoid entering personal addresses."),
+    ], gap=0.6)
+    main_tabs = mo.ui.tabs({"Map": _map_tab, "Group": _group_tab}, value=get_tab(), on_change=set_tab)
+    mo.vstack([main_tabs, mo.accordion({"Project details & checks": _details})], gap=0.8)
     return (main_tabs,)
 
 

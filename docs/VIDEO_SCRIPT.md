@@ -1,52 +1,51 @@
 # Pre2Party walkthrough
 
-Target: 2 minutes 45 seconds, including clicks. Rehearse with a timer and stay below three minutes. Record in WebEx with your camera on and screen shared. Replace every bracketed passage with real evidence.
+Target: about 2 minutes 45 seconds including clicks. Rehearse and stay below three minutes. Record in WebEx with your camera on and screen shared. Replace bracketed passages with actual evidence.
 
-Before recording, run a real AI request, review and apply its filters, then request a suggestion. Record two votes for Option 2 in Group. Keep those results ready to show; do not change filters afterwards because that clears votes. Open the app, SQL/AI code and numerical check in advance. If the public deploy actually failed, use the local app and briefly explain the failure.
+Before recording, choose Friday crew and Alex. Send a real preference, request the AI interpretation, apply its filters and request a suggestion. Then record one vote for Option 2 as Alex and keep that profile selected. Keep the app, query/AI code and numerical check ready. Changing filters clears votes, so change only Show on map during the first part. If deployment actually failed, use the local app and briefly explain why.
 
 ## 0:00–0:35 Use the product
 
-Show Plan & Map. Change Explore an option so the marker and card visibly update. Show the website link and the two tabs.
+Show Map, its filters and the place cards. Change Show on map. Switch to Group and show the message and votes.
 
-“Pre2Party helps friends decide where to meet before going out and which venue to visit afterwards. This first version covers Boston. The venues come from OpenStreetMap; people and meeting points are fictional examples.
+“Pre2Party helps friends decide where to meet before going out and which venue to visit afterwards. The venues come from OpenStreetMap; the people and meeting points are fictional examples.
 
-The app compares willing hosts and offers three nearby venues. Here I change the option on the map. I can open the venue's website. Distances are straight-line comparisons, not travel times.”
+Map puts filters above the map and suggested places below it. Here I change the selected place. Group contains messages, voting and AI help. Messages belong to this device's session; they are not shared between visitors.”
 
-## 0:35–1:05 Show the AI step
+## 0:35–1:05 Explain the AI step
 
-Show the actual Ask AI result, Apply reviewed filters and the result of Suggest an option with AI. Choose the suggested option in Explore an option. Show the notebook call and the validator in ai.py.
+Show the actual message and validated result. Point to Ask AI about my last message, Apply reviewed filters and Suggest a place. Briefly show the call and validation code.
 
-“I described the night in a sentence. The model extracted a venue type and distance. The program checked the fields, types and allowed values, and I reviewed them before applying the filters.
+“Sending a message does not call AI. When requested, the model reads only my selected profile's latest message and extracts the venue type and distance. The code validates those values before I apply them.
 
-The second call chose an existing plan from our shortlist. It cannot create a new venue. Missing prices and music remain unknown.”
+The second call recommends an existing plan from the shortlist. It cannot invent a venue. Python calculates the distances.”
 
 ## 1:05–1:40 Explain the join
 
-Show the main query in pre2party.py and point to venue_id, host_id and the parameters.
+Show the main query and its keys in pre2party.py.
 
-“This query joins plans to venues using venue_id and to users using the host's ID. Plans store these IDs; the other tables supply names and coordinates for the interface.
+“This query joins plans to venues using venue_id and to users using the host's ID. Plans store references; the other tables supply the details shown in the map and cards.
 
-Each ID matches one row. The check reports [actual number] plans before and [actual number] after both joins. Question-mark parameters pass user choices as values.”
+Each key matches one row. The check reports [actual number] plans before and [actual number] after both joins. User choices are passed separately as question-mark parameters.”
 
-## 1:40–2:10 Show an independent check
+## 1:40–2:10 Show the independent check
 
-Open Group → Check the numbers and show the Python/SQL columns and Agree. Use the actual displayed vote totals.
+Open Project details & checks below the tabs. Show Python, SQL and Agree.
 
-“SQL uses GROUP BY to count votes for each plan. A separate Python loop counts individual vote records again, using a dictionary. Both give [actual totals], and the assertion confirms agreement.
+“SQL groups votes by plan and counts them. An independent Python loop counts the individual vote records again. Both give [actual totals], and an assertion checks agreement.
 
-This is independent of SQL's counting method. The row-count check also checks that the joins preserve the plans.”
+Changing a vote replaces the previous choice instead of adding another vote. Updating plans clears outdated votes but keeps the messages.”
 
 ## 2:10–2:45 Feedback and future work
 
-Show Group and finish on the map. Fill this passage only after the external test.
+Show Group briefly and finish on Map. Complete this only after a real external test.
 
 “[Tester description], who is not taking this course, tried [actual task]. They asked [actual question]. I changed [actual change] and checked [actual outcome].
 
-For going further, I added the interactive map, host comparison and changeable votes. Changes belong to this demo session. I want to continue after the course with private groups, chat, shared transport and Madrid.”
+For going further, I added the interactive map, host comparison, messages and voting. I want to continue after the course with accounts, shared real-time chat, transport coordination and Madrid.”
 
 ## Before recording
 
-- Use actual AI output and vote totals.
-- Complete the tester account and show the same change described in the README.
+- Use actual AI results, vote totals and feedback.
 - Keep the key and .env out of the recording.
 - Share the WebEx recording with zli@babson.edu, add its link to the README and submit it in Canvas.

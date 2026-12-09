@@ -1,12 +1,12 @@
 # Empezar con Pre2Party
 
-## 1. Copiar los archivos
+## 1. Sustituir los archivos
 
-Copia el contenido del proyecto en la carpeta `pre2party` que ya tienes clonada. Conserva la carpeta `.git` de tu repositorio: contiene el commit del plan que entregaste antes de programar. No crees otro repositorio ni vuelvas a iniciar Git.
+Copia el contenido del proyecto en la carpeta pre2party que ya tienes clonada. Conserva la carpeta `.git` de tu repositorio y tu `.env` si ya configuraste la clave. Así mantienes el commit original del plan. Este ZIP contiene la aplicación local; todavía no se ha publicado en Render.
 
-Abre esa carpeta desde GitHub Desktop con `Open in Visual Studio Code`. En VS Code, abre `Terminal > New Terminal`. Comprueba que ves `pyproject.toml` en la raíz del proyecto.
+Desde GitHub Desktop, abre Open in Visual Studio Code. En VS Code, usa Terminal > New Terminal y comprueba que estás en la carpeta que contiene pyproject.toml.
 
-## 2. Preparar y abrir la aplicación
+## 2. Abrir la aplicación
 
 Ejecuta estos comandos, uno a uno:
 
@@ -16,35 +16,34 @@ uv run python db/build.py
 uv run marimo run pre2party.py
 ```
 
-El primer comando instala las versiones fijadas en `uv.lock`. El segundo reconstruye la base de datos con los archivos incluidos en `db/data/`. El tercero abre la aplicación.
-
-Para ver y editar las celdas del código, cierra la aplicación de la terminal con Ctrl+C y ejecuta:
+Instalan las versiones fijadas, reconstruyen la base y abren la aplicación. Para inspeccionar las celdas, cierra el proceso con Ctrl+C y ejecuta:
 
 ```bash
 uv run marimo edit pre2party.py
 ```
 
-Los locales son datos de OpenStreetMap. Los amigos, grupos y puntos de reunión son ejemplos ficticios. Las propuestas y los votos se guardan solo durante la sesión: otras personas tienen su propia demostración y no están participando en un chat compartido.
+Los locales son datos reales de OpenStreetMap; amigos y puntos de reunión son ficticios. Los mensajes empiezan vacíos. Se muestran los últimos 50, pero los anteriores siguen en la sesión. Otras personas tienen sesiones distintas: elegir Demo member no inicia sesión con una cuenta real.
 
-## 3. Activar la IA
+## 3. Comprobar el diseño, unos tres minutos
 
-Copia `.env.example` como `.env`. En `.env`, introduce la clave de la página OpenRouter Class Key de Canvas en `OPENROUTER_API_KEY`.
+1. Elige Friday crew. En Map, selecciona nightclub y 3 km, y pulsa Update map. Deben aparecer el mapa y tres tarjetas debajo. Cambia Show on map y abre una web cuando exista.
+2. En Group, elige Alex en Demo member. Escribe `a pub within 2 km` en el campo inferior y pulsa Send. Debe aparecer el mensaje sin llamar a la IA.
+3. Elige Option 2 y pulsa Vote as Alex. Cambia Demo member a Sam y pulsa Vote as Sam para la misma opción. Debe tener dos votos.
+4. Abre Project details & checks, debajo de las pestañas. Las columnas Python y SQL deben coincidir: 0, 2 y 0. Cambia el voto de Alex a Option 1; debe quedar 1, 1 y 0.
+5. Vuelve a Map, abre Friends & pre-party y deja solo a Alex como anfitrión dispuesto, manteniéndolo entre los asistentes. Pulsa Update friends. El pre debe pasar a Alex y los votos deben borrarse; el mensaje debe seguir en Group.
+6. Prueba nightclub y 0.1 km con Update map. Debe aparecer un resultado vacío. Restaura 3 km. Cambia a Weekend explorers y vuelve a Friday crew: sus mensajes deben estar separados.
 
-La clave de Babson del agente de programación no es la clave de la aplicación. `.env` está excluido de Git. No lo incluyas en capturas, vídeos ni commits.
+Las distancias son en línea recta. El mapa no demuestra una ruta ni que un local esté abierto ahora. No hay precios ni disponibilidad de entradas verificados.
 
-Reinicia la aplicación si acabas de cambiar `.env`. La búsqueda manual funciona aunque no configures la clave. Para completar la parte de IA del trabajo, prueba después una solicitud real y comprueba que la respuesta coincide con tus preferencias.
+## 4. Activar y probar la IA
 
-Después de configurar la clave, ejecuta la evaluación con los casos ya escritos:
+Copia `.env.example` como `.env`. Añade en OPENROUTER_API_KEY la clave de OpenRouter Class Key de Canvas. La clave de Babson del agente de programación es otra. No subas `.env` a GitHub ni lo enseñes en el vídeo. Reinicia la aplicación tras configurar la clave.
 
-```bash
-uv run python checks/check_ai.py --live
-```
+En Group, selecciona Alex y envía `a pub within 2 km`. Pulsa Ask AI about my last message. La petición usa solo el último mensaje de ese perfil, no toda la conversación. Revisa pub y 2, pulsa Apply reviewed filters y después Suggest a place. Busca la opción recomendada en Map usando Show on map.
 
-El comando realiza peticiones reales con la clave de clase y guarda las respuestas en `checks/ai_results.json`. Revisa los fallos y conserva los resultados reales; no cambies las respuestas esperadas solo para conseguir más aciertos.
+Enviar mensajes, votar o mirar otro local no debe generar peticiones por sí solo. Si envías una preferencia nueva, revísala y aplícala antes de pedir otra sugerencia. Sin clave puedes seguir escribiendo mensajes, filtrando y votando.
 
-## 4. Comprobar la aplicación
-
-Ejecuta:
+Ejecuta las comprobaciones:
 
 ```bash
 uv run python checks/verify.py
@@ -52,59 +51,34 @@ uv run python checks/check_ai.py
 uv run python pre2party.py
 ```
 
-Pasaron 15 pruebas de datos y planificación, 24 de validación de IA y la ejecución del notebook. También pasaron 39 comprobaciones de eventos de Marimo; la parte de IA usó respuestas locales preparadas. La prueba visual y las respuestas reales del modelo siguen pendientes. Comprueba estos clics en tu navegador.
+Pasaron 19 comprobaciones de datos y mensajes, 24 de validación de IA y 55 de eventos reales de Marimo. Estas últimas usaron respuestas de IA preparadas, sin contactar al modelo. La prueba visual y las respuestas reales de IA siguen pendientes.
 
-Prueba rápida del navegador, unos dos minutos:
+Con la clave configurada, ejecuta:
 
-1. Elige Friday crew. En Plan & Map, abre Change friends, hosts and venue filters. Elige nightclub y 3 km, y pulsa Update plans.
-2. Cambia Explore an option. Comprueba que cambian la ficha y el marcador. Abre Visit venue website si aparece.
-3. En Group, elige Alex, Option 2 y Save vote. Haz lo mismo con Sam. Abre Check the numbers: Python y SQL deben mostrar 0, 2 y 0 votos, con Agree en true.
-4. Cambia el voto de Alex a Option 1. Debe quedar 1, 1 y 0; no debe añadirse un tercer voto.
-5. En los filtros, deja solo Alex como anfitrión dispuesto, manteniéndolo entre los asistentes, y pulsa Update plans. El anfitrión debe cambiar a Alex y los votos anteriores borrarse.
+```bash
+uv run python checks/check_ai.py --live
+```
 
-Después, comprueba el caso sin resultados: nightclub y 0.1 km. Debe aparecer el mensaje de que no hay locales. Restaura 3 km y cambia a Weekend explorers para ver el segundo grupo.
+Este comando hace peticiones reales y guarda el resultado en checks/ai_results.json. Conserva los aciertos y fallos reales; no cambies las respuestas esperadas para aumentar la puntuación.
 
-Con la clave configurada, escribe `a pub within 2 km` en el campo de IA y pulsa Ask AI. Revisa tipo pub y distancia 2; pulsa Apply reviewed filters y luego Suggest an option with AI. La respuesta indica una opción de las propuestas. Selecciónala en Explore an option para verla en el mapa; la recomendación no cambia ese desplegable automáticamente. Si aparece un error, conserva el mensaje exacto para corregirlo antes de grabar.
+## 5. Entender y guardar el trabajo
 
-Las distancias son aproximaciones en línea recta, no rutas ni tiempos de viaje. Los datos de OpenStreetMap pueden no tener horarios, música, precios o una web. Un enlace a la web de un local no garantiza que existan entradas disponibles.
+Lee docs/EXPLAIN_THE_PROJECT.md y revisa el JOIN y la IA en el notebook. Adapta el README a tus palabras. Debes poder predecir qué pasará al cambiar un filtro.
 
-## 5. Guardar en GitHub
+En GitHub Desktop, revisa los archivos. `.env`, `.venv` y database.duckdb no deben aparecer. Haz commit, por ejemplo `final: arrange map and group screens`, y pulsa Push origin.
 
-Lee el JOIN y la IA en el notebook y adapta las explicaciones del README a tus propias palabras. Empieza por `docs/EXPLAIN_THE_PROJECT.md`, que explica el flujo en español. `docs/NEW_CONCEPTS.md` es el glosario de las partes nuevas. Debes poder explicar qué pasa al cambiar un filtro.
+## 6. Render, prueba externa y entrega
 
-En GitHub Desktop, revisa los cambios. Deben incluir el código, los datos de origen, `pyproject.toml`, `uv.lock` y la documentación. `.env`, `.venv` y `database.duckdb` no deben aparecer.
+El despliegue sigue pendiente. El enunciado prevé trabajarlo en clase el 9 de diciembre. Cuando corresponda, crea un Blueprint en [Render](https://dashboard.render.com/) desde tu repositorio usando render.yaml y revisa el plan Free. Añade la clave de clase en los ajustes de Render. Si creas el Web Service manualmente, copia los comandos Build Command y Start Command de render.yaml.
 
-Haz commit, por ejemplo con `final: build Pre2Party and verify database results`, y pulsa `Push origin`.
+Cuando el servicio esté Live, abre la URL desde otro navegador y prueba mapa, mensaje, voto e IA. Un servicio gratuito puede tardar aproximadamente un minuto en despertarse. Añade la URL real al README. Si el despliegue realmente falla, el enunciado permite entregar el repositorio y mostrar la ejecución local; explica el problema.
 
-## 6. Publicar en Render
+Pide a alguien fuera de OIM6301 que lo pruebe. Completa docs/FEEDBACK.md y la sección correspondiente del README con lo que hizo, preguntó y cambiaste.
 
-El repositorio incluye `render.yaml`. En [Render](https://dashboard.render.com/), crea un Blueprint desde el repositorio `pre2party` y revisa que el servicio use el plan Free. Configura `OPENROUTER_API_KEY` en los ajustes de Render con la clave de clase. No la escribas en GitHub.
+Adapta docs/VIDEO_SCRIPT.md y graba menos de tres minutos en WebEx con cámara y pantalla. Enseña el producto, JOIN, IA, comprobación y feedback real. Comparte la grabación con zli@babson.edu y añade su enlace al README. Entrega los enlaces del producto y vídeo en Canvas antes del 13 de diciembre de 2026 a las 23:59, según el enunciado.
 
-Si prefieres crear un Web Service manualmente, copia los comandos exactos de `render.yaml` en los campos Build Command y Start Command. El servicio debe ejecutar `marimo run`, escuchar en `0.0.0.0` y utilizar el puerto `$PORT` de Render.
+## Fuentes
 
-Cuando Render indique Live, abre la URL desde otro navegador. Prueba el mapa, una selección, un voto y una petición de IA. Copia la URL real en la sección How to use it del README.
-
-Un servicio gratuito puede tardar aproximadamente un minuto en despertarse después de estar inactivo. No recargues repetidamente mientras aparece la pantalla de inicio. Render gratuito no conserva cambios en archivos locales tras reinicios; este prototipo usa sesiones temporales y no promete guardar planes entre visitas.
-
-## 7. Prueba con otra persona
-
-Pide a alguien que no esté cursando OIM6301 que pruebe la aplicación. Usa `docs/FEEDBACK.md` para anotar qué hizo, qué preguntó y qué cambiaste después. Completa la sección The person who tried it del README con esa experiencia real.
-
-## 8. Vídeo y entrega
-
-Adapta `docs/VIDEO_SCRIPT.md` a tus resultados. Ensaya para quedar por debajo de tres minutos. Graba en WebEx con cámara y pantalla compartida. Enseña el producto, la consulta con JOIN, la parte de IA, una comprobación y el feedback real.
-
-Según las instrucciones facilitadas, comparte la grabación con `zli@babson.edu` desde WebEx y entrega su enlace en Canvas. Añade también ese enlace al README.
-
-Antes de entregar, sustituye todos los textos pendientes sobre el despliegue, el vídeo y la prueba externa. Si Render falla realmente, el profesor permite entregar el repositorio y mostrar la aplicación local; explica el problema y conserva el comando para ejecutarla.
-
-La aplicación y el vídeo se entregan el 13 de diciembre de 2026 a las 23:59 según el enunciado. La entrega del plan del 6 de diciembre era un paso separado.
-
-## Fuentes de estas instrucciones
-
-- [Marimo: comandos](https://docs.marimo.io/cli/).
-- [Render: Web Services](https://render.com/docs/web-services).
-- [Render: Blueprints](https://render.com/docs/infrastructure-as-code).
-- [Render: Python](https://render.com/docs/python-version).
-- [Render: servicios gratuitos](https://render.com/docs/free).
-- Enunciado Final Project OIM6301 facilitado por el alumno: fechas en página 1 y grabación/entrega en páginas 5–6.
+- [Marimo CLI](https://docs.marimo.io/cli/).
+- [Render Blueprints](https://render.com/docs/infrastructure-as-code) y [servicios gratuitos](https://render.com/docs/free).
+- Enunciado Final Project OIM6301: fechas en página 1, despliegue en página 4 y vídeo/entrega en páginas 5–6.

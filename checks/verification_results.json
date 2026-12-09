@@ -1,7 +1,7 @@
 {
-  "checked_at_utc": "2026-12-06T20:34:22.957238+00:00",
+  "checked_at_utc": "2026-12-07T03:40:50.912956+00:00",
   "status": "passed",
-  "checks_passed": 15,
+  "checks_passed": 19,
   "checks": [
     {
       "check": "Source provenance",
@@ -26,11 +26,11 @@
       }
     },
     {
-      "check": "Six table keys and genuine venues",
+      "check": "Seven table keys and genuine venues",
       "passed": true,
       "details": {
-        "primary_keys": 6,
-        "foreign_keys": 7,
+        "primary_keys": 7,
+        "foreign_keys": 8,
         "venues": 176
       }
     },
@@ -153,6 +153,47 @@
       "details": {
         "music_values_from_source": 0,
         "invented_price_columns": 0
+      }
+    },
+    {
+      "check": "Empty chat and attributed UTC message",
+      "passed": true,
+      "details": {
+        "initial_messages": 0,
+        "author": "Alex",
+        "message_saved": "Meet at eight?",
+        "timestamp_has_utc_offset": true
+      }
+    },
+    {
+      "check": "Chat input and membership constraints",
+      "passed": true,
+      "details": {
+        "invalid_inputs_rejected": 7,
+        "duplicate_id_and_cross_group_fk_rejected": 2,
+        "maximum_500_character_message_accepted": true
+      }
+    },
+    {
+      "check": "Chat group isolation and parameter safety",
+      "passed": true,
+      "details": {
+        "group_one_messages": 3,
+        "group_two_messages": 1,
+        "sql_like_text_stored_literally": true,
+        "venues_unchanged": 176
+      }
+    },
+    {
+      "check": "Chat join counts and latest 50 without deletion",
+      "passed": true,
+      "details": {
+        "messages_before_join": 53,
+        "users_before_join": 8,
+        "messages_after_join_before_limit": 53,
+        "displayed_in_id_order": 50,
+        "earlier_messages_retained": 3,
+        "messages_retained_after_replanning": 53
       }
     }
   ],

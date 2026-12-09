@@ -1,48 +1,46 @@
 # Final project requirements
 
-This checklist follows the seven-page assignment PDF supplied by the student, last updated December 1, 2026. A passing check means there is evidence. It does not predict a grade.
+This follows the seven-page assignment PDF supplied by the student, last updated December 1, 2026. It records evidence, not a predicted grade.
 
 ## Required evidence
 
-| Requirement | Evidence and current status |
+| Requirement | Current evidence and remaining work |
 |---|---|
-| Plan committed before implementation | The original plan text is preserved. Check the existing repository history; the downloaded ZIP does not contain commits. |
-| Own relational database | `db/build.py` builds six tables with primary and foreign keys. The build passed. Each app session uses the same schema and CSV loader in memory. |
-| Real data loaded by Python | `db/download_venues.py`, the raw snapshot and metadata preserve provenance. The download contains 178 records; 176 remain after removing two unnamed bars. Cleaning is reproducible. |
-| SQL joins used by the product | The notebook joins plans to venues and hosts. The notebook check preserves 3 rows; the automated check preserves 6 rows across both groups. |
-| Interactive Marimo interface and Altair chart | The two tabs, controls, map and chart are implemented. Marimo validation, notebook execution and 39 kernel interaction checks passed. Visual browser clicks remain pending. |
-| Useful AI step | Extraction and constrained recommendation are implemented. All 24 offline validator checks passed. Real API responses and the live evaluation remain pending the class key. |
-| Safe user parameters | Queries use `?` parameters. Invalid-input and SQL-injection cases passed. |
-| Independent numerical check in a notebook cell | Python counts raw votes separately from SQL. A nonzero automated example agrees at 0, 2 and 0 votes. The notebook cell runs and asserts agreement. |
-| README sections 2 through 7 | All sections are present with code links. Actual product/video links and the tester account still need completion. |
-| Person outside this course | Pending a real test, recorded question and resulting change. Use `FEEDBACK.md`. |
-| Going further | Implemented: interactive map, host-distance comparison, generated options and changeable voting. Limitations are explained in the README. |
-| Public Render app | `render.yaml` is prepared. Deployment and opening the actual URL remain pending. |
-| Video of at most three minutes | `VIDEO_SCRIPT.md` is a guide, not a recording. Record in WebEx with camera and screen, using actual evidence. |
+| Plan committed before code | The original plan is preserved. Check the existing GitHub history; the downloaded ZIP does not include commits. |
+| Own relational database | db/build.py creates seven tables with primary and foreign keys. The original six remain; messages supports the session conversation. |
+| Real data loaded by Python | The download script, raw snapshot and metadata preserve provenance. Cleaning keeps 176 of 178 records after removing two unnamed bars. |
+| SQL joins used by the product | Plans join venues and hosts. Messages join their authors. Row counts are checked before and after joining. |
+| Interactive Marimo interface and Altair chart | Map contains filters, map and place cards. Group contains messages, voting, a chart and requested AI help. All 55 Marimo kernel interaction checks passed with zero runtime errors. Visual browser checks remain pending. |
+| Useful AI step | The user's latest message is interpreted only on request. Validated filters and constrained suggestions are implemented. All 24 offline validator checks passed; live responses still need the class key. |
+| Safe user parameters | User choices and messages use `?` parameters. Invalid-input and SQL-like message cases passed. |
+| Independent notebook check | Python counts individual votes independently of SQL GROUP BY. The nonzero test gives 0, 2 and 0 by both methods. |
+| Required README sections | All seven sections are present. The real product/video links and tester account remain pending. |
+| Person outside this course | Complete FEEDBACK.md after a real test, then describe the person's question and resulting change. |
+| Going further | Map, host comparison, place cards, changeable voting and session messages are implemented. Shared real-time chat remains future work. |
+| Public Render app | render.yaml is prepared; deployment and checking the actual URL remain pending. The assignment schedules deployment work in class on December 9. |
+| Video of at most three minutes | VIDEO_SCRIPT.md is a guide. Record the actual walkthrough in WebEx with camera and screen. |
 
-The development gate passed dependency synchronization, database build, 15 data/planning checks, 24 offline AI checks, Marimo validation and notebook execution. `checks/verification_results.json` stores the data checks. `checks/notebook_event_results.json` records 39 passing kernel interaction checks with zero runtime errors. Its AI tests use predefined local replies and the missing-key path; there were zero live model calls. These checks do not replace a visual browser test, live AI evaluation or external feedback.
+checks/verification_results.json records 19 passing data checks, including message constraints, group separation, join counts and retaining messages after replanning. checks/notebook_event_results.json records 55 passing interaction checks using the actual Marimo kernel and session database, with zero runtime errors. The AI portions used predefined local replies and the missing-key path; no live model calls were made. This does not replace a visual browser test, live model evaluation or external feedback.
 
-## README sections
+## Required README sections
 
 1. The Plan, preserved from the submitted version.
-2. How to use it, including the actual product and video links when ready.
-3. The person who tried it, using real feedback.
+2. How to use it, with the actual product and video links when ready.
+3. The person who tried it, with real feedback.
 4. How I know these numbers are right, with a runnable independent check.
 5. Your SQL join and your AI step, with code links and explanations.
 6. The verification question, with an observed check or correction.
-7. Going further, with the work attempted.
-
-Accounts, real-time chat, live location sharing, ticket inventory and payments remain future ideas.
+7. Going further, with what was attempted.
 
 ## Remaining personal work
 
-- Follow the two-minute browser check in `START_HERE.md`.
-- Run the AI with the class key and inspect the real results.
-- Ask someone outside OIM6301 to try the app; record what they asked and what changed.
-- Deploy and test the public URL. If deployment actually fails, document the failure and demonstrate the local app as the assignment allows.
-- Review the explanations in your own words, record the video and add both real links to the README.
-- Submit the product and video links in Canvas by December 13, 2026, at 11:59 PM, according to the supplied assignment.
+- Follow the browser check in START_HERE.md.
+- Configure the class key and inspect actual AI results.
+- Ask someone outside OIM6301 to try the product and record what changed afterwards.
+- Deploy and test the public URL. If deployment actually fails, document the failure and show the local app as permitted.
+- Review the explanations in your own words and record the video.
+- Add both links to the README and submit them in Canvas by December 13, 2026, at 11:59 PM, according to the supplied assignment.
 
 ## Source
 
-[OIM6301 Final Project](https://oim6301.github.io/assignments/final-project/), supplied PDF, seven pages. Later changes announced by the instructor take precedence over this copy.
+[OIM6301 Final Project](https://oim6301.github.io/assignments/final-project/), supplied PDF, seven pages. Later changes announced by the instructor take precedence.

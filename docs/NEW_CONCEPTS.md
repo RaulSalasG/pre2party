@@ -1,47 +1,51 @@
 # Reading the code
 
-The core follows the class examples: functions, loops, lists, dictionaries, parameterized SQL, Marimo inputs and Altair charts. Folium, HTML/CSS and Marimo state are additions; their presence in this project does not mean they were taught in class.
+The core follows the supplied examples: functions, loops, lists, dictionaries, parameterized SQL, Marimo inputs and Altair charts. Folium, HTML/CSS and Marimo state are additions; that does not mean they were taught in class.
 
 | Piece | Plain explanation |
 |---|---|
-| `Path` | Builds file paths that work on Windows and Linux. |
 | Primary and foreign keys | Identify one row and require related IDs to exist. |
 | `?` in SQL | Passes a user's value separately from the query text. |
-| `GROUP BY plan_id` | Collects the vote rows for each plan so SQL can count them. |
-| JSON | A text format for sending dictionaries and lists to the AI service. |
+| `GROUP BY plan_id` | Collects each plan's vote rows so SQL can count them. |
+| `ORDER BY` and `LIMIT` | Select the latest messages and restrict how many are displayed. |
+| JSON | Sends dictionaries and lists to and from the AI service as text. |
 | Environment variable | Supplies settings such as the API key outside the source code. |
-| `mo.state` | Keeps a value in the active session. This app has two: group settings/results and the current tab. |
-| `mo.ui.run_button` | Runs the recommendation when clicked, rather than making an API call for every ordinary input change. |
-| Callback function | Runs when someone clicks a button or changes an input. |
-| DuckDB `:memory:` | Holds a temporary database for the current visitor. |
-| Folium | Builds an interactive Leaflet map using Python. |
-| Haversine distance | Estimates straight-line distance over Earth's surface from two coordinate pairs. |
-| HTML escaping | Displays a venue name as text instead of interpreting it as page code. |
-| `assert` | Fails a check when its expected condition is false. |
+| `mo.state` | Keeps group settings/results and the current tab during the session. |
+| `mo.ui.run_button` | Starts an AI request only when clicked. |
+| Callback | Runs a function when a form is submitted or a button is clicked. |
+| DuckDB `:memory:` | Holds a temporary database for this visitor. |
+| Folium | Builds the interactive map from Python. |
+| Haversine distance | Estimates straight-line distance over Earth's surface between coordinates. |
+| HTML escaping | Displays a message or venue name as text rather than page code. |
+| `assert` | Fails a check if its expected condition is false. |
 
-## The main join
+## Joins and counts
 
-Each plan stores a venue ID and host ID. The join finds that venue's details in `venues` and that person's details in `users`. Their primary keys allow one match each, so the number of plan rows should stay the same. The notebook counts before and after to check this.
+A plan stores a venue ID and host ID. The main join finds their details in venues and users. Their primary keys allow one match each; counting before and after checks that the number of plans stays the same.
 
-Votes are counted in a separate SQL query with `GROUP BY plan_id`. A Python dictionary associates each SQL total with its option and supplies zero for options with no votes. The independent check reads the individual vote rows and counts them again in a different dictionary.
+The message query joins messages to users to display an author's name. It checks the row count before displaying the latest 50. This display limit does not delete older messages.
+
+Votes are counted separately with GROUP BY. A Python dictionary associates each total with an option and supplies zero for options with no votes. The independent check reads individual votes and counts them again in another dictionary.
 
 ## The AI step
 
-The model interprets the sentence. The code checks the reply's fields, types and allowed values. After the user reviews it, supported values become filters. SQL retrieves records and Python calculates distances. A second model call must choose an ID from the existing shortlist and an allowed reason. Numerical distance claims are checked against the shortlist. The reply names an option; the user selects it in Explore an option to display it on the map.
+Send stores a message without contacting the model. Ask AI about my last message sends only the current profile's latest message. The response is checked for fields, types and allowed values. Apply reviewed filters uses accepted values to rebuild plans.
 
-No coordinates are sent to the model. The recommendation receives venue names and types, fictional host names and calculated distances. API failures leave manual controls available.
+Suggest a place makes a separate request using the applied message and the available plans. It must return an existing plan ID and an allowed reason. Numerical distance claims are checked. The user then finds that option in Map.
 
-## The map and hosts
+No coordinates or full chat history are sent. The suggestion receives venue names and types, example host names and calculated distances. Without a working key, manual filters, messaging and voting remain available.
 
-The host comparison uses the average distance from all attending friends to each volunteer. The host's own distance is zero. The smallest average wins; ties use the longest individual distance and then the host ID. Up to three closest venues of the requested type and within the chosen radius become plans.
+## The map and display
 
-The lines are straight-line comparisons. They are not walking routes or estimates of travel time. Missing venue prices, music and opening status are not invented.
+Python chooses the attending volunteer with the smallest average group distance, then up to three closest venues matching the filters. These are straight-line comparisons, not routes or travel times.
 
-The display helpers in `views.py` contain the header, venue card and footer. `assets/style.css` controls their appearance, while `map_view.py` builds the Folium map. They are separated so the notebook focuses on inputs, queries and outputs.
+views.py renders headings, chat bubbles and place cards. assets/style.css controls their appearance. map_view.py builds the Folium map. Keeping these helpers separate lets the notebook focus on inputs, queries and results.
 
-## The demo session
+## The session
 
-`db/build.py` creates the project's database file. The app uses the same schema and CSV loader to create a separate in-memory database for each visitor. Notebook 08 also demonstrates a temporary database; coordinating an interactive visitor session is the added part here. This avoids sharing votes between unrelated visitors. Closing or resetting the session can lose the changes. A real shared chat and persistent accounts belong to the future plan.
+The database has seven tables, including messages. db/build.py and the app use the same schema and loader. Each visitor gets a separate in-memory database. Notebook 08 also demonstrates a temporary database; coordinating the interactive session is the added part here.
+
+Messages start empty. Demo member selects the example author for writing and voting, without authenticating a real account. Changing plans removes old votes but preserves messages. The session can end or reset, losing these changes. Shared real-time chat and persistent accounts remain future work.
 
 ## References
 

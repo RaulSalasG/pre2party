@@ -30,13 +30,13 @@ I would like to continue developing Pre2Party after this course. The current pro
 
 ## How to use it
 
-In Plan & Map, choose a group, change the filters and press Update plans. Explore an option on the map or open its website. In Group, use Save vote and compare the chart.
+Choose a group, then use the venue type and distance filters in Map and press Update map. Compare the place cards below the map, choose Show on map or open a venue's website. In Group, choose a Demo member, write a message with Send, vote and request AI help when needed.
 
-Public app: pending deployment and a check of the real Render URL.
+Public app: pending deployment and verification of the real Render URL.
 
-Video: pending the student's WebEx recording, at most three minutes.
+Video: pending the student's WebEx recording, maximum three minutes.
 
-Run locally from this folder:
+Run locally:
 
 ```bash
 uv sync --locked
@@ -44,27 +44,25 @@ uv run python db/build.py
 uv run marimo run pre2party.py
 ```
 
-Inspect cells with `uv run marimo edit pre2party.py`. Copy `.env.example` to `.env`; set `OPENROUTER_API_KEY` to the OpenRouter class key from Canvas. Keep it out of Git. `OPENROUTER_MODEL` selects the model. [render.yaml](render.yaml) configures deployment; [START_HERE.md](docs/START_HERE.md) covers setup and remaining delivery steps.
+Inspect cells with `uv run marimo edit pre2party.py`. Copy `.env.example` to `.env` and set `OPENROUTER_API_KEY` to the class key from Canvas. Keep it out of Git. [START_HERE.md](docs/START_HERE.md) covers setup, testing and the later Render deployment using [render.yaml](render.yaml).
 
-Each visitor gets a temporary in-memory database using the same six-table schema and CSV loader as db/build.py. Votes use example members on one device. Plan updates clear old votes; shared chat and live locations remain future work.
+Each visitor has a separate temporary database. The original six tables are joined by `messages`; all use the schema built by db/build.py. Messages start empty and the latest 50 are displayed; earlier messages remain in the session. Choosing a demo profile is not authentication. Different visitors do not share messages or votes. Updating plans clears votes but preserves messages.
 
-The [Python download script](db/download_venues.py) obtained OpenStreetMap bars, pubs and nightclubs within Boston through Overpass on December 6, 2026. The committed [raw snapshot](db/data/venues_raw.json) contains 178 records; cleaning removed two unnamed bars and kept 176: 113 bars, 52 pubs and 11 nightclubs. All 176 coordinate pairs became numbers; 155 use node coordinates and 21 use geometry centers. Missing values stay empty. There are 93 website links, 76 opening-hours values and no music values or ticket prices. Websites are source links, not verified ticket checkouts.
+The [Python download script](db/download_venues.py) obtained OpenStreetMap venues within Boston through Overpass on December 6, 2026. The [raw snapshot](db/data/venues_raw.json) contains 178 records. Removing two unnamed bars leaves 176: 113 bars, 52 pubs and 11 nightclubs. All coordinate pairs became numbers; 155 use node coordinates and 21 use geometry centers. There are 93 websites, 76 opening-hours values and no music values or ticket prices. Missing values remain empty; websites are not verified ticket checkouts.
 
-The [metadata](db/data/venues_metadata.json) records the exact query, endpoint, source timestamp, hash and cleaning counts. OpenStreetMap data is available under the [ODbL](https://www.openstreetmap.org/copyright). The eight people, two groups and meeting points are fictional, as planned.
+[Metadata](db/data/venues_metadata.json) records the query, endpoint, source timestamp, hash and cleaning counts. OpenStreetMap data uses the [ODbL](https://www.openstreetmap.org/copyright). The eight people, two groups and meeting points are fictional, as planned; no conversations are prefilled.
 
 ## The person who tried it
 
-Pending a real test with someone outside OIM6301. Complete [FEEDBACK.md](docs/FEEDBACK.md), then describe the tester, what they tried, their question or difficulty, and the change made or outcome confirmed. Intended testers remain students from other master's programs in Boston, followed by friends in Spain for a later Madrid version.
+Pending a real test with someone outside OIM6301. Complete [FEEDBACK.md](docs/FEEDBACK.md), then describe the tester, tasks, question or difficulty, and resulting change. Intended testers remain students from other master's programs in Boston, followed by friends in Spain for a later Madrid version. No external feedback is claimed yet.
 
 ## How I know these numbers are right
 
-The [notebook check](pre2party.py#L341), shown under Group → Check the numbers, recalculates the chart's vote totals. SQL counts votes for each plan. Separately, a Python loop reads individual vote rows and counts their plan IDs in a dictionary. The cell displays both answers and asserts that they agree; this is an independent calculation of the same displayed result.
+The [notebook check](pre2party.py#L413), under Project details & checks below the tabs, recalculates the chart's vote totals. SQL counts votes by plan. An independent Python loop reads individual vote records and counts their IDs in a dictionary. The cell displays both answers and asserts agreement.
 
-The saved [verification report](checks/verification_results.json) contains a nonzero example: Option 1 has 0 votes, Option 2 has 2 and Option 3 has 0 in both calculations. It also records six plans across two groups before the venue join, six afterwards and six after the host join. A fresh notebook run checks three plans in its selected group, with zero votes initially. The membership join preserves all eight rows.
+The [verification report](checks/verification_results.json) records 19 passing data and planning checks. Its vote example gives 0, 2 and 0 by both methods. Six plans across two groups remain six after joining venues and hosts; the membership join preserves eight rows. A message test preserves 53 rows through its author join and displays the latest 50. Two geographic formulas also agree at approximately 1.033982 km for the default host's mean group distance.
 
-The report records 15 passing checks for cleaning, keys, inputs, votes and replanning. Two independent distance formulas also give approximately 1.033982 km for the default host's mean group distance.
-
-Re-run the checks with:
+Re-run checks with:
 
 ```bash
 uv run python checks/verify.py
@@ -72,34 +70,32 @@ uv run python checks/check_ai.py
 uv run python pre2party.py
 ```
 
-The AI command passed 24 offline validation cases. Live model accuracy remains untested: run `uv run python checks/check_ai.py --live` with the class key and retain the actual results in `checks/ai_results.json`. A visual browser test is also pending.
+All 24 offline AI validation cases passed. They check code rules, not model accuracy. Live results need the class key: run `uv run python checks/check_ai.py --live` and keep the actual `checks/ai_results.json`. A visual browser test also remains pending.
 
 ## Your SQL join and your AI step
 
-The [main SQL cell](pre2party.py#L135) joins `plans` to `venues` on `venue_id`, then to `users` on `host_id = user_id`. Plans store IDs; the other tables supply names, coordinates and websites for the interface.
+The [main SQL cell](pre2party.py#L154) joins `plans` to `venues` on `venue_id`, then to `users` on `host_id = user_id`. Plans store IDs; the other tables supply names, coordinates and websites for the interface. Primary keys allow exactly one venue and host per plan. The cell counts before and after both joins and asserts equal row counts.
 
-Each venue and user ID is a primary key, so each plan matches exactly one venue and host. The cell counts plans before and after both joins and asserts equal row counts. A separate SQL query counts votes with `GROUP BY plan_id`. Python associates these totals with the options and displays zero when no vote exists. Group and filter values use `?` parameters, so input is passed as data rather than inserted into SQL text.
+A separate query counts votes with `GROUP BY plan_id`. Python associates totals with options, displaying zero for options without votes. [messages_of](planner.py#L185) joins messages to users to show the author's name and checks row counts before limiting the display. User values enter queries through `?` parameters, separate from SQL text.
 
-The [AI input cell](pre2party.py#L204) calls [extract_preferences](ai.py#L148) through OpenRouter using the class's Anthropic-client pattern. Ask AI returns a venue type, optional distance, unsupported preferences and a clarification flag. Validation requires exact fields, allowed categories, correct types and a finite distance from 0.1 to 30 km. Apply reviewed filters uses the interpretation after review. Prices, music, current opening status and tickets cannot be reliably filtered.
+In Group, Send saves a message without calling AI. [Ask AI about my last message](pre2party.py#L281) sends only the current demo profile's latest message to [extract_preferences](ai.py#L148), through OpenRouter using the class's Anthropic-client pattern. The response contains venue type, optional distance, unsupported preferences and a clarification flag. Validation checks exact fields, allowed categories, types and a finite distance from 0.1 to 30 km. Apply reviewed filters uses the result after review.
 
-Python chooses the attending volunteer with the smallest average straight-line distance from the group, then offers up to three closest matching venues. The [second AI cell](pre2party.py#L260), Suggest an option with AI, supplies those candidates to [recommend_plan](ai.py#L191). The reply must name an existing plan ID and an allowed reason; numerical distance claims are checked. Choose the suggested option in Explore an option to display it. Coordinates are not sent: the request includes the sentence, venue names and types, fictional host names and calculated distances. AI generates no SQL and calculates no distances.
+Python chooses the attending volunteer with the lowest mean straight-line distance from the group, then offers up to three closest matching venues. [Suggest a place](pre2party.py#L340) sends those candidates and the applied request to [recommend_plan](ai.py#L191). The reply must name an existing plan ID and an allowed reason; distance claims are checked. Choose the suggested option in Map using Show on map.
 
-Missing keys, invalid replies and API errors produce an explanation while manual controls remain available. Requests display input and output tokens. Live AI results remain pending.
+The model receives no coordinates or full chat history. Suggestions include venue names and types, fictional host names and calculated distances. AI generates no SQL or distance calculations. Missing keys, invalid replies and API errors leave manual controls available. Requests show token usage. Prices, music, current opening status and tickets cannot be reliably filtered from this snapshot.
 
 ## The verification question
 
-AI helped draft the code. Development checks covered duplicate votes, joins that multiply rows, stale plans and invented venue information. The independent vote calculation and row-count assertions provide runnable evidence.
+AI helped draft the code. Independent vote counts and row-count assertions check that plausible outputs have not duplicated or lost records. A Marimo kernel test also exposed an empty-search error: disabled dropdowns still required a selection. [The selectors](pre2party.py#L180) now allow no selection when there are no options.
 
-A Marimo kernel check found that an empty 0.1 km search raised ValueError: disabled dropdowns still required a selection. [The selectors](pre2party.py#L161) now allow no selection when empty. The [rerun report](checks/notebook_event_results.json) records 39 passing interaction checks and zero runtime errors. Its AI tests used predefined local replies, not live model calls.
-
-Run the supplied live AI evaluation and discuss its actual successes and failures before submission.
+The [interaction report](checks/notebook_event_results.json) records 55 passing Marimo kernel checks and zero runtime errors, including messages, profile changes, voting and requested AI actions. Its AI checks used predefined local replies, with zero live model calls. Visual browser testing and live AI evaluation remain pending.
 
 ## Going further
 
-This version adds a Folium map, host comparison, three generated plans and changeable votes with an Altair chart. Database constraints connect six tables and enforce one vote per group member. Empty searches produce a clear message, and changing plans clears votes for outdated options.
+This version adds a Folium map, host comparison, place cards, changeable voting and a conversation entered during the session. The seventh table stores messages with a group, member and timestamp. Database keys constrain related records; messages survive replanning, while outdated votes are removed.
 
-Distances are straight-line comparisons, not routes or travel times; geometry centers may not be entrances. OpenStreetMap is a dated, community-maintained snapshot. Sessions demonstrate group decisions without accounts or persistent messages.
+The two screens follow my sketch: Map puts filters above the map and places below it; Group combines messages, voting, requested AI help and the message input. The notebook follows inputs, SQL and outputs; Folium, HTML/CSS and Marimo state extend the supplied basic example.
 
-I want to keep developing Pre2Party after this course. The original plan remains my roadmap for private groups, chat, location sharing, tickets, shared transport, shopping coordination and Madrid.
+Distances are straight-line comparisons, not routes or travel times. Source geometry centers may not be entrances, and venue data is a dated snapshot. This is a session demonstration without accounts or communication between different devices. I want to continue after the course with the original roadmap, including shared chat and Madrid.
 
-[EXPLAIN_THE_PROJECT.md](docs/EXPLAIN_THE_PROJECT.md) explains the flow in Spanish; [NEW_CONCEPTS.md](docs/NEW_CONCEPTS.md) provides a glossary. Folium, HTML/CSS and Marimo state are additions beyond the supplied basic example. [REQUIREMENTS.md](docs/REQUIREMENTS.md) tracks the remaining live AI test, external feedback, deployment and video.
+[EXPLAIN_THE_PROJECT.md](docs/EXPLAIN_THE_PROJECT.md) explains the flow in Spanish; [NEW_CONCEPTS.md](docs/NEW_CONCEPTS.md) is a glossary. [REQUIREMENTS.md](docs/REQUIREMENTS.md) tracks remaining tests, feedback, deployment and video evidence.

@@ -195,7 +195,7 @@ def main():
         results = run_smoke_checks()
         if results["status"] != "completed":
             print("LIVE TEST NOT RUN: OPENROUTER_API_KEY is missing.")
-            print("Follow docs/AI_SETUP_ES.md. Do not share the key.")
+            print("Set OPENROUTER_API_KEY in your local .env file or environment variables. Never share the key.")
             raise SystemExit(2)
         print("Live API smoke test:")
         print("  Extraction:", "PASS" if results["extraction"]["passed"] else "FAIL", results["extraction"]["message"] )

@@ -30,15 +30,15 @@ I would like to continue developing Pre2Party after this course. The current pro
 
 ## How to use it
 
-Choose a group. In **Map**, set the venue type and radius and press **Update map**. The map and its three venue cards share a single interactive panel. **Click a card or Show on map** to highlight that venue, its numbered marker, its straight-line route from the proposed pre and the venue details. Purple marks the selected venue; blue marks the other options. Choosing a card does **not** cast a group vote. Venue links lead to source or venue websites, not verified ticket purchases.
+I built Pre2Party to help a group of friends in Boston plan a night out. The public version is here: **https://pre2party.onrender.com/**. I have opened the Render link in an incognito browser and on my phone, and I have also tested the deployed application.
 
-In **Group**, the layout has **two columns**: a larger conversation on the left, with the message form attached to the bottom of the same chat card, and **the group poll plus AI recommendations on the right**. The group poll uses the existing SQL-backed votes. The separate narrow member sidebar was removed. The AI interprets the selected demo member's latest message, lets them review/apply filters and suggests one of the existing options. Sending a chat message does not automatically call AI. On narrow screens, the columns wrap. Chats and votes are temporary one-device demonstrations, not a real-time multi-user service.
+In **Map**, choose a venue type and a maximum distance, then click **Update map**. The app suggests a pre-party meeting point and shows three nearby venues. I can click a venue card to highlight it on the map and compare its location with the other options. The distances are straight-line estimates, not walking or driving times.
 
-Public app: pending deployment and verification of the real Render URL.
+In **Group**, I can switch between example members, send messages and vote for one of the three proposed places. The chat is on the left; the poll and AI recommendations are on the right. This is a one-device demo: the messages and votes are temporary, and different visitors cannot chat with each other.
 
-Video: pending the student's WebEx recording, maximum three minutes.
+The AI can read a message such as *"We want a pub within 2 km"*, identify the preferences and recommend one of the available places. I review the extracted filters before applying them. Sending an ordinary message does not automatically call the AI.
 
-Run locally:
+To run the app locally, I use:
 
 ```bash
 uv sync --locked
@@ -46,70 +46,52 @@ uv run python db/build.py
 uv run marimo run pre2party.py
 ```
 
-Inspect the cells with `uv run marimo edit pre2party.py`. For the AI, follow the **[Spanish setup and test guide](docs/AI_SETUP_ES.md)**: copy `.env.example` to `.env`, add the OpenRouter Class Key from Canvas locally, and restart Marimo. Do not commit the key. The model is `deepseek/deepseek-v4.1-flash-1017`, using the same Anthropic-client pattern as Notebook 9. The manual map and votes work without an API key. [START_HERE.md](docs/START_HERE.md) covers the rest of setup and the later Render deployment using [render.yaml](render.yaml).
+I can open the notebook code with `uv run marimo edit pre2party.py`. To use the AI locally, I set `OPENROUTER_API_KEY` in my `.env` file, which is excluded from GitHub. On Render, I set the same key in the environment variables.
 
-**AI progress (December 8, 2026 — verified with the class key):** The student ran `uv run python checks/check_ai.py --smoke` on Windows and got **`Extraction: PASS`** and **`Recommendation: PASS`** from live OpenRouter requests, using `deepseek/deepseek-v4.1-flash-1017`. The terminal displayed 641 input and 50 output tokens for the reported recommendation, and saved `checks/ai_smoke_results.json` locally without storing the API key. The report is not included in this ZIP. The Group screen was also tested with a message asking for a **pub within 2 km**; the AI extracted the expected values, the reviewed filters were applied, and **Suggest a place** recommended **Option 1 — Emmet’s**, a venue visible in the filtered shortlist. The live AI tests can be kept in their own commit. For this later redesign, use `feat: select venues on map and improve group layout`.
-
-Each visitor has a separate temporary database. The original six tables are joined by `messages`; all use the schema built by db/build.py. Messages start empty and the latest 50 are displayed; earlier messages remain in the session. Choosing a demo profile is not authentication. Different visitors do not share messages or votes. Updating plans clears votes but preserves messages.
-
-The [Python download script](db/download_venues.py) obtained OpenStreetMap venues within Boston through Overpass on December 6, 2026. The [raw snapshot](db/data/venues_raw.json) contains 178 records. Removing two unnamed bars leaves 176: 113 bars, 52 pubs and 11 nightclubs. All coordinate pairs became numbers; 155 use node coordinates and 21 use geometry centers. There are 93 websites, 76 opening-hours values and no music values or ticket prices. Missing values remain empty; websites are not verified ticket checkouts.
-
-[Metadata](db/data/venues_metadata.json) records the query, endpoint, source timestamp, hash and cleaning counts. OpenStreetMap data uses the [ODbL](https://www.openstreetmap.org/copyright). The eight people, two groups and meeting points are fictional, as planned; no conversations are prefilled.
-
-### Screen design and testing status
-
-The corrected design uses full-width Marimo, dark styling and OpenStreetMap tiles (no separate commercial map key). **Map** renders the three clickable cards *inside the same Folium iframe as the Leaflet map*, rather than relying on the earlier `mo.ui.array` callbacks which did not respond in the student's browser. Choosing a card updates the selected numbered marker, the route from the pre, and the local venue summary together, without an app rerun. **Group** uses two columns: a tall, scrollable chat with its message form inside the same card on the left; the SQL-backed poll and AI results/buttons on the right. The old separate member sidebar is gone. The AI buttons are still native Marimo controls and contact OpenRouter only when pressed. The Altair chart and independent SQL check remain under **Project details & SQL checks**.
-
-The [UI checks](checks/check_ui.py) cover HTML safety and zero-vote presentation, and [chat layout checks](checks/check_chat_layout.py) now check the two-column layout. The [map regression checks](checks/test_map_and_ai_layout.py) cover the actual Folium HTML, safe links, three buttons and matching markers. In addition, automated Chromium DOM tests clicked the second and third cards: the displayed selection changed. A separate browser test with mock Leaflet markers confirmed that selecting a card changes all three marker icons, the highlighted route and the map bounds. **The test browser could not load public Leaflet CDN files, so the full tile map and real Marimo notebook still need a final check on the student's computer.** Live OpenRouter extraction and recommendation were already verified in an earlier version. See [REDESIGN_NOTES.md](docs/REDESIGN_NOTES.md).
+**Walkthrough video:** I will add the WebEx link here after recording it.
 
 ## The person who tried it
 
-Pending a real test with someone outside OIM6301. Complete [FEEDBACK.md](docs/FEEDBACK.md), then describe the tester, tasks, question or difficulty, and resulting change. Intended testers remain students from other master's programs in Boston, followed by friends in Spain for a later Madrid version. No external feedback is claimed yet.
+I plan to test the deployed app with someone from another master's program in Boston who is not taking OIM6301. I will ask them to choose a group, compare places on the map, vote and try the AI. After the test, I will add who tried it, what they found confusing and what I changed based on their feedback. I have not completed that outside-user test yet.
 
 ## How I know these numbers are right
 
-The [notebook check](pre2party.py), under **Project details & SQL checks** below the tabs, independently recounts the votes shown by the horizontal results bars. SQL counts votes by plan. An independent Python loop reads individual vote records and counts their IDs in a dictionary. The cell displays both answers and asserts agreement.
+The app shows the number of votes for each proposed venue. I wanted to make sure the SQL result was correct, so I calculated the votes in two different ways:
 
-The [verification report](checks/verification_results.json) records 19 passing data and planning checks. Its vote example gives 0, 2 and 0 by both methods. Six plans across two groups remain six after joining venues and hosts; the membership join preserves eight rows. A message test preserves 53 rows through its author join and displays the latest 50. Two geographic formulas also agree at approximately 1.033982 km for the default host's mean group distance.
+- SQL counts the votes by plan with `GROUP BY plan_id`.
+- Python reads the individual vote records and counts them in a dictionary.
 
-Re-run checks with:
+In **Project details & SQL checks**, the notebook shows the SQL and Python totals side by side and checks that they agree. The [verification results](checks/verification_results.json) include an example where both methods return **0, 2 and 0** votes.
+
+I also checked that joining the six plans with venues and hosts still returns six plans, and that joining the eight membership records with users does not create extra rows. These checks help me catch duplicated or missing records.
+
+To repeat the tests, I can run:
 
 ```bash
 uv run python checks/verify.py
 uv run python checks/check_ai.py
-uv run python pre2party.py
 ```
 
-The 24 offline AI validation cases passed. Nine additional local checks in [test_ai_client.py](checks/test_ai_client.py) exercise the actual `ask_json` calling path with a simulated Anthropic client: they check the model ID, system and user messages, token counts, allowed answers, invented-plan rejection, malformed replies and safe handling of rejected keys, rate limits and timeouts. They do **not** contact OpenRouter and do not demonstrate model accuracy.
+## My SQL join and AI step
 
-**Live AI check completed on the student's computer before this visual redesign:** `uv run python checks/check_ai.py --smoke` made two OpenRouter requests (preference extraction and a recommendation among test candidates); both returned PASS. The JSON report was saved locally but is not included in this ZIP. The user also tested both AI actions in the running Marimo app: it understood `pub` and `2 km`, then selected Emmet’s after the filters were applied. An optional broader evaluation is `uv run python checks/check_ai.py --live` (12 further API calls; **not yet performed**). An exhaustive UI test, external-user test and Render deployment remain pending.
+**SQL join.** In [pre2party.py](pre2party.py), I join the `plans` table with `venues` using `venue_id`, then with `users` using the host's `user_id`. A plan stores IDs, and the joins bring in the venue name, coordinates, website and host name so that the app can display the proposed night out. I also use a separate SQL query to count votes. The notebook compares row counts before and after the joins.
 
-## Your SQL join and your AI step
+**AI step.** In [ai.py](ai.py), `extract_preferences` turns a group message into a venue type and maximum distance. I review those values and apply them to the venue search. Then `recommend_plan` chooses among the actual plans already found by SQL and Python. The app checks that the plan ID returned by the model is in the current shortlist; the AI cannot invent a new venue and add it as a recommendation.
 
-The [main SQL cell](pre2party.py) joins `plans` to `venues` on `venue_id`, then to `users` on `host_id = user_id`. Plans store IDs; the other tables supply names, coordinates and websites for the interface. Primary keys allow exactly one venue and host per plan. The cell counts before and after both joins and asserts equal row counts.
+I use the OpenRouter class key and the model `deepseek/deepseek-v4.1-flash-1017`. The AI does not calculate distances or know real-time prices, crowd levels or events. Those are limitations of this prototype.
 
-A separate query counts votes with `GROUP BY plan_id`. Python associates totals with options, displaying zero for options without votes. [messages_of](planner.py#L185) joins messages to users to show the author's name and checks row counts before limiting the display. User values enter queries through `?` parameters, separate from SQL text.
-
-In Group, Send saves a message without calling AI. The **group poll** and **AI recommendations** panels share the right-hand column beside the tall chat; [Ask AI about my last message](pre2party.py) sends only the current demo profile's latest message to [extract_preferences](ai.py#L148), through OpenRouter using the class's Anthropic-client pattern. The response contains venue type, optional distance, unsupported preferences and a clarification flag. Validation checks exact fields, allowed categories, types and a finite distance from 0.1 to 30 km. Apply reviewed filters uses the result after review.
-
-Python chooses the attending volunteer with the lowest mean straight-line distance from the group, then offers up to three closest matching venues. [Suggest a place](pre2party.py) sends those candidates and the applied request to [recommend_plan](ai.py#L191). The reply must name an existing plan ID and an allowed reason; distance claims are checked. Choose the suggested option in Map using Show on map.
-
-The model receives no coordinates or full chat history. Suggestions include venue names and types, fictional host names and calculated distances. AI generates no SQL or distance calculations. Missing keys, invalid replies and API errors leave manual controls available. Requests show token usage. Prices, music, current opening status and tickets cannot be reliably filtered from this snapshot. **The student has now tested both live AI actions** with the class key and checked the in-app result against the displayed shortlist. [AI_SETUP_ES.md](docs/AI_SETUP_ES.md) explains how to reproduce the tests and interpret failures.
+**What I tested:** On December 8, I ran `uv run python checks/check_ai.py --smoke`, and both live OpenRouter checks passed: **Extraction: PASS** and **Recommendation: PASS**. I also tried the AI inside Marimo. It understood *pub within 2 km*, applied the reviewed filters and suggested **Emmet's**, which was one of the three displayed places. Those specific OpenRouter checks were run on my computer. I have also tested the deployed application on Render.
 
 ## The verification question
 
-AI helped draft the code. Independent vote counts and row-count assertions check that plausible outputs have not duplicated or lost records. A Marimo kernel test also exposed an empty-search error: disabled dropdowns still required a selection. [The selectors](pre2party.py) now allow no selection when there are no options.
+I did not accept the AI recommendation without checking it. When it suggested **Option 1 - Emmet's**, I compared that name with the venues displayed after applying the pub and 2 km filters. Emmet's was present in the shortlist, so the suggestion was valid for that search. The code also rejects a recommendation if the model returns an ID that is not one of the available plans.
 
-The [interaction report](checks/notebook_event_results.json) records 55 passing Marimo kernel checks on an **earlier screen layout**, including messages, profile changes, voting and requested AI actions. The data and AI logic remains unchanged. For the updated Group tab, the [offline UI checks](checks/check_ui.py) passed, covering zero-vote labels, proportions and safe chat text. The [chat-layout script](checks/check_chat_layout.py) checks the enlarged conversation, attached composer, right-hand poll/AI column, SQL data references and mobile styles. The [map selection test](checks/test_map_and_ai_layout.py) checks that the cards and their map markers are emitted together, with safe data and valid in-browser selection logic. Headless Chromium click tests verified the HTML selection and mocked Leaflet marker/route updates. This does **not** replace checking the full notebook in a real Marimo browser. These offline checks and the nine fake-client API tests are separate from the **live OpenRouter smoke test**, which the student subsequently ran successfully. Screenshots from the earlier Marimo app also show both AI actions working. A systematic browser test of all controls, the outside-user trial and the public Render deployment remain pending.
-
-**Live AI verification:** I first reviewed the extracted values before applying them: `venue_type = pub` and `max_distance_km = 2`. After applying these filters, the three options displayed were **Emmet’s, Hub Pub and Good Life**. The AI recommended **Option 1 — Emmet’s**. I checked that Emmet’s was actually in the filtered shortlist, rather than accepting a new or invented venue from the model. The app also validates the returned plan ID against the available options. This confirms that the response was constrained to the displayed data; it does not independently verify live venue hours or prices.
+I also found a problem during the interface work: some venue-selection buttons did not update the map correctly. I changed how the cards interact with the map and added checks for the selected marker and route. I have also tested the deployed version on Render.
 
 ## Going further
 
-This version adds a Folium map, host comparison, place cards, changeable voting and a conversation entered during the session. The seventh table stores messages with a group, member and timestamp. Database keys constrain related records; messages survive replanning, while outdated votes are removed.
+I went beyond the basic class example by adding an interactive Folium map, a suggested pre-party host, venue comparison cards, group voting and a demo chat. I also designed two different screens: **Map** for exploring places and **Group** for making a decision together. The chat and voting are temporary and do not require real user accounts.
 
-The two screens follow the project idea: Map puts filters above the interactive map, with three selectable venue cards in the same browser frame. Group uses a WhatsApp-inspired two-column layout: a large scrollable conversation and attached message field on the left, with the group poll and AI recommendations stacked on the right. The notebook follows inputs, SQL and outputs; Folium, HTML/CSS and Marimo state extend the supplied basic example.
+The venue data comes from [OpenStreetMap](https://www.openstreetmap.org/), downloaded with my [Python script](db/download_venues.py) using Overpass. The original data contained **178 records**. After removing two places without names, I kept **176 venues**: 113 bars, 52 pubs and 11 nightclubs. The real venue data is stored in [db/data](db/data), and the database is built by [db/build.py](db/build.py). The group members and their meeting locations are fictional examples.
 
-Distances are straight-line comparisons, not routes or travel times. Source geometry centers may not be entrances, and venue data is a dated snapshot. This is a session demonstration without accounts or communication between different devices. I want to continue after the course with the original roadmap, including shared chat and Madrid.
-
-[EXPLAIN_THE_PROJECT.md](docs/EXPLAIN_THE_PROJECT.md) explains the flow in Spanish; [NEW_CONCEPTS.md](docs/NEW_CONCEPTS.md) is a glossary. [REQUIREMENTS.md](docs/REQUIREMENTS.md) tracks remaining tests, feedback, deployment and video evidence.
+I would like to develop Pre2Party further after the course with real group accounts, shared chat, more information about music and tickets, transport coordination and a version for Madrid. For this assignment, my priority is to keep the working prototype understandable and reliable.

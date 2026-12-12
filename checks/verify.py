@@ -283,7 +283,7 @@ def verify():
         "status": "passed",
         "checks_passed": len(results),
         "checks": results,
-        "not_covered": ["Live AI output requires the student's OpenRouter class key.", "External user feedback and the recorded walkthrough must be provided by the student."],
+        "not_covered": ["This offline verification does not test live OpenRouter responses or the Render deployment.", "Feedback from an outside tester and the WebEx walkthrough video are still pending."],
     }
     (ROOT / "checks" / "verification_results.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"All {len(results)} checks passed.")

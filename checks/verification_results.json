@@ -198,7 +198,7 @@
     }
   ],
   "not_covered": [
-    "Live AI output requires the student's OpenRouter class key.",
-    "External user feedback and the recorded walkthrough must be provided by the student."
+    "This offline verification does not test live OpenRouter responses or the Render deployment.",
+    "Feedback from an outside tester and the WebEx walkthrough video are still pending."
   ]
 }

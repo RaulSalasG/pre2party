@@ -353,3 +353,9 @@ textarea, input, button[role="combobox"] {border-radius:10px !important;}
     padding: 14px !important;
   }
 }
+
+/* Map explorer: avoid a nested iframe scrollbar when cards stack on phones.
+   In same-origin embeds, the frame also resizes to its content automatically. */
+@media (max-width: 860px) {
+  iframe { min-height: 1570px !important; }
+}

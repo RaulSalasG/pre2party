@@ -210,7 +210,7 @@ def _(ask, distance_km, make_map, map_stats_html, members, mo, pl, plan_rows, se
         _venues, members, selected_plan, settings["attendees"], settings["radius"],
         compared_plans=_places, interactive=True,
     )
-    map_panel = mo.iframe(_map_html, height="765px")
+    map_panel = mo.iframe(_map_html, height="940px")
     map_stats = mo.Html(map_stats_html(settings["category"], settings["radius"], _venues.height))
     return map_panel, map_stats
 

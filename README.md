@@ -32,7 +32,7 @@ I would like to continue developing Pre2Party after this course. The current pro
 
 I built Pre2Party to help a group of friends in Boston plan a night out. The public version is here: **https://pre2party.onrender.com/**. I have opened the Render link in an incognito browser and on my phone, and I have also tested the deployed application.
 
-In **Map**, choose a venue type and a maximum distance, then click **Update map**. The app suggests a pre-party meeting point and shows three nearby venues. I can click a venue card to highlight it on the map and compare its location with the other options. The distances are straight-line estimates, not walking or driving times.
+In **Map**, choose a venue type and a maximum distance, then click **Update map**. The app suggests a pre-party meeting point and shows three nearby venues. I can click a venue card to highlight it on the map and compare its location with the other options. The **Get Directions** button opens Google Maps to help me find the way to the selected venue. The distances shown in Pre2Party are straight-line estimates, not walking or driving times.
 
 In **Group**, I can switch between example members, send messages and vote for one of the three proposed places. The chat is on the left; the poll and AI recommendations are on the right. This is a one-device demo: the messages and votes are temporary, and different visitors cannot chat with each other.
 
@@ -48,11 +48,11 @@ uv run marimo run pre2party.py
 
 I can open the notebook code with `uv run marimo edit pre2party.py`. To use the AI locally, I set `OPENROUTER_API_KEY` in my `.env` file, which is excluded from GitHub. On Render, I set the same key in the environment variables.
 
-**Walkthrough video:** I will add the WebEx link here after recording it.
+**Walkthrough video (2:55):** [Watch my final Pre2Party demonstration on WebEx](https://babson.webex.com/babson/ldr.php?RCID=aec8bc65b59b1fdc7cf7388eda97da8c).
 
 ## The person who tried it
 
-I plan to test the deployed app with someone from another master's program in Boston who is not taking OIM6301. I will ask them to choose a group, compare places on the map, vote and try the AI. After the test, I will add who tried it, what they found confusing and what I changed based on their feedback. I have not completed that outside-user test yet.
+A friend of mine from Spain tested Pre2Party while he was visiting Boston. Because he did not know the area well, he wanted an easy way to see how to get to the places suggested by the app. He asked if I could add a button to open directions in Google Maps. Based on his feedback, I added the **Get Directions** button, which opens Google Maps for the selected venue. This makes the app more useful for people who are not familiar with Boston.
 
 ## How I know these numbers are right
 
